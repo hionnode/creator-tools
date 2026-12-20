@@ -47,8 +47,8 @@ from pathlib import Path
 
 from . import __version__
 from .workspace import (
-    DEFAULT_ROOT, REPO_ROOT, Workspace, eprint, free_gb, human_duration, load_dotenv_keys,
-    resolve_workspace, video_id_from_url,
+    DEFAULT_ROOT, REPO_ROOT, Workspace, eprint, ffmpeg_help, free_gb, human_duration, load_dotenv_keys,
+    missing_filters, resolve_workspace, use_full_ffmpeg, video_id_from_url,
 )
 
 KEYS = ("ELEVENLABS_API_KEY", "YOUTUBE_API_KEY")

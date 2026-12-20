@@ -1,6 +1,6 @@
 ---
 name: make-a-reel
-description: Carries one reel from idea to posted, one step at a time, and picks up where the person left off. Use for "what's next", "I'm back", "help me make a reel", "I have an idea, now what", "I wrote it", "I filmed this, what next", "I'm stuck on editing", or when someone doesn't know which step comes next.
+description: Carries one reel from idea to posted, one step at a time, and picks up where the person left off. Use for "what's next", "I'm back", "help me make a reel", "I have an idea, now what", "I wrote it", "I filmed it, now what", "my clips are on my phone", "I'm stuck on editing", or when someone doesn't know which step comes next.
 ---
 
 # Make one reel
@@ -52,7 +52,8 @@ Only needed if they edit here or want their clips looked at.
 
 ## Edit
 
-For a first reel, suggest the phone: nothing to install, and they learn more. `cd shoot-coach && ./shoot learn phone-editor-start`
+Ask which they want before moving any files: edit on the phone, or here with Claude proposing the cut. For a first reel,
+suggest the phone: nothing to move or install, and they learn more. `cd shoot-coach && ./shoot learn phone-editor-start`
 has a short lesson. In this order:
 
 1. Put the best take down and cut the start and the end.
