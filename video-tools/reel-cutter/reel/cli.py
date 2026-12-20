@@ -47,8 +47,8 @@ from pathlib import Path
 
 from . import __version__
 from .workspace import (
-    DEFAULT_ROOT, REPO_ROOT, Workspace, eprint, free_gb, human_duration, load_dotenv_keys,
-    resolve_workspace, video_id_from_url,
+    DEFAULT_ROOT, REPO_ROOT, Workspace, eprint, ffmpeg_help, free_gb, human_duration, load_dotenv_keys,
+    missing_filters, resolve_workspace, use_full_ffmpeg, video_id_from_url,
 )
 
 KEYS = ("ELEVENLABS_API_KEY", "YOUTUBE_API_KEY")
@@ -142,7 +142,7 @@ def cmd_doctor(args: argparse.Namespace) -> int:
             else:
                 rows.append(("ok", "libass", "ass filter present, Helvetica resolves"))
         else:
-            rows.append(("FAIL", "libass", "ffmpeg has no ass/subtitles filter — captions cannot be burned"))
+            rows.append(("FAIL", "libass", ffmpeg_help(missing_filters() or ["ass"])))
     uv = shutil.which("uv")
     rows.append(("ok" if uv else "warn", "uv", "face tracking + local Whisper available" if uv else
                  "not found — centred crops only, no local Whisper (curl -LsSf https://astral.sh/uv/install.sh | sh)"))
@@ -1045,6 +1045,7 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     ap = build_parser()
     args = ap.parse_args(argv)
+    use_full_ffmpeg()
     try:
         return args.fn(args)
     except KeyboardInterrupt:

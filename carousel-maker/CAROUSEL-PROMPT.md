@@ -2,6 +2,11 @@
 
 This is the reference prompt for generating carousel JSON. Claude Code reads this when asked to generate a carousel.
 
+## Where the words come from
+
+The person's own text or points. If there are none yet, ask for them first. Don't add advice, examples, numbers or claims they
+didn't give you, unless they asked for a draft.
+
 ## Output Format
 
 Generate a JSON file matching the `CarouselData` type and save it to `carousels/{topic-slug}.json`.

@@ -4,6 +4,9 @@ Claude Code reads this when asked to generate an **Instagram** carousel. This is
 
 ---
 
+**The words come from the person.** If they gave no text or points, ask for them first. Don't add advice, numbers or claims they
+didn't give you, unless they asked for a draft.
+
 ## Inputs Required
 
 Before generating, confirm the user has provided:

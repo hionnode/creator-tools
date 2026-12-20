@@ -192,8 +192,9 @@ def cmd_doctor(a) -> int:
                        else f"not set; {bank.VAULT_HINT.format(cmd=config.CMD)}")
     checks["server"] = _up()
     checks["bank"] = bank.counts(con)
-    print(json.dumps(checks, indent=1))
-    ok = all(v for k, v in checks.items() if isinstance(v, bool) and k != "server")
+    optional = {"SARVAM_API_KEY": "transcripts", "vault": "writing test 6", "server": "starts by itself"}
+    ok = all(v for k, v in checks.items() if isinstance(v, bool) and k not in optional)
+    print(json.dumps({"ready_to_practise": ok, **checks, "optional": optional}, indent=1))
     return 0 if ok else 1
 
 

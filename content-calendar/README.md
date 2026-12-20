@@ -19,7 +19,8 @@ In Claude Code, opened at the top of this repo, say **"set me up"**, then **"pla
     ./reels work
     ./reels show
 
-`./reels --help` lists the rest. `./reels export` writes a file your calendar app can import.
+When this week's posting days have gone, `plan` fills next week. `./reels next` shows the one thing to do now, with the lines and
+clips you've saved. `./reels --help` lists the rest. `./reels export` writes a file your calendar app can import.
 
 ## What it does
 
@@ -27,6 +28,8 @@ In Claude Code, opened at the top of this repo, say **"set me up"**, then **"pla
 - **Groups the filming,** so you set up once.
 - **Leaves empty days empty.** It never makes up an idea.
 - **Learns your pace.** Log `--took` when you post. After three reels of a type, your own times replace the estimate.
+- **Gives long reels room.** If one needs more than a week's time, the work is spread over two or more.
+- **Doesn't rush the first one.** It's never due on the day you plan it.
 - **Never posts.** You post, then paste the link.
 
 ## Ten ways to make a reel

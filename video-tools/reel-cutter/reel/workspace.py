@@ -53,6 +53,34 @@ def which(name: str) -> str | None:
     return shutil.which(name)
 
 
+# Homebrew's plain ffmpeg has no libass (captions) or zimg (HDR). The full build has both, but Homebrew keeps it off the PATH.
+FULL_FFMPEG = (Path("/opt/homebrew/opt/ffmpeg-full/bin"), Path("/usr/local/opt/ffmpeg-full/bin"))
+FILTERS = {"ass": "captions", "zscale": "HDR clips, which many phones record"}
+
+
+def missing_filters(exe: str = "ffmpeg") -> list[str]:
+    try:
+        out = run([exe, "-hide_banner", "-filters"], check=False).stdout
+    except OSError:
+        return list(FILTERS)
+    return [f for f in FILTERS if f" {f} " not in out]
+
+
+def use_full_ffmpeg() -> list[str]:
+    """Put a complete ffmpeg first on this program's PATH if the usual one lacks something. Returns what is still missing."""
+    missing = missing_filters()
+    for d in FULL_FFMPEG if missing else ():
+        if (d / "ffprobe").exists() and not missing_filters(str(d / "ffmpeg")):
+            os.environ["PATH"] = f"{d}{os.pathsep}{os.environ.get('PATH', '')}"
+            return []
+    return missing
+
+
+def ffmpeg_help(missing: list[str]) -> str:
+    return ("Your ffmpeg can't do " + " or ".join(FILTERS[f] for f in missing) + ". On a Mac, run: brew install ffmpeg-full\n"
+            "It is found by itself after that. On other systems, install an ffmpeg built with libass and zimg.")
+
+
 def require_binary(name: str) -> str:
     path = shutil.which(name)
     if not path:

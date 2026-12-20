@@ -1,6 +1,6 @@
 ---
 name: reel-calendar
-description: Plan a week of reels the person makes themselves - collect real ideas, choose a reel type for each, put them on days within the hours they have, and say what to write, film and edit. Use when they say "plan my reels", "content calendar", "what should I post this week", "which type of reel should this be", or want to move, finish or log a reel. Not for AI-generated, faceless or auto-clipped video.
+description: Plan a week of reels the person makes themselves - collect real ideas, choose a reel type for each, put them on days within the hours they have, and say what to write, film and edit. Use when they say "plan my reels", "content calendar", "what should I post this week", "which type of reel should this be", or want to move, finish or log a reel. Not for AI-generated or mass-made video.
 ---
 
 # Reel calendar
@@ -9,7 +9,9 @@ description: Plan a week of reels the person makes themselves - collect real ide
 
 ## Plan a week
 
-1. Run `./reels profile`. If there is no setup, follow `../.claude/skills/discover/SKILL.md` first.
+1. Run `./reels profile`. If there is no setup, follow `../.claude/skills/discover/SKILL.md` first. To plan a week it also needs
+   `minutes_per_week` and `post_days`. If they're missing, ask, then save the whole setup again with `goal`, `platforms`,
+   `topics` and `off_limits` if they have them. Use the number they give you. Don't cut it.
 2. Run `./reels list`. Ask what happened to anything planned and not posted: keep, move or drop. No scolding, no streaks.
 3. If ideas are short, ask one question at a time: "What did you build, fix, sell or get asked this week?" Write down what
    they say, in their words. Don't hand them a list of topics.
@@ -17,7 +19,8 @@ description: Plan a week of reels the person makes themselves - collect real ide
 5. Run `./reels plan`, then `./reels work`. Read back the posting days, the total minutes and the filming groups.
 6. Run `./reels show` if they want to see it.
 
-Leave empty days empty. If the week doesn't fit their hours, suggest fewer reels or a quicker type, never longer days.
+Leave empty days empty. If the week doesn't fit their hours, suggest fewer reels, a quicker type, or one reel over two weeks,
+never longer days. Don't swap a spoken reel for a silent one just to make it fit; ask. The first reel is never due today.
 
 ## Choose a type
 

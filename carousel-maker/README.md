@@ -1,13 +1,13 @@
 # Carousel Maker
 
-Make LinkedIn and Instagram carousels by describing them to Claude Code.
+Turn your own text into LinkedIn and Instagram carousels with Claude Code.
 
 Two modes in one app:
 
 - **LinkedIn**: hand-drawn, Excalidraw-style slides for technical content (diagrams, flows, architectures). Rendered with [rough.js](https://roughjs.com/) and the Caveat font.
 - **Instagram**: reference-image-themed infographics with real charts. Drop in 1–5 aesthetic reference images, and the carousel inherits their palette, type, and mood.
 
-You ask Claude Code for a carousel, it writes the JSON, the web app renders it, and you export it as PDF or PNGs.
+You bring the points. Claude Code lays them out, the web app renders the slides, and you export them as PDF or PNGs.
 
 ## Requirements
 
@@ -32,9 +32,11 @@ In a second terminal, start Claude Code in the same folder:
 claude
 ```
 
-Ask it for a carousel:
+Give it your points:
 
-> generate a LinkedIn carousel about Kubernetes networking
+> make a LinkedIn carousel from these notes: *(paste your notes)*
+
+If you only give a topic, it asks for your points first.
 
 Claude reads `CAROUSEL-PROMPT.md`, writes JSON into `carousels/`, and your browser auto-refreshes with the rendered slides.
 
@@ -44,8 +46,8 @@ Claude reads `CAROUSEL-PROMPT.md`, writes JSON into `carousels/`, and your brows
 You → Claude Code → JSON file → Web app renders → You export
 ```
 
-1. Ask Claude Code for a carousel on any topic.
-2. Claude generates a `CarouselData` JSON file in `carousels/` (LinkedIn) or `instagram/carousels/` (Instagram).
+1. Give Claude Code your text or rough points.
+2. Claude lays them out as a `CarouselData` JSON file in `carousels/` (LinkedIn) or `instagram/carousels/` (Instagram).
 3. The web app polls those folders every 2 seconds and auto-loads the newest file.
 4. Iterate by chatting: "make slide 4 a timeline", "change the title", "swap the colors".
 5. Export to PDF or a PNG zip from the top-right of the viewer.

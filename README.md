@@ -1,60 +1,74 @@
 # Creator tools
 
-Skills and tools for people who write, film and edit their own videos and posts. They run on your computer, and most of
-them work with [Claude Code](https://claude.com/claude-code).
+**Make your first reel, in your own words.** Claude asks the questions and helps you plan, practise, film and edit. You write
+it, you say it, you post it.
 
-They help you do the work. They don't come up with your ideas or post for you. The calendar is only for reels you make
-yourself, so it leaves out AI avatars and mass-made clips. The explainer engine can use a computer voice if you don't
-record your own.
+**You need** a Mac, a phone, and [Claude Code](https://claude.com/claude-code). Claude Code needs a paid Claude plan or an API
+account. These tools are free.
 
-## Start here
+## Start
 
-    git clone https://github.com/hionnode/creator-tools
-    cd creator-tools
-    python3 check.py
-    claude
+1. Install Claude Code and sign in. New to the terminal? [This guide](https://code.claude.com/docs/en/terminal-guide) starts from
+   zero.
+2. Open Terminal and paste this:
 
-`check.py` only looks at what you have installed. Then say **"set me up"**. Claude asks a few questions, saves your plan
-and gives you one thing to do today.
+       git clone https://github.com/hionnode/creator-tools
+       cd creator-tools
+       claude
 
-Not sure which step comes next? Say **"help me make a reel"**.
+   If your Mac offers to install developer tools, say yes, wait for it to finish, and paste it again.
+3. Type **set me up**.
 
-## What's here
+In about ten minutes you'll have one idea, four lines in your words, a day to post it, and one small thing to do.
 
-| When you're | Use | It does |
+**To come back,** open Terminal, type `cd creator-tools`, then `claude`, and say **what's next**.
+
+Your files stay on your computer. What you tell Claude, and the still frames it looks at from your clips, go to Anthropic.
+
+Already filmed something? Say **"cut my takes into a reel"**.
+
+## One reel, start to finish
+
+| Step | What happens | Tool |
 |---|---|---|
-| Planning | [`content-calendar`](content-calendar/) | Fits your reels into the hours you have. Ten ways to make one, seven without your face |
-| Writing and speaking | [`voice-training`](voice-training/) | Ten minutes: speak, write six lines, speak again from keywords, fix one thing |
-| Filming | [`shoot-coach`](shoot-coach/) | Learns your places, gives you five angles, then says one thing to keep and one to change |
-| Editing | [`video-tools/reel-editor`](video-tools/reel-editor/) | Claude picks takes and cutaways from clips you filmed, you approve the cut, and it makes the reel |
-| Making slides | [`carousel-maker`](carousel-maker/) | Turns your text into carousels for LinkedIn and Instagram |
-| Cutting a long video | [`video-tools/reel-cutter`](video-tools/reel-cutter/) | Finds moments in a long video. You approve each one, and it cuts them upright with captions |
-| Explaining with motion | [`video-tools/explainer-engine`](video-tools/explainer-engine/) | Builds narrated motion-graphics videos from a script |
+| Plan | One idea at a time, on a day you can keep. Seven of the ten ways to make a reel don't show your face | [`content-calendar`](content-calendar/) |
+| Write | Four lines, yours. Claude asks and points at gaps. It doesn't write them unless you ask | same |
+| Say it | Ten minutes: speak, write, speak again, fix one thing | [`voice-training`](voice-training/) |
+| Film | Five angles in a place you already use. One thing to keep, one to change | [`shoot-coach`](shoot-coach/) |
+| Edit | On your phone. Or here: Claude proposes the cut and you approve it | [`reel-editor`](video-tools/reel-editor/) |
+| Post | You do this one. Nothing here posts for you | |
 
-Each folder works alone and has its own README. The last two, and the reel editor, are bigger and need more setup. You don't need them for your
-first reel.
+![The calendar page: a month of days with two example reels on it](content-calendar/calendar.png)
 
-You can just say what you want: "plan my reels", "teach me to film at my desk", "help me practise speaking", "cut my
-takes into a reel", "make a carousel".
+*The calendar, with made-up reels.*
 
-## Using the skills
+You only need Claude Code and Python to start. When a step needs something installed, Claude tells you then.
+`python3 check.py` shows what's ready on your computer.
 
-Open Claude Code at the top of this repo for setup, planning and filming. For one of the bigger tools, open Claude Code
-inside its folder so it picks up that tool's own instructions.
+## All the tools
+
+For other jobs, once you need them. These take more setup.
+
+- [`carousel-maker`](carousel-maker/) lays out your text as slides for LinkedIn and Instagram.
+- [`video-tools/reel-cutter`](video-tools/reel-cutter/) pulls clips out of a long video you already have. You approve each one.
+- [`video-tools/explainer-engine`](video-tools/explainer-engine/) builds narrated motion graphics from your script. It can use
+  a computer voice if you don't record your own.
+
+Each folder has its own README. You can always open Claude Code here at the top and say what you want in plain words.
+
+## What this won't do
+
+It doesn't come up with your ideas, invent facts, or promise views. The calendar is for reels people make themselves, so it
+leaves out AI avatars and mass-made clips.
+
+These are one person's working tools, shared as they are. They've mostly been used on a Mac, and each README says what hasn't been
+tested.
 
 ## Your data
 
-What you save goes in a `data/` folder, or in working files, inside each tool. Git ignores them. There is no account and no tracking.
-
-Some things do leave your computer. Anything Claude reads goes to Anthropic. Some tools can use paid services with your own
-key, download packages, or load fonts. Each README lists what its tool sends.
-
-Keys go in a `.env` file that git ignores. Don't paste them into a chat.
-
-## What to expect
-
-These are one person's working tools, shared as they are. They've mostly been used on a Mac. Each README says what hasn't
-been tested.
+What you save goes in a `data/` folder, or in working files, inside each tool. Git ignores them. The tools themselves have no
+account and no tracking. Some can use paid services with your own key, download packages, or load fonts, and each README lists
+what its tool sends. Keys go in a `.env` file that git ignores. Don't paste them into a chat.
 
 ## Licence
 

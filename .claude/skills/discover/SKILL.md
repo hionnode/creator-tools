@@ -1,68 +1,90 @@
 ---
 name: discover
-description: First-time setup for creator-tools. Finds out what the person wants to make and what they have, checks their computer, sets up the reel calendar and gets them to one finished first step. Use when someone says "set me up", "I'm new here", "get started", "where do I start", "which tool do I need", or opens this repo with no content-calendar/data/profile.json.
+description: First-time start for creator-tools. In about ten minutes the person has one real reel idea, four lines in their own words, a day to post it and one small task. Use when someone says "set me up", "I'm new here", "get started", "where do I start", "what is this", "which tool do I need", or opens this repo with no content-calendar/data/profile.json.
 ---
 
-# Discover: the first fifteen minutes
+# Discover: the first ten minutes
 
-Goal: the person leaves with a saved setup, one real idea on the calendar, and one thing to do today.
+Goal: the person leaves with **one idea, four lines they wrote, a day, and one small task**. Nothing else. They need only
+Claude Code and Python for this, so don't check the computer, mention keys, or tour the tools.
 
-## 1. Ask
+If `content-calendar/data/profile.json` exists, they've been here before: follow `.claude/skills/make-a-reel/SKILL.md`.
 
-One question at a time, in plain words. Skip anything they already told you. Accept "not sure" and offer the default.
+## 1. Say what this is, then ask about the idea
+
+In your own plain words, in two or three sentences: you'll help them make one reel in their words, in about ten minutes; what
+they tell you goes to Anthropic and their files stay on this computer; Claude may ask permission to run something, and they can
+say no. Then ask only this:
+
+> What did someone ask you about recently, or what did you fix or finish this week?
+
+Start with the idea, not with goals. If they have nothing, ask what a customer, friend or colleague gets wrong. Never hand
+them a list of topics.
+
+## 2. Three short questions, one at a time
+
+Skip anything they've already said. Accept "not sure" and use the default.
 
 | Ask | Save as | If unsure |
 |---|---|---|
-| What should this lead to? Clients, a job, teaching, an audience? | `goal` | ask what would make three months of this worth it |
-| Who do you want to watch it? One kind of person. | `audience` | someone they helped recently |
-| Where will you post? | `platforms`: `instagram`, `youtube`, `linkedin`, `x` | the one they already open |
-| How much time do you really have in a week? | `minutes_per_week` | half of what they first say |
-| Will you show your face? Use your own voice? | `on_camera`, `own_voice` | no face for now; both can change later |
-| What do people ask you about? Is anything off limits? | `topics`, `off_limits` | leave both as empty lists |
+| Who would find that useful? One kind of person. | `audience` | someone they helped recently |
+| Face, hands, or screen: what are you happy to show? And is your own voice all right? | `on_camera`, `own_voice` | no face, own voice |
+| Which day could you realistically post it? | the reel's day | a day about a week away |
 
-Also ask which step they dread: writing, filming, speaking or editing. It decides step 5.
+Never suggest today or tomorrow for a first reel. If they pick one, say it's their choice and that later is fine too.
 
-Then suggest `post_days` from their time. See "How often" in `content-calendar/README.md`. Fewer is fine.
+Save it: write `{"audience": "…", "on_camera": false, "own_voice": true}` to a temporary file, then
 
-If they want AI avatars, generated footage or mass-made clips, say the calendar doesn't plan those.
+    cd content-calendar
+    ./reels setup --file /path/to/that.json
+    ./reels types --no-camera                 # leave out --no-camera if they're happy to show their face
+    ./reels add "<the idea, in their words>" --type ID --who "<audience>"
+    ./reels move ID YYYY-MM-DD
 
-## 2. Check the computer
+Pick the type that fits what they're happy to show **and** whether they want to speak: if they want to use their voice, don't
+choose a silent type to save time. Say which you chose in one line.
 
-Run `python3 check.py`. It only looks; it installs nothing. Show what is missing **for the tools they need now**, and ask
-before installing anything. API keys are optional to start. They type keys into `.env` themselves; never ask them to
-paste a key into the chat, and never print one.
+## 3. Four lines, in their words
 
-## 3. Save the setup
+Ask these one at a time and write down exactly what they answer:
 
-Write the answers to a temporary JSON file, read them back in one short list, and fix what they correct. Then:
+1. What's the one thing to remember?
+2. What did you see or do yourself?
+3. What goes wrong, or what do people get wrong?
+4. What do you do now?
 
-    cd content-calendar && ./reels setup --file /path/to/that.json
+If a line is vague, ask one question about it. Don't rewrite it, improve it or offer a version. If they say "you write it",
+say the reel works because it sounds like them, and ask them to just say it to you. If they still want a draft, give one and
+mark it as a draft to change.
 
-`on_camera` and `own_voice` are `true` or `false`. `post_days` uses `mon` to `sun`. Delete the temporary file after.
+Save them: `./reels write ID --lines "…" "…" "…" "…"` (use `--file` if a line has quotes in it).
 
-## 4. One real idea
+## 4. One small task, and stop
 
-Ask: "What did you explain, fix or finish this week?" Follow `content-calendar/.claude/skills/reel-calendar/SKILL.md` to
-choose a type, then `./reels add` and `./reels plan`.
+Usually: say the four lines out loud three times today, no camera. Save it with `./reels todo ID "…"`. If they told you what
+scares them, keep today's task well away from it.
 
-## 5. One thing today
+End with exactly this much:
 
-Pick one, by what they said:
+> Saved. Your reel: **"…"**. Post day: **…**.
+> **Today:** …
+> **Next time, open this folder and say:** what's next
 
-| They said | Today |
+Then stop. Weekly hours, platforms, goals, posting rhythm and off-limits topics wait until the second reel. Filming, tools to
+install and editing wait until they get there.
+
+## If they came for something else
+
+| They said | Go to |
 |---|---|
-| I freeze or ramble on camera | One session in `voice-training`: `./coach today` |
-| I don't know how to film | One place and the angle drill in `shoot-coach` |
-| I have an idea but don't know what comes next | Follow `.claude/skills/make-a-reel/SKILL.md` |
-| I have a long video already | The reel cutter in `video-tools` |
-| I'd rather write than film | One set of slides in `carousel-maker` |
-| Nothing is stopping me | Film the idea from step 4 |
-
-End with four short lines: their goal, the first reel and its day, today's one step, and how to come back ("plan my
-reels"). Don't tour the other tools.
+| I already have clips of me | `.claude/skills/edit-my-reel/SKILL.md` |
+| I have a long video | `video-tools/reel-cutter/AGENTS.md` |
+| I want to plan a whole week or month | `.claude/skills/plan-reels/SKILL.md` |
+| I want slides | `.claude/skills/make-carousel/SKILL.md` |
 
 ## Rules
 
 - Their answers stay in `content-calendar/data/`, which git ignores. Never commit that folder.
-- Don't write their content for them during setup.
+- No invented facts, numbers or proof.
+- If they want AI avatars, generated footage or mass-made clips, say this isn't built for that.
 - Don't promise followers, views or income.

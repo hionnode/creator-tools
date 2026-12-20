@@ -34,7 +34,7 @@ sys.path.insert(0, str(ROOT.parent / "reel-cutter"))
 try:
     from reel import prep, timeline as T
     from reel.render import TONEMAP, ass_filter, measure_loudness, normalise
-    from reel.workspace import SCRIPTS_DIR, run, which
+    from reel.workspace import SCRIPTS_DIR, ffmpeg_help, run, use_full_ffmpeg, which
 except ImportError:
     sys.exit("The reel-cutter folder has to be next to this one, and Python has to be 3.11 or later.")
 
@@ -772,9 +772,13 @@ def main(argv=None) -> int:
             x.add_argument("--verify", action="store_true", help="read the timeline back with a separate program (downloads it once)")
     a = ap.parse_args(argv)
     try:
+        use_full_ffmpeg()
         for tool in ("ffmpeg", "ffprobe"):
             if not which(tool):
-                raise Bad("ffmpeg is missing: https://ffmpeg.org/download.html")
+                raise Bad("ffmpeg is missing. On a Mac, run: brew install ffmpeg-full. Otherwise: https://ffmpeg.org/download.html")
+        missing = use_full_ffmpeg() if a.cmd in ("new", "render") else []
+        if missing:
+            raise Bad(ffmpeg_help(missing))
         if a.cmd == "new":
             print(pack(new(a.name, a.files, a.cutaway, a.music, a.script, a.language)))
         elif a.cmd == "pack":

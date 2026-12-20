@@ -5,7 +5,7 @@ tool and a Claude Code skill.
 
 ## Start
 
-You need Python 3.9 or later and [ffmpeg](https://ffmpeg.org/download.html) (on a Mac: `brew install ffmpeg`).
+You need Python 3.9 or later and [ffmpeg](https://ffmpeg.org/download.html) (on a Mac: `brew install ffmpeg-full`, the one that also works for editing here later).
 
 In Claude Code, opened at the top of this repo, say **"teach me to film at my desk"** or **"look at this clip"** with the
 file path. Or by hand:
