@@ -1,0 +1,10 @@
+<!-- screens: none -->
+<script>
+  // D.chapterCard: the series' chapter card.
+  D.chapterCard(tl, DUR, { kicker: "Kit demo", title: "Every helper, once" });
+  D.expect(0.0, ".dk-title", { visible: false }, "nothing shows before the band");
+  D.expect(1.2, ".dk-band", { scale: 1 }, "the band has wiped in");
+  D.expect(1.2, ".dk-title", { opacity: 1, y: 0, text: "Every helper, once" }, "the title has risen in, text intact");
+  D.expect(3.98, ".dk-band", { scale: 0 }, "the band has wiped off before the cut");
+  D.expect(3.98, ".dk-title", { visible: false }, "the title has left before the cut");
+</script>

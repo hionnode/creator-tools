@@ -1,0 +1,19 @@
+<!-- screens: none -->
+<script>
+  // Emphasis without a mark: D.pulse (two soft beats), D.lift (rises with a shadow and settles back), D.spin (whole
+  // turns over a span, for a "working" glyph). Checks: each returns to rest, the spin ends on a whole turn.
+  const box = (x, label) => D.add(`<div style="width:240px;padding:28px 0;text-align:center;background:#fff;border:2px solid #D3DBE4;border-radius:10px;font:600 26px var(--body);color:#16212E">${label}</div>`,
+    { visible: true, css: { left: x + "px", top: "330px" } });
+  const p = box(240, "pulse"), l = box(600, "lift");
+  const s = D.add('<div style="width:90px;height:90px;border-radius:50%;border:8px solid #D3DBE4;border-top-color:var(--blue)"></div>',
+    { visible: true, css: { left: "1035px", top: "335px" } });
+  D.pulse(tl, 0.6, p, { scale: 1.08, times: 2 });
+  D.lift(tl, 1.2, l, { y: -8, back: 1.2 });
+  D.spin(tl, 0.5, 3.0, s, { rps: 1.2 });
+  D.ambient(tl, DUR);
+  D.expect(0.72, p, { scale: 1.08 }, "the pulse peaks at its scale");
+  D.expect(2.0, p, { scale: 1 }, "the pulse is back to rest after two beats");
+  D.expect(1.9, l, { y: -8 }, "lifted");
+  D.expect(3.0, l, { y: 0 }, "settled back after `back` seconds");
+  D.expect(3.4, s, { rotation: 1080 }, "the spin ends on whole turns (3 at 1.2 turns/s over 2.5 s)");
+</script>

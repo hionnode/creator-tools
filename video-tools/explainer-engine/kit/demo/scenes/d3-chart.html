@@ -1,0 +1,32 @@
+<!-- screens: none -->
+<script>
+  // d3 computes, GSAP animates: a horizontal bar chart (d3.scaleBand + d3.scaleLinear().nice(), ticks from
+  // the scale) and a line (d3.line with curveMonotoneX) drawn on by tl. Sample numbers, not a claim. Checks: the
+  // bars land at full length, the tick labels are the scale's own ticks, the line draws on rather than jumping.
+  const data = [["North", 42], ["South", 67], ["East", 31], ["West", 54], ["Centre", 23]];
+  const y = d3.scaleBand().domain(data.map((d) => d[0])).range([170, 520]).padding(0.28);
+  const x = d3.scaleLinear().domain([0, d3.max(data, (d) => d[1])]).nice().range([0, 560]);
+  const bars = data.map(([k, v], i) => {
+    D.add(`<div style="font:500 22px/1 var(--body);color:var(--muted);width:110px;text-align:right">${k}</div>`,
+      { visible: true, css: { left: "60px", top: Math.round(y(k) + y.bandwidth() / 2 - 11) + "px" } });
+    return D.add(`<div style="width:${x(v).toFixed(1)}px;height:${y.bandwidth().toFixed(1)}px;background:var(--${i === 1 ? "red" : "blue"});transform-origin:0 50%"></div>`,
+      { visible: true, css: { left: "190px", top: y(k).toFixed(1) + "px" } }).firstElementChild;  // the bar, not the D.add wrapper (its origin is its centre)
+  });
+  const ticks = x.ticks(5).map((v) => D.add(`<div style="font:400 18px/1 var(--mono);color:var(--muted)">${x.tickFormat(5)(v)}</div>`,
+    { visible: true, css: { left: (190 + x(v) - 8).toFixed(1) + "px", top: "540px" } }));
+  D.init(tl, bars, { scaleX: 0 });
+  bars.forEach((b, i) => tl.fromTo(b, { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power3.out", immediateRender: false }, 0.4 + i * 0.08));
+  const pts = [12, 19, 15, 27, 33, 29, 41].map((v, i) => [880 + i * 70, 520 - v * 8]);
+  const line = d3.line().curve(d3.curveMonotoneX)(pts);
+  const svg = D.add(`<svg width="560" height="560" viewBox="0 0 560 560" style="overflow:visible"><path d="${line}" pathLength="1"
+    fill="none" stroke="var(--red)" stroke-width="5" stroke-linecap="round" style="stroke-dasharray:1 3"/></svg>`, { visible: true, css: { left: "0px", top: "0px" } });
+  const path = svg.querySelector("path");
+  D.init(tl, path, { strokeDashoffset: 1.01, autoRound: false });
+  tl.fromTo(path, { strokeDashoffset: 1.01, autoRound: false }, { strokeDashoffset: 0, duration: 1.4, ease: "none", immediateRender: false, autoRound: false }, 1.2);
+  D.ambient(tl, DUR);
+  D.expect(0.3, bars[1], { scale: 0 }, "bars start at zero length");
+  D.expect(1.6, bars[4], { scale: 1 }, "every bar lands at full length");
+  D.expect(1.6, ticks[ticks.length - 1], { text: String(x.tickFormat(5)(x.ticks(5).at(-1))) }, "the last tick is the scale's own (nice) end");
+  D.expect(1.9, path, { dashoffset: 1.01 * (1 - 0.5) }, "the line is half drawn half-way (linear): drawing on, not jumping");
+  D.expect(2.8, path, { dashoffset: 0 }, "the line is fully drawn");
+</script>

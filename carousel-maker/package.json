@@ -1,0 +1,46 @@
+{
+  "name": "carousel-maker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "validate": "tsx scripts/validate.ts"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.2.1",
+    "@astrojs/react": "^7.1.10",
+    "apexcharts": "4.7.0",
+    "astro": "^7.5.2",
+    "jspdf": "^4.2.1",
+    "jszip": "^3.10.1",
+    "lucide-react": "^1.8.0",
+    "react": "^19.2.4",
+    "react-apexcharts": "1.7.0",
+    "react-dom": "^19.2.4",
+    "roughjs": "^4.6.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.2",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "canvas": "^3.2.3",
+    "tailwindcss": "^4.2.2",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "packageManager": "pnpm@10.34.10",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "canvas",
+      "esbuild"
+    ]
+  }
+}

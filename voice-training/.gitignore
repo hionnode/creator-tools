@@ -1,0 +1,7 @@
+# your recordings, scores and settings stay on this machine
+data/
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

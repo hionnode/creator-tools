@@ -1,0 +1,51 @@
+<!-- screens: none -->
+<script>
+  // Curves for data and motion: the same six points drawn by Desk.pathFromPoints as Catmull-Rom (grey,
+  // dashed; it swings past the points) and with mode "monotone" (red; it never leaves their range), a blue dot whose
+  // height is Desk.curveThrough (a natural spline through the points) as it sweeps across, `simplify` on a dense
+  // trace, and an arrow on a path whose end handles sit on their anchors (D.alongPath keeps a real end angle).
+  // Checks: the scene's own measure of both drawn lines, the dot on each control point, the arrow's end angles.
+  const pts = [[160, 330], [330, 310], [500, 140], [670, 130], [840, 360], [1010, 350]];
+  const cat = Desk.pathFromPoints(pts), mono = Desk.pathFromPoints(pts, { mode: "monotone" });
+  const wave = [...Array(61).keys()].map((i) => [160 + i * 14, 560 + Math.round(18 * Math.sin(i / 4) * 100) / 100]);
+  const lean = Desk.pathFromPoints(wave, { simplify: 2 });
+  const hook = "M200 780C200 780 600 640 900 700C1100 740 1300 780 1300 780";  // both end handles on their anchors
+  const svg = D.add(`<svg width="1440" height="900" style="position:absolute;left:0;top:0;overflow:visible">` +
+    `<path d="${cat}" fill="none" stroke="#8A857A" stroke-width="3" stroke-dasharray="10 8"/>` +
+    `<path d="${mono}" fill="none" stroke="#B5305C" stroke-width="4"/>` +
+    `<path d="${lean}" fill="none" stroke="#1E5AA8" stroke-width="3"/>` +
+    `<path d="${hook}" fill="none" stroke="#D3DBE4" stroke-width="3"/></svg>`, { visible: true }).firstElementChild;
+  pts.forEach(([x, y]) => D.add(`<div style="width:16px;height:16px;border-radius:50%;background:#16212E"></div>`,
+    { visible: true, css: { left: x - 8 + "px", top: y - 8 + "px" } }));
+  // an independent measure of what was drawn: walk each line 1 px at a time and find how far it leaves the points' y-range
+  const lo = Math.min(...pts.map((p) => p[1])), hi = Math.max(...pts.map((p) => p[1]));
+  const past = (path) => { let worst = 0; const L = path.getTotalLength();
+    for (let l = 0; l <= L; l += 1) { const y = path.getPointAtLength(l).y; worst = Math.max(worst, lo - y, y - hi); } return Math.round(worst); };
+  const [catEl, monoEl] = svg.querySelectorAll("path");
+  const pieces = (d) => (d.match(/C/g) || []).length;
+  const tag = (html, x, y) => D.add(`<div style="font:500 20px/1.3 var(--mono);color:#16212E">${html}</div>`,
+    { visible: true, css: { left: x + "px", top: y + "px" } }).firstElementChild;
+  const verdict = tag(`monotone: ${past(monoEl)} px out · catmull: ${past(catEl) > 0 ? "out" : "in"}`, 1060, 200);
+  const simple = tag(`trace: ${wave.length - 1} → ${pieces(lean)} pieces`, 1060, 540);
+  // curveThrough: the dot's height is f(x) while x sweeps the points at a constant speed (170 px per 0.5 s)
+  const f = Desk.curveThrough(pts), dot = D.add(`<div style="width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#1E5AA8"></div>`,
+    { visible: true, css: { left: "0px", top: "0px" } });
+  const T0 = 0.5, SPAN = 2.5, at = (u) => { const x = 160 + 850 * u; gsap.set(dot, { x, y: +f(x).toFixed(2) }); };
+  at(0);
+  const pr = { u: 0 };
+  tl.fromTo(pr, { u: 0 }, { u: 1, duration: SPAN, ease: "none", immediateRender: false, onUpdate: () => at(pr.u) }, T0);
+  D.alongPath(tl, 0.4, `<div style="width:26px;height:26px;border-radius:50%;background:var(--red)"></div>`, pts,
+    { d: 3, smooth: { mode: "monotone" }, trail: false, rotate: false });
+  D.alongPath(tl, 0.6, `<svg width="44" height="24" viewBox="0 0 44 24"><path d="M0 12H40M30 2L42 12L30 22" fill="none" stroke="#1E5AA8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    hook, { d: 3, color: "blue", sw: 3 });
+  const along = D.over.querySelectorAll(".dk-along");
+  D.ambient(tl, DUR);
+  D.expect(4.0, verdict, { text: "monotone: 0 px out · catmull: out" }, "the monotone line never leaves its points' range; Catmull-Rom does");
+  D.expect(4.0, simple, { text: "trace: 60 → 16 pieces" }, "simplify draws the dense trace in fewer pieces");
+  D.expect(1.0, dot, { x: 330, y: 310 }, "the curveThrough dot passes the second point");
+  D.expect(2.0, dot, { x: 670, y: 130 }, "the curveThrough dot passes the fourth point");
+  D.expect(4.0, dot, { x: 1010, y: 350 }, "the curveThrough dot ends on the last point and holds");
+  D.expect(4.0, along[0], { x: 1010, y: 350 }, "the marker on the monotone line ends on the last point");
+  D.expect(0.3, along[1], { x: 200, y: 780, rotation: -19.15 }, "the arrow starts along its real direction, not 0°");
+  D.expect(4.0, along[1], { x: 1300, y: 780, rotation: 11.31 }, "the arrow ends along its real direction, not 0°");
+</script>

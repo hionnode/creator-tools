@@ -1,0 +1,17 @@
+<!-- screens: none -->
+<script>
+  // D.alongPath: a marker travels a smoothed route (rail shown first, trail drawn behind), and an arrow follows a
+  // curve, turning with it. Points are screen pixels.
+  const route = [[140, 640], [420, 420], [700, 560], [980, 300], [1300, 380]];
+  route.forEach(([x, y], i) => D.add(`<div style="width:18px;height:18px;border-radius:50%;background:#16212E"></div>`,
+    { visible: true, css: { left: x - 9 + "px", top: y - 9 + "px" } }));
+  D.alongPath(tl, 0.4, `<div style="width:28px;height:28px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px rgba(181,48,92,.18)"></div>`,
+    route, { d: 2.4, rail: true, color: "red", sw: 4 });
+  D.alongPath(tl, 1.2, `<svg width="44" height="24" viewBox="0 0 44 24"><path d="M0 12H40M30 2L42 12L30 22" fill="none" stroke="#1E5AA8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    "M160 820 C 500 700, 900 900, 1280 760", { d: 2.2, color: "blue", sw: 3 });
+  D.ambient(tl, DUR);
+  const along = D.over.querySelectorAll(".dk-along");
+  D.expect(0.3, along[0], { x: 140, y: 640 }, "the marker waits on the first point");
+  D.expect(2.9, along[0], { x: 1300, y: 380 }, "the marker ends on the last point");
+  D.expect(3.5, along[1], { x: 1280, y: 760 }, "the arrow ends at the curve's end");
+</script>

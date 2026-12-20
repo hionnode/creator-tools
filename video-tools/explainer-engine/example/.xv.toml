@@ -1,0 +1,13 @@
+# This folder is a project that uses the explainer engine: run `./xv <command>` from here.
+# To start your own, copy the folder, empty videos/, and replace design/ with your own screens and prompts.
+series = "videos"                 # one folder per video
+design = "design"                 # motion-prompts.md and screens/ (the engine only reads it)
+
+# used by `./xv new`
+audience = "the viewer"
+angle = "explainer"
+speaker = "shubh"                 # a Sarvam bulbul:v3 voice; hear others with vo.py --audition
+end_mark = "Potting Shed"         # wordmark on the end card
+end_sub = ""                      # small line above it
+
+# runs = "runs"                   # uncomment to log every command and the files it changed

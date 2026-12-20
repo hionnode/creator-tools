@@ -1,0 +1,22 @@
+<!-- screens: none -->
+<script>
+  // D.colorTo: status chips change colour, a plain GSAP (sRGB) tween on the left and D.colorTo (OKLab) on the right,
+  // same colours, same timing. The sRGB middle dips darker (a heavy purple, an olive); OKLab keeps the lightness even.
+  const pairs = [["#F2A900", "#2E9E5B", "amber → green"], ["#D7262B", "#2A5BD7", "red → blue"],
+                 ["#7A4B12", "#1A6B5A", "house amber → green"]];
+  const label = (html, x, y, css = {}) => D.add(`<div style="font:600 22px/1.2 var(--dk-sans, sans-serif);color:#16212E">${html}</div>`,
+    { visible: true, css: { left: x + "px", top: y + "px", ...css } });
+  const head1 = label("sRGB · plain GSAP tween", 360, 150), head2 = label("OKLab · D.colorTo", 860, 150);
+  const chip = (x, y) => D.add(`<div style="width:300px;height:96px;border-radius:48px"></div>`,
+    { visible: true, css: { left: x + "px", top: y + "px" } }).firstElementChild;
+  pairs.forEach(([a, b, name], i) => {
+    const y = 230 + i * 190;
+    label(name, 110, y + 32, { width: "220px", fontSize: "20px" });
+    const plain = chip(360, y), ok = chip(860, y);
+    D.init(tl, plain, { backgroundColor: a });
+    tl.fromTo(plain, { backgroundColor: a }, { backgroundColor: b, duration: 3, ease: "none", immediateRender: false }, 0.6);
+    D.colorTo(tl, 0.6, ok, "backgroundColor", i === 2 ? "amber" : a, i === 2 ? "green" : b, { d: 3, ease: "none" });
+  });
+  D.expect(4.0, head2, { opacity: 1, visible: true, x: 0 }, "headings stay put");
+  D.ambient(tl, DUR);
+</script>

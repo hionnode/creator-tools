@@ -1,0 +1,32 @@
+<!-- screens: none -->
+<script>
+  // Zooms and loops: log-zoom (D.logZoom into nested squares: half-way is the geometric mean, so the speed
+  // feels constant), shape-flood (D.flood fills its window and contracts), loop-closure (a mark circles once over
+  // the scene: its state at the end equals its state at the start, so the clip loops without a seam).
+  const box = D.add(`<div style="width:520px;height:520px;overflow:hidden;border-radius:10px;background:var(--paper);border:2px solid var(--line);position:relative"></div>`,
+    { visible: true, css: { left: "80px", top: "120px" } }).firstElementChild;
+  const nest = document.createElement("div");
+  nest.style.cssText = "position:absolute;left:0;top:0;width:520px;height:520px;transform-origin:50% 50%";
+  nest.innerHTML = [0, 1, 2, 3, 4].map((i) => { const s = 440 / Math.pow(4, i), o = (520 - s) / 2;
+    return `<div style="position:absolute;left:${o}px;top:${o}px;width:${s}px;height:${s}px;border:${Math.max(0.5, 4 / Math.pow(4, i))}px solid var(--${["ink", "red", "blue", "green", "amber"][i]})"></div>`; }).join("");
+  box.appendChild(nest);
+  D.logZoom(tl, 0.4, nest, { from: 1, to: 64, d: 3 });
+  const fw = D.add(`<div style="width:420px;height:300px;overflow:hidden;border-radius:10px;background:var(--paper);border:2px solid var(--line);position:relative"></div>`,
+    { visible: true, css: { left: "700px", top: "120px" } }).firstElementChild;
+  const blob = document.createElement("div");
+  blob.style.cssText = "position:absolute;left:190px;top:130px;width:40px;height:40px;border-radius:50%;background:var(--red)";
+  fw.appendChild(blob);
+  D.flood(tl, 0.8, blob, { cover: 16, d: 0.6, back: 1.4 });
+  const orbit = D.add(`<div style="width:44px;height:44px;border-radius:10px;background:var(--blue)"></div>`, { visible: true, css: { left: "880px", top: "560px" } });
+  const op = { p: 0 };
+  const at = (p) => ({ x: 140 * Math.cos(2 * Math.PI * p) - 140, y: 90 * Math.sin(2 * Math.PI * p) });
+  D.init(tl, orbit, at(0));
+  tl.fromTo(op, { p: 0 }, { p: 1, duration: DUR, ease: "none", immediateRender: false, onUpdate: () => gsap.set(orbit, at(op.p)) }, 0);
+  D.ambient(tl, DUR);
+  D.expect(0.4 + 1.5, nest, { scale: 8 }, "half-way through the zoom is the geometric mean (8 between 1 and 64)");
+  D.expect(3.45, nest, { scale: 64 }, "the zoom ends at its last scale");
+  D.expect(1.45, blob, { scale: 16 }, "the shape floods its window");
+  D.expect(2.85, blob, { scale: 1 }, "and contracts again");
+  D.expect(0, orbit, { x: 0, y: 0 }, "the loop starts here");
+  D.expect(DUR, orbit, { x: 0, y: 0 }, "and ends exactly where it started (the seamless-loop contract)");
+</script>

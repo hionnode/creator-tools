@@ -1,0 +1,25 @@
+<!-- screens: none -->
+<script>
+  // D.shape: every mark kind drawn on cue over an area (screen pixels), in the house colour roles; then D.burst.
+  const kinds = [["circle", "red"], ["rect", "blue"], ["polygon", "amber"], ["line", "blue"], ["cross", "red"],
+                 ["equal", "green"], ["zigzag", "amber"], ["curve", "blue"], ["check", "green"], ["arrow", "red"]];
+  kinds.forEach(([k, c], i) => {
+    const x = 150 + (i % 5) * 240, y = 250 + Math.floor(i / 5) * 280;
+    D.add(`<div style="font:600 22px/1 var(--dk-sans, sans-serif);color:#16212E;text-align:center;width:160px">${k}</div>`,
+      { visible: true, css: { left: x + "px", top: y + 150 + "px" } });
+    D.shape(tl, 0.3 + i * 0.22, k, { x, y, w: 160, h: k === "line" || k === "equal" || k === "arrow" ? 60 : 120 },
+      { color: c, points: k === "zigzag" ? 6 : 5, pad: 0 });
+  });
+  const hit = D.shape(tl, 3.3, "circle", { x: 610, y: 60, w: 220, h: 110 }, { color: "green", pad: 0, d: 0.45 });
+  D.add(`<div style="font:700 44px/1 var(--dk-sans, sans-serif);color:#1A6B5A;width:220px;text-align:center">VERIFIED</div>`,
+    { visible: true, css: { left: "610px", top: "95px" } });
+  D.burst(tl, hit, { x: 720, y: 115 }, { color: "green", r0: 120, r1: 175, count: 10, seed: 7 });
+  D.sfx("pop", hit, 0.4);
+  D.ambient(tl, DUR);
+  const marks = [...D.over.querySelectorAll("svg path")];
+  D.expect(0.25, marks[0], { dashoffset: 1.01 }, "the first mark is undrawn before its cue");
+  D.expect(0.55, marks[0], { dashoffset: 0.505 }, "half-way through its draw (power2.inOut at 0.5): drawing on, not jumping");
+  D.expect(3.3, marks[0], { dashoffset: 0 }, "the first mark is fully drawn");
+  D.expect(3.3, marks[9], { dashoffset: 0 }, "the tenth mark (arrow) is fully drawn");
+  D.expect(4.9, marks[10], { dashoffset: 0, visible: true }, "the VERIFIED circle stays drawn");
+</script>

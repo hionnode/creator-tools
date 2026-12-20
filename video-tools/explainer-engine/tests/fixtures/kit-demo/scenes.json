@@ -1,0 +1,142 @@
+[
+ {
+  "id": "card",
+  "fixed": 4.0
+ },
+ {
+  "id": "board-drag",
+  "fixed": 7.0
+ },
+ {
+  "id": "type-wipe",
+  "fixed": 6.0
+ },
+ {
+  "id": "tick-whip",
+  "fixed": 6.0
+ },
+ {
+  "id": "keys-fold",
+  "fixed": 4.5
+ },
+ {
+  "id": "text-in",
+  "fixed": 6.0
+ },
+ {
+  "id": "shapes",
+  "fixed": 5.0
+ },
+ {
+  "id": "paths",
+  "fixed": 4.5
+ },
+ {
+  "id": "colours",
+  "fixed": 4.5
+ },
+ {
+  "id": "loops",
+  "fixed": 4.5
+ },
+ {
+  "id": "cursor-click",
+  "fixed": 4.5
+ },
+ {
+  "id": "stamp-hit",
+  "fixed": 3.6
+ },
+ {
+  "id": "count-up",
+  "fixed": 3.0
+ },
+ {
+  "id": "emphasis",
+  "fixed": 3.6
+ },
+ {
+  "id": "fly",
+  "fixed": 3.0
+ },
+ {
+  "id": "swap",
+  "fixed": 3.2
+ },
+ {
+  "id": "sidebar-zoom",
+  "fixed": 4.0
+ },
+ {
+  "id": "camera",
+  "fixed": 4.6
+ },
+ {
+  "id": "rough-marks",
+  "fixed": 3.8
+ },
+ {
+  "id": "d3-chart",
+  "fixed": 3.4
+ },
+ {
+  "id": "text-marks",
+  "fixed": 4.4
+ },
+ {
+  "id": "callouts",
+  "fixed": 3.8
+ },
+ {
+  "id": "callout-ring",
+  "fixed": 4.0
+ },
+ {
+  "id": "springs",
+  "fixed": 5.0
+ },
+ {
+  "id": "lens",
+  "fixed": 5.4
+ },
+ {
+  "id": "zooms",
+  "fixed": 4.0
+ },
+ {
+  "id": "ambient",
+  "fixed": 4.4
+ },
+ {
+  "id": "on-twos",
+  "fixed": 4.0
+ },
+ {
+  "id": "repeat-palette",
+  "fixed": 4.5
+ },
+ {
+  "id": "scatter",
+  "fixed": 4.0
+ },
+ {
+  "id": "grid-zoom",
+  "fixed": 5.0
+ },
+ {
+  "id": "marks-gapless",
+  "fixed": 4.0
+ },
+ {
+  "id": "curves",
+  "fixed": 4.5
+ },
+ {
+  "id": "morph",
+  "fixed": 4.5
+ },
+ {
+  "id": "end",
+  "fixed": 5.0
+ }
+]

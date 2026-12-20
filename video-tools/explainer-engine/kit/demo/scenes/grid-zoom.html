@@ -1,0 +1,23 @@
+<!-- screens: none -->
+<script>
+  // D.grid under D.logZoom: a document card shrinks 16× while the backdrop grid doubles its cell whenever it would
+  // fall under 24 px on screen, the half-size lines fading out first, so it never turns to mush or pops. The ruler
+  // is one cell wide (its scaleX = cell / 24 px). Checks: the cell before, mid-zoom and at the end; never under 24 px.
+  const doc = D.add(`<div style="width:420px;height:300px;border-radius:12px;background:#FFFFFF;border:2px solid #16212E;` +
+    `box-shadow:0 10px 24px rgba(40,32,20,.16);padding:28px;box-sizing:border-box;font:600 34px/1.2 var(--display);color:#16212E">` +
+    `Page 14<div style="font:500 20px/1.5 var(--body);color:#4A5868;margin-top:14px">one page of many</div></div>`,
+    { visible: true, css: { left: "510px", top: "300px" } });
+  const g = D.grid(tl, 0.5, 4.5, { from: 1, to: 1 / 16 }, { base: 48, min: 24, cx: 720, cy: 450 });
+  D.logZoom(tl, 0.5, doc.firstElementChild, { from: 1, to: 1 / 16, d: 4 });
+  D.ambient(tl, DUR);
+  // before: 48 px cells (ruler 2 × 24 px). At 2.0 s the scale is 16^-0.375 = 0.354: 17 px would be too small, so the
+  // cell doubles to 33.9 px (ruler 1.41) and the half lines show at 0.41. At the end 3 px × 8 = 24 px exactly.
+  D.expect(0.3, g.ruler, { scale: 2 }, "the cell starts at 48 px");
+  D.expect(0.3, g.label, { text: "1 cell = 1 unit" }, "one unit per cell at the start");
+  D.expect(2.0, g.ruler, { scale: 1.41 }, "mid-zoom the cell has doubled instead of shrinking under 24 px");
+  D.expect(2.0, g.label, { text: "1 cell = 2 units" }, "the ruler names the doubled cell");
+  D.expect(2.0, g.fine, { opacity: 0.41 }, "the half-size lines are fading, not popping");
+  D.expect(4.7, g.ruler, { scale: 1 }, "at 1/16 the cell is exactly the 24 px minimum");
+  D.expect(4.7, g.label, { text: "1 cell = 8 units" }, "three doublings by the end");
+  D.expect(4.7, doc.firstElementChild, { scale: 0.0625 }, "the card has zoomed out 16×");
+</script>

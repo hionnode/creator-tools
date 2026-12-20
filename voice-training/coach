@@ -1,0 +1,5 @@
+#!/bin/sh
+# ./coach <command> — runs the coach inside this folder's uv environment (see README.md).
+DIR="$(cd "$(dirname "$0")" && pwd)"
+export PYTHONPATH="$DIR/src${PYTHONPATH:+:$PYTHONPATH}"
+exec uv run --quiet --project "$DIR" python -m coach "$@"

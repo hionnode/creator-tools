@@ -1,0 +1,13 @@
+#!/bin/sh
+# Runs the explainer engine on this project (see .xv.toml).
+#   XV_ENGINE   the engine folder, when this project does not sit inside it
+#   XV_PYTHON   a Python that has Playwright, to use instead of the engine's uv environment
+ENGINE="${XV_ENGINE:-$(cd "$(dirname "$0")" && pwd)/..}"
+if [ ! -f "$ENGINE/xv.py" ]; then
+  echo "xv: no engine at $ENGINE (set XV_ENGINE to the folder that holds xv.py)" >&2
+  exit 1
+fi
+if [ -n "$XV_PYTHON" ]; then
+  exec "$XV_PYTHON" "$ENGINE/xv.py" "$@"
+fi
+exec uv run --quiet --project "$ENGINE" python "$ENGINE/xv.py" "$@"

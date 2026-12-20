@@ -1,0 +1,35 @@
+<!-- screens: none -->
+<script>
+  // D.callout: a hand-drawn ring (two seeded rough.js ellipses), a connector and a label chip that pops in.
+  // Side "auto": a target left of 62 % of the screen gets its label on the right, one right of it on the left.
+  // Checks: the label is hidden until the ring starts, the ring draws on (not jumps), each label lands on its side
+  // inside the 80 px safe margin, and it has settled (scale 1, opacity 1) by the returned end.
+  const phrase = (t, b, size) => D.add(`<div style="width:${b.w}px;height:${b.h}px;display:flex;align-items:center;justify-content:center;font:600 ${size}px/1 var(--display);color:var(--ink)">${t}</div>`,
+    { visible: true, css: { left: b.x + "px", top: b.y + "px" } });
+  D.add(`<div style="width:1200px;height:640px;background:#FFFFFF;border:1px solid var(--line);border-radius:10px"></div>`,
+    { visible: true, css: { left: "120px", top: "130px" } });
+  const A = { x: 260, y: 260, w: 300, h: 70 }, B = { x: 1000, y: 560, w: 220, h: 70 };
+  phrase("1,240 files", A, 56);
+  phrase("2019", B, 64);
+  const a = D.callout(tl, 0.4, A, "one source each", { color: "red", seed: 3 });
+  const b = D.callout(tl, 1.6, B, "when it moved", { color: "blue", seed: 8, width: 280 });
+  D.ambient(tl, DUR);
+  // Desk.calloutLayout for A (centre x 410 < 0.62 × 1440 = 892.8 → right): ring rx = 150 × 1.12 + 20 = 188,
+  // label x = 410 + 188 + 28 = 626, y = 295 − 30 = 265. For B (centre x 1110 → left): rx = 110 × 1.12 + 20 = 143.2,
+  // label x = 1110 − 143.2 − 28 − 280 = 658.8, y = 595 − 30 = 565. Both inside [80, 1440 − 80 − width] × [80, 900 − 80 − 60].
+  D.expect(0.35, a.label, { opacity: 0, visible: false }, "the label is hidden before the ring starts");
+  const n = a.ring[0].querySelectorAll("path").length;  // rough.js may split the ellipse into strokes
+  D.expect(0.4 + 0.6 / n / 2, a.ring[0].querySelector("path"), { dashoffset: 0.505 }, "half-way through the ring's first stroke: drawing on");
+  D.expect(1.7, a.ring[0].querySelector("path"), { dashoffset: 0, visible: true }, "the first ring is fully drawn");
+  D.expect(1.7, a.connector, { dashoffset: 0 }, "the connector has drawn on");
+  D.expect(1.7, a.wrap, { x: 626, y: 265 }, "auto side: the label sits right of the left-hand target");
+  D.expect(1.6, a.label, { scale: 1, opacity: 1, visible: true }, "the first label has settled by its end");
+  D.expect(1.55, b.label, { opacity: 0, visible: false }, "the second label is hidden before its ring starts");
+  D.expect(3.6, b.wrap, { x: 658.8, y: 565 }, "auto side: the label sits left of the right-hand target");
+  D.expect(2.8, b.label, { scale: 1, opacity: 1, visible: true }, "the second label has settled by its end");
+  // the side and safe-margin rules, from the returned layout (the build fails on a throw)
+  if (!(a.layout.label.x > A.x + A.w && b.layout.label.x + b.layout.label.w < B.x)) throw new Error("callout: a label is on the wrong side");
+  for (const L of [a.layout, b.layout])
+    if (L.label.x < 80 || L.label.y < 80 || L.label.x + L.label.w > 1360 || L.label.y + L.label.h > 820) throw new Error("callout: a label is outside the safe margin");
+  if (Math.abs(a.end - 1.6) > 1e-9 || Math.abs(b.end - 2.8) > 1e-9) throw new Error(`callout: end moved (${a.end}, ${b.end})`);
+</script>

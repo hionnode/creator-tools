@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Channel Desk</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="bare">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-lib" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6H3v-6z"/></symbol>
+  <symbol id="i-reels" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M7 7h10M7 17h10"/></symbol>
+  <symbol id="i-shoot" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></symbol>
+  <symbol id="i-expl" viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="2"/></symbol>
+  <symbol id="i-ins" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></symbol>
+  <symbol id="i-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-updown" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4h12v16H6z"/><path d="M9 9l6 3-6 3z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></symbol>
+  <symbol id="i-keys" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></symbol>
+</svg>
+
+<div id="app">
+  <aside id="rail">
+    <button class="switch" id="switch" aria-label="Switch channel"><span class="avatar" id="rail-avatar"></span><span class="who"><b id="rail-title">Channel desk</b><span class="small muted" id="rail-sub"></span></span><svg class="ico"><use href="#i-updown"/></svg></button>
+    <div id="switch-menu" class="card hidden"></div>
+    <div style="height:6px"></div>
+    <a class="nav" href="#/library" data-nav="library"><svg class="ico"><use href="#i-lib"/></svg>Library</a>
+    <a class="nav" href="#/inbox" data-nav="inbox"><svg class="ico"><use href="#i-inbox"/></svg>Inbox<span class="cnt hidden" id="nav-inbox"></span></a>
+    <a class="nav" href="#/reels" data-nav="reels"><svg class="ico"><use href="#i-reels"/></svg>Reels<span class="cnt dimc hidden" id="nav-reels"></span></a>
+    <a class="nav" href="#/shoots" data-nav="shoots"><svg class="ico"><use href="#i-shoot"/></svg>Shoots</a>
+    <a class="nav" href="#/explainers" data-nav="explainers"><svg class="ico"><use href="#i-expl"/></svg>Approvals<span class="cnt hidden" id="nav-explainers"></span></a>
+    <a class="nav" href="#/insights" data-nav="insights"><svg class="ico"><use href="#i-ins"/></svg>Insights</a>
+    <a class="nav" href="#/settings" data-nav="settings"><svg class="ico"><use href="#i-set"/></svg>Settings</a>
+    <div class="foot">
+      <button class="status" id="st-computer" title="Open activity"><span class="dot" id="st-computer-dot"></span><span class="who"><b>This computer</b><span id="st-computer-sub">checking…</span></span></button>
+      <button class="status" id="st-engine" title="Open activity"><span class="dot" id="st-engine-dot"></span><span class="who"><b>Your agent</b><span id="st-engine-sub">not connected</span></span></button>
+    </div>
+  </aside>
+
+  <div id="content">
+    <header id="top">
+      <div id="crumbs"></div>
+      <div class="spacer"></div>
+      <form id="nav-search" class="navsearch"><svg class="ico"><use href="#i-search"/></svg><input name="q" placeholder="Search titles, transcripts, comments" autocomplete="off"></form>
+      <div id="top-actions"></div>
+      <div id="conn" class="conn" title="connection"><i></i><span>connecting</span></div>
+    </header>
+    <main id="screen"></main>
+  </div>
+
+  <nav id="tabbar">
+    <a href="#/library" data-nav="library"><svg class="ico"><use href="#i-lib"/></svg>Library</a>
+    <a href="#/inbox" data-nav="inbox"><svg class="ico"><use href="#i-inbox"/></svg>Inbox<span class="cnt hidden" id="tab-inbox"></span></a>
+    <a href="#/reels" data-nav="reels"><svg class="ico"><use href="#i-reels"/></svg>Reels</a>
+    <a href="#/insights" data-nav="insights"><svg class="ico"><use href="#i-ins"/></svg>Insights</a>
+    <a href="#/settings" data-nav="settings"><svg class="ico"><use href="#i-more"/></svg>More</a>
+  </nav>
+</div>
+
+<div id="scrim" class="hidden"></div>
+<aside id="activity" class="drawer hidden" aria-label="Activity">
+  <header><b class="d" style="font-size:17px">Activity</b><span class="small muted" id="act-sub"></span><span class="spacer"></span><button class="ghost" id="act-close" aria-label="Close" style="width:36px;padding:0">✕</button></header>
+  <div class="body" id="act-body"></div>
+  <footer><label><input type="checkbox" id="act-tech">Show technical detail</label><span class="spacer"></span></footer>
+</aside>
+
+<div id="reconnect" class="overlay hidden">
+  <div class="box card">
+    <div id="reconnect-loader" style="width:100%"></div>
+    <h2 id="reconnect-title">Server away…</h2>
+    <p class="muted" id="reconnect-msg">This tab reconnects on its own.</p>
+  </div>
+</div>
+
+<!-- ============ first run ============ -->
+
+<template id="tpl-setup">
+  <section class="onb">
+    <aside class="onb-rail">
+      <div class="brandline"><i><svg class="ico"><use href="#i-play"/></svg></i>Channel Desk</div>
+      <div class="steps" id="onb-steps"></div>
+      <div class="spacer"></div>
+      <div class="small dim">You can edit the brief any time in Settings. Listing reads public pages with yt-dlp; no YouTube login.</div>
+    </aside>
+    <main class="onb-main">
+      <div><h1>Add your channel</h1><p class="lead">Every analyst and the reel selector read the brief. Write it like you'd brief a new editor; two or three sentences is plenty.</p></div>
+      <div class="two">
+        <form id="setup-form">
+          <label class="l">Channel link <input name="url" type="text" required placeholder="https://www.youtube.com/@handle"></label>
+          <label class="l">The brief (optional): what is it, who watches, what do you want more of? <textarea name="description" rows="7" placeholder="e.g. Home woodworking for beginners with a small garage. I want stronger hooks and three Shorts per build. Spell “mortise” right."></textarea></label>
+          <div class="actions left"><button class="primary big" type="submit" id="setup-write">List the channel</button><a class="btn ghost hidden" id="setup-back" href="#/library">Back to the library</a><span class="small muted" id="setup-note">A few seconds for a few hundred videos.</span></div>
+        </form>
+        <div id="setup-loader" class="hidden"></div>
+      </div>
+    </main>
+  </section>
+</template>
+
+<!-- ============ the desk ============ -->
+
+<template id="tpl-library">
+  <section class="page">
+    <div class="toolbar" id="lib-toolbar">
+      <span class="chip" data-view="new">Newest</span><span class="chip" data-view="best">Best vs median</span><span class="chip" data-view="under">Under-performers</span><span class="chip" data-view="todo">Not analysed</span>
+      <span class="vr"></span>
+      <span class="chip" data-kind="video">Long-form</span><span class="chip" data-kind="short">Shorts</span><span class="chip" data-kind="all">All</span>
+      <span class="spacer"></span>
+      <span class="small muted" id="lib-count"></span>
+    </div>
+    <div class="grid" id="lib-grid"></div>
+  </section>
+</template>
+
+<template id="tpl-inbox">
+  <section class="section">
+    <h2>What to change <span class="small" id="inbox-sub"></span></h2>
+    <div id="inbox-list"></div>
+  </section>
+</template>
+
+<template id="tpl-shoots">
+  <section class="section" id="shoots-page"></section>
+</template>
+
+<template id="tpl-explainers">
+  <section class="section" id="explainers-page"></section>
+</template>
+
+<template id="tpl-reels">
+  <section class="section" id="reels-page"></section>
+</template>
+
+<template id="tpl-insights">
+  <section class="insights" id="insights-page"></section>
+</template>
+
+<template id="tpl-settings">
+  <section class="settings">
+    <nav id="set-nav"><a class="nav" data-tab="channels" href="#/settings?tab=channels">Channels</a><a class="nav" data-tab="brief" href="#/settings?tab=brief">Brief &amp; defaults</a><a class="nav" data-tab="brand" href="#/settings?tab=brand">Brand kit</a></nav>
+    <div class="panes" id="set-panes"></div>
+  </section>
+</template>
+
+<template id="tpl-video">
+  <section class="vpage" id="vpage"><div class="vmain" id="v-main"></div><aside class="vside" id="v-side"></aside></section>
+</template>
+
+<template id="tpl-search">
+  <section class="section search"><h2>Search <span class="small" id="search-sub"></span></h2><div id="search-results"></div></section>
+</template>
+
+<!-- ============ reel cutter screens (per video) ============ -->
+
+<template id="tpl-new">
+  <section class="center">
+    <form id="new-form" class="card box form">
+      <h1>Cut reels</h1>
+      <p class="muted">The video is downloaded and prepared on this computer; then your agent proposes cuts for you to review. Nothing renders until you approve.</p>
+      <label class="l">YouTube URL <input name="url" type="url" required placeholder="https://www.youtube.com/watch?v=…"></label>
+      <div class="row">
+        <label class="l">Clips wanted <input name="count" type="number" min="1" max="12" value="5"></label>
+        <label class="l">Aspect <select name="aspect"><option value="9x16">9:16 (Shorts / Reels)</option><option value="1x1">1:1</option><option value="4x5">4:5</option></select></label>
+        <label class="l">Language <input name="language" placeholder="auto"></label>
+      </div>
+      <label class="l">Context for the agent <textarea name="context" rows="3" placeholder="Who is speaking, what it's about, which angle to prioritise, names to spell right…"></textarea></label>
+      <div class="actions"><button class="primary big" type="submit">Start</button></div>
+      <p class="small warn" id="new-note"></p>
+    </form>
+  </section>
+</template>
+
+<template id="tpl-progress">
+  <section class="center">
+    <div class="box card" style="width:640px">
+      <div id="progress-loader"></div>
+      <details class="more" id="progress-more"><summary class="small">Technical detail</summary><pre id="progress-log" class="log"></pre></details>
+      <div class="actions" id="progress-actions"></div>
+    </div>
+  </section>
+</template>
+
+<template id="tpl-review">
+  <section id="review">
+    <div id="stage">
+      <div id="players">
+        <div id="player-wrap">
+          <video id="video" preload="auto" playsinline crossorigin="anonymous"></video>
+          <div id="crop-box"><span id="crop-label"></span></div>
+          <div id="crop-box2"></div>
+          <div id="player-bar">
+            <button id="btn-clipstart" class="ctl" title="Jump to clip start">⇤</button>
+            <button id="btn-back" class="ctl" title="Back 5 s (← 0.1 s, Shift+← 1 s)">−5s</button>
+            <button id="btn-play" class="ctl big" title="Play / pause (Space)">▶</button>
+            <button id="btn-fwd" class="ctl" title="Forward 5 s">+5s</button>
+            <span id="time">0:00 / 0:00</span>
+            <select id="pb-mode" title="Playback mode (P cycles)"><option value="full">Full video</option><option value="reels">Reels only</option><option value="ascut">As cut</option></select>
+            <button id="btn-help" class="ctl" title="Keyboard shortcuts">?</button>
+          </div>
+        </div>
+        <div id="preview-wrap">
+          <div id="preview-stack"><canvas id="preview" width="270" height="480"></canvas><img id="preview-exact" class="hidden" alt=""></div>
+          <div class="small muted">vertical preview · live <button id="btn-exact" class="small" title="Render this exact frame through ffmpeg/libass — what the file will really look like">exact frame</button></div>
+        </div>
+      </div>
+      <div class="tl-label"><span>Full timeline</span><span class="small muted">click to seek · click a block to select it · drag on empty space to add a section</span></div>
+      <canvas id="tl-full" height="64"></canvas>
+      <div class="tl-label"><span id="clip-tl-title">Clip</span><span class="small muted">drag the IN / OUT handles to trim or extend · snaps to words (hold Alt to free)</span></div>
+      <canvas id="tl-clip" height="92"></canvas>
+      <div class="tl-label"><span id="frame-tl-title">Framing</span><span class="small muted">click a segment to choose who / layout · drag the crop box on the video to place it · <kbd>1</kbd> <kbd>2</kbd> speaker · <kbd>W</kbd> wide · <kbd>T</kbd> two-up · <kbd>Z</kbd> zoom · <kbd>\</kbd> split</span></div>
+      <canvas id="tl-frame" height="30"></canvas>
+      <div id="frame-pop" class="hidden"></div>
+      <div class="tl-label"><span id="lanes-title">Overlays · motion · sound</span><span class="small muted">read-only · the agent writes these from your notes · click a block to inspect it</span></div>
+      <canvas id="tl-lanes" height="84"></canvas>
+    </div>
+    <aside id="card" aria-label="Inspector"></aside>
+    <aside id="script" aria-label="Script">
+      <div id="script-head"><span>Script</span><span class="small muted" id="script-count"></span><span class="spacer"></span><button id="btn-add" class="small" title="New section starting at the playhead (or drag on the full timeline)">+ Add</button><label class="small muted wave-toggle"><input type="checkbox" id="wave-mode"> waveform</label></div>
+      <div id="cand-list"></div>
+      <div id="transcript-home" class="hidden">
+        <div class="tl-label"><span>Words <button id="tr-follow" class="small" title="Scroll back to the word being played">↧ to playhead</button></span><span class="small muted">click a word for options · drag to select, then Cut</span></div>
+        <div id="transcript"></div>
+      </div>
+      <div id="word-pop" class="hidden"></div>
+    </aside>
+  </section>
+  <footer id="foot">
+    <div id="foot-count"></div>
+    <input id="global-note" placeholder="Note about the whole set (optional)">
+    <button id="btn-notes" title="Sends your notes; the agent revises and reopens this page">Send notes</button>
+    <button id="btn-approve" class="primary">Approve &amp; cut</button>
+  </footer>
+</template>
+
+<div id="help" class="overlay hidden">
+  <div class="box card">
+    <h2>Shortcuts</h2>
+    <table class="keys">
+      <tr><td><kbd>Space</kbd></td><td>play / pause</td><td><kbd>P</kbd></td><td>cycle playback mode</td></tr>
+      <tr><td><kbd>J</kbd> <kbd>K</kbd></td><td>previous / next clip</td><td><kbd>←</kbd> <kbd>→</kbd></td><td>step 0.1 s (Shift: 1 s)</td></tr>
+      <tr><td><kbd>A</kbd> <kbd>M</kbd> <kbd>R</kbd></td><td>approve / maybe / reject</td><td><kbd>I</kbd> <kbd>O</kbd></td><td>set start / end at playhead</td></tr>
+      <tr><td><kbd>X</kbd></td><td>cut / uncut selected words</td><td><kbd>Esc</kbd></td><td>clear selection</td></tr>
+      <tr><td>double-click a word</td><td>fix its caption text</td><td></td><td></td></tr>
+      <tr><td><kbd>1</kbd> <kbd>2</kbd></td><td>frame speaker 1 / 2 here</td><td><kbd>W</kbd> <kbd>T</kbd></td><td>wide / two-up (stacked) here</td></tr>
+      <tr><td><kbd>G</kbd></td><td>back to auto framing here</td><td><kbd>\</kbd></td><td>split the framing at the playhead</td></tr>
+      <tr><td><kbd>Z</kbd></td><td>zoom here: 1× → 1.5× → 2× (scroll on the crop box for finer steps)</td><td></td><td></td></tr>
+    </table>
+    <p class="muted small">Drag on empty timeline space to add a section. Hold <kbd>Alt</kbd> while dragging a handle to ignore word snapping. "Here" means the framing segment under the playhead; drag the crop box on the video to place a single crop by hand.</p>
+    <div class="actions"><button id="btn-help-close">Close</button></div>
+  </div>
+</div>
+
+<template id="tpl-done">
+  <section class="center">
+    <div class="box card wide">
+      <h1>Clips</h1>
+      <p class="muted" id="done-sub"></p>
+      <div id="results"></div>
+      <div class="actions">
+        <button id="btn-back-video">Back to the video</button>
+        <button id="btn-reopen">Back to review</button>
+        <button id="btn-finish" class="primary">Finish</button>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script src="/static/vendor/anime.umd.min.js"></script>
+<script src="/static/loaders.js"></script>
+<script src="/static/app.js"></script>
+<script src="/static/channel.js"></script>
+</body>
+</html>

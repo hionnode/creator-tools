@@ -1,0 +1,31 @@
+# your channel, videos, transcripts and renders
+data/
+workspaces/
+editor-test-kit/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.m4a
+*.wav
+*.mp3
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# caches
+__pycache__/
+.venv/
+node_modules/
+.DS_Store
+
+# evals: the generated fixture and the runs
+evals/fixtures/
+evals/runs/
+
+# written by `reel.py setup-agent --write` (absolute paths)
+.agents/
+.codex/
+.mcp.json

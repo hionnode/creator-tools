@@ -1,0 +1,19 @@
+<!-- screens: Board -->
+<script>
+  // slow-push-in: D.camSet (a cut to a framing), D.camOn over a union of boxes, D.cam back out slowly. Checks:
+  // each framing's zoom; the cursor counter-scales so it reads the same size at any zoom.
+  D.ambient(tl, DUR);
+  const cam = D.root.querySelector(".dk-cam");
+  D.cursorAt(tl, 0, 980, 600, true);
+  D.camSet(tl, 0, { x: 720, y: 450, k: 1.15 });
+  const lots = D.union(D.box("Ideas", "Board"), D.box("Shortlist", "Board"));
+  D.camOn(tl, 0.6, D.pad(lots, 40), 1.6, { d: 1.2 });
+  const five = D.exact("5", "Board");
+  D.pulse(tl, 2.0, five, { scale: 1.2, times: 1 });
+  D.cam(tl, 2.6, { x: 720, y: 450, k: 1.0, d: 1.6, ease: "power2.inOut" });
+  D.expect(0.0, cam, { scale: 1.15 }, "camSet cuts straight to its framing");
+  D.expect(1.9, cam, { scale: 1.6 }, "camOn frames the two lists");
+  D.expect(1.9, D.cursor, { scale: 0.657 }, "the cursor counter-scales at 1.6 (1.15 / 1.75)");
+  D.expect(2.5, five, { scale: 1 }, "D.exact hit the lone \"5\" (not \"15\"), which pulsed and settled");
+  D.expect(4.3, cam, { scale: 1, x: 0, y: 0 }, "back to the full screen");
+</script>

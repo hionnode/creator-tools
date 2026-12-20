@@ -1,0 +1,31 @@
+<!-- screens: none -->
+<script>
+  // Marks on text: keyword-box (D.outline + a side note), underline-draw (clean D.shape line and hand-drawn
+  // D.rough), strike-and-replace (D.strike), redaction-bar (D.redact, staggered). Placeholder words only.
+  const word = (t, x, y, w, size = 34) => D.add(`<div style="width:${w}px;height:56px;display:flex;align-items:center;justify-content:center;font:600 ${size}px/1 var(--body);color:var(--ink)">${t}</div>`,
+    { visible: true, css: { left: x + "px", top: y + "px" } });
+  word("key word", 120, 140, 260);
+  const outline = D.outline(tl, 0.4, { x: 120, y: 140, w: 260, h: 56 }, { color: "red" });
+  const note = D.add(`<div style="font:500 22px/1.3 var(--body);color:var(--muted)">a small side note</div>`, { css: { left: "420px", top: "156px" } });
+  D.reveal(tl, 0.8, note, { x: -10 });
+  word("clean underline", 120, 290, 300, 30);
+  D.shape(tl, 1.1, "line", { x: 130, y: 346, w: 280, h: 8 }, { color: "amber", sw: 5, pad: 0, d: 0.45 });
+  word("hand-drawn", 560, 290, 240, 30);
+  D.rough(tl, 1.3, "underline", { x: 570, y: 330, w: 220, h: 16 }, { seed: 4, color: "amber", pad: 0, d: 0.5 });
+  const old = word("old value 1,200", 120, 440, 300, 30);
+  const neu = word("new value 1,450", 470, 440, 300, 30);
+  D.hideAtStart(tl, neu);
+  D.strike(tl, 1.8, { x: 130, y: 440, w: 280, h: 56 }, { target: old, replace: neu });
+  const bars = [120, 330, 540].map((x, i) => {
+    word(["first", "second", "third"][i], x, 590, 180, 30);
+    return D.redact(tl, 2.8 + i * 0.3, { x: x + 10, y: 598, w: 160, h: 40 }, { from: "left" });
+  });
+  D.ambient(tl, DUR);
+  D.expect(1.0, outline, { opacity: 1, scale: 1 }, "keyword box has drawn on");
+  D.expect(1.2, note, { opacity: 1, x: 0 }, "the side note has slid in");
+  D.expect(1.7, D.over.querySelectorAll("svg path")[0], { dashoffset: 0 }, "the clean underline is fully drawn");
+  D.expect(2.6, old, { opacity: 0.45 }, "struck text dims");
+  D.expect(2.6, neu, { opacity: 1, y: 0 }, "the replacement has risen in");
+  D.expect(2.7, bars[0], { scale: 1 }, "redaction bars cover from the first frame");
+  D.expect(3.9, bars[2], { scale: 0 }, "the last bar has wiped away");
+</script>

@@ -1,0 +1,32 @@
+<!-- screens: none -->
+<script>
+  // count-up: D.count (integer with suffix, one decimal, a count-down) and D.stagger for the labels. Seek-safe:
+  // the text is a function of timeline time. Checks: start values, end values, labels settled.
+  const css = (x, y) => ({ left: x + "px", top: y + "px" });
+  const num = (x, start) => D.add(`<div style="font:600 96px/1 var(--display);color:#16212E;font-variant-numeric:tabular-nums">${start}</div>`,
+    { visible: true, css: css(x, 300) });
+  const lab = (x, t) => D.add(`<div style="font:500 22px/1.2 var(--body);color:#5A564C">${t}</div>`, { visible: true, css: css(x, 430) });
+  const a = num(170, "0%"), b = num(600, "0.0"), c = num(1010, "12");
+  const g = D.add(`<div style="font:600 96px/1 var(--display);color:#16212E;font-variant-numeric:tabular-nums">0</div>`,
+    { visible: true, css: css(170, 560) });
+  const labels = [lab(170, "integer · suffix"), lab(600, "one decimal"), lab(1010, "counting down"),
+    D.add(`<div style="font:500 22px/1.2 var(--body);color:#5A564C">grouped thousands · fixed separator</div>`,
+      { visible: true, css: css(170, 690) })];
+  D.hideAtStart(tl, labels);
+  D.stagger(tl, 0.3, labels, { y: 16 });
+  // D.count rewrites the text of the element it gets: give it the styled inner element, not the D.add wrapper
+  // (counting into the wrapper replaces the styled child with bare text and the font is lost)
+  D.count(tl, 0.8, a.firstElementChild, 0, 97, { d: 1.2, suffix: "%" });
+  D.count(tl, 0.9, b.firstElementChild, 0, 8.1, { d: 1.2, decimals: 1 });
+  D.count(tl, 1.0, c.firstElementChild, 12, 3, { d: 1.2, ease: "power1.inOut" });
+  // thousands grouped with a fixed "," (never the machine's locale): "48,000", not "48000"
+  D.count(tl, 1.1, g.firstElementChild, 0, 48000, { d: 1.4, sep: "," });
+  D.ambient(tl, DUR);
+  D.expect(0.5, a.firstElementChild, { text: "0%", scale: 1 }, "the integer starts at its from value");
+  D.expect(0.5, labels[0], { visible: true }, "the first label is already in");
+  D.expect(2.5, a, { text: "97%" }, "integer with suffix ends exactly");
+  D.expect(2.5, b, { text: "8.1" }, "one decimal ends exactly");
+  D.expect(2.5, c, { text: "3" }, "the count-down ends exactly");
+  D.expect(2.5, labels[2], { y: 0, opacity: 1 }, "staggered labels have settled");
+  D.expect(2.6, g, { text: "48,000" }, "grouped thousands end exactly, with the separator");
+</script>

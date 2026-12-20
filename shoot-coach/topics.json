@@ -1,0 +1,1069 @@
+{
+  "checked": "2026-12-20",
+  "topics": {
+    "shot-sizes": {
+      "name": "Shot size",
+      "stage": "filming",
+      "means": "Shot size is how much of the person or thing fills the frame, from wide (whole body and place) to close-up (face or detail).",
+      "look_for": "Pause the clip. Can you see the whole body, waist up, chest up, or only the face? Name it, then check that the next shot is clearly different.",
+      "fix": "Keep the phone on the main lens and walk: far for wide, nearer for medium, close for detail. Chest up suits most talking clips.",
+      "videos": [
+        {
+          "id": "AyML8xuKfoc",
+          "title": "Ultimate Guide to Camera Shots: Every Shot Size Explained [The Shot List, Ep 1]",
+          "channel": "StudioBinder",
+          "language": "en",
+          "minutes": 12.7,
+          "start": 0,
+          "why": "Shows each size with film examples; medium shots start at 7:18.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "vA0p2-KkW2k",
+          "title": "Best Shots & Camera Angles to Enhance your Films",
+          "channel": "Cine With Rakshaa",
+          "language": "hi",
+          "minutes": 10.8,
+          "start": 0,
+          "why": "Hindi walkthrough of sizes and angles with examples.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "BNupOHHmOLk",
+          "title": "Shot Size for Beginners",
+          "channel": "Bluelight Media",
+          "language": "en",
+          "minutes": 3.2,
+          "start": 0,
+          "why": "Three-minute beginner version of the sizes.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "camera-angles": {
+      "name": "Camera angle",
+      "stage": "filming",
+      "means": "Camera angle is where the lens sits compared with the subject: level, above, below, overhead or tilted.",
+      "look_for": "Look at the face or product. Do you look up at it, down at it, or straight at it? Was that a choice?",
+      "fix": "Film the same action three times: phone at chest height, held overhead, and resting on the floor or a low stool. Keep the one that shows the action best.",
+      "videos": [
+        {
+          "id": "SlNviMsi0K0",
+          "title": "12 CAMERA ANGLES to Enhance Your Films",
+          "channel": "Full Time Filmmaker",
+          "language": "en",
+          "minutes": 10.6,
+          "start": 48,
+          "why": "Demonstrates twelve angles with examples, in under eleven minutes.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "vA0p2-KkW2k",
+          "title": "Best Shots & Camera Angles to Enhance your Films",
+          "channel": "Cine With Rakshaa",
+          "language": "hi",
+          "minutes": 10.8,
+          "start": 0,
+          "why": "Hindi explanation of common angles and when to use them.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "eye-level": {
+      "name": "Eye level",
+      "stage": "filming",
+      "means": "Eye level means the lens is at the same height as the speaker's eyes and the phone is not tilted.",
+      "look_for": "If you see a lot of ceiling, or up the nostrils, the phone is too low. If the forehead looks large, it is too high.",
+      "fix": "Stack books or a steel dabba under the phone until the lens meets your eyes, then keep the phone upright.",
+      "videos": [
+        {
+          "id": "4PaehE_7zsk",
+          "title": "How to Film Yourself With Your Phone (Like a Pro)",
+          "channel": "Think Media",
+          "language": "en",
+          "minutes": 10.4,
+          "start": 113,
+          "why": "Phone height and framing; stop before the microphone plug at 5:27.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "egYzeyqF1n8",
+          "title": "How to Look Your BEST on Camera: PRO Talking Head Video Setup Basics",
+          "channel": "Fearless on Camera",
+          "language": "en",
+          "minutes": 12.4,
+          "start": 244,
+          "why": "Shows camera height and framing for a talking clip.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "rule-of-thirds": {
+      "name": "Rule of thirds",
+      "stage": "filming",
+      "means": "The rule of thirds is a guide that puts the subject on lines dividing the frame into three, instead of in the middle.",
+      "look_for": "Turn on the camera grid. Is the subject on a line on purpose, centred on purpose, or drifting between the two?",
+      "fix": "Turn on the grid. For talking to camera, centre yourself with your eyes near the top line. For a side view, put yourself on one side line.",
+      "videos": [
+        {
+          "id": "hC3clRr7K70",
+          "title": "The Rule of Thirds, Head Room and Lead Room - What are they?",
+          "channel": "Hey Teacher!",
+          "language": "en",
+          "minutes": 3.8,
+          "start": 35,
+          "why": "Short, clear, and says you need not always follow it.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "fmaSryvySi8",
+          "title": "Composition & Framing Rules - Explained In Hindi",
+          "channel": "Vikrantthakur Visuals",
+          "language": "hi",
+          "minutes": 6.4,
+          "start": 78,
+          "why": "Hindi explanation of thirds with framing examples.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "headroom": {
+      "name": "Headroom",
+      "stage": "filming",
+      "means": "Headroom is the gap between the top of the head and the top of the frame; a small gap is the usual convention.",
+      "look_for": "Pause the clip. Is the head touching the top edge, or is there so much space that the person seems to sink?",
+      "fix": "Tilt the phone or move it until a small gap remains and the eyes sit about a third of the way down. Tight close-ups may cut the top of the hair.",
+      "videos": [
+        {
+          "id": "dG9thf_bR_M",
+          "title": "What is Head Room? | Filmmaking Basics",
+          "channel": "Creative Path Films",
+          "language": "en",
+          "minutes": 4.6,
+          "start": 0,
+          "why": "Compares too little, too much and balanced headroom.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "hC3clRr7K70",
+          "title": "The Rule of Thirds, Head Room and Lead Room - What are they?",
+          "channel": "Hey Teacher!",
+          "language": "en",
+          "minutes": 3.8,
+          "start": 105,
+          "why": "Quick recap with side-by-side framing examples.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "background-separation": {
+      "name": "Background separation",
+      "stage": "filming",
+      "means": "Background separation is making the person stand out from what is behind them, using distance, light or colour.",
+      "look_for": "Squint at the frame. Does the head stay distinct, or merge with a wall, shelf or pole behind it?",
+      "fix": "Move yourself a few steps from the wall, clear whatever is behind your head, and wear a colour unlike the background.",
+      "videos": [
+        {
+          "id": "egYzeyqF1n8",
+          "title": "How to Look Your BEST on Camera: PRO Talking Head Video Setup Basics",
+          "channel": "Fearless on Camera",
+          "language": "en",
+          "minutes": 12.4,
+          "start": 642,
+          "why": "Same speaker near the wall and away from it.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "Ya3HloNKBhE",
+          "title": "5 Tips for Leveling up your Talking Head Shots!",
+          "channel": "Thomas J McClure",
+          "language": "en",
+          "minutes": 13.8,
+          "start": 381,
+          "why": "Adds foreground, distance and background layers to talking shots.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "leading-space": {
+      "name": "Leading space (looking room)",
+      "stage": "filming",
+      "means": "Leading space is the empty room in front of where a person looks or moves; by convention it is larger than the space behind.",
+      "look_for": "Is there more space in front of the nose than behind the head? If not, the person seems to face a wall.",
+      "fix": "Shift the phone sideways until the larger gap is on the side the person faces. This does not apply when you look into the lens.",
+      "videos": [
+        {
+          "id": "w3Shy7VTqeQ",
+          "title": "Looking Room, Lead Room & Short Siding | Filmmaking Tutorials | Filmmaking Basics",
+          "channel": "Creative Path Films",
+          "language": "en",
+          "minutes": 3.9,
+          "start": 0,
+          "why": "Four-minute explanation with correct and deliberately broken examples.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "fmaSryvySi8",
+          "title": "Composition & Framing Rules - Explained In Hindi",
+          "channel": "Vikrantthakur Visuals",
+          "language": "hi",
+          "minutes": 6.4,
+          "start": 177,
+          "why": "Hindi explanation, straight to the leading-space section.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "window-light": {
+      "name": "Window light",
+      "stage": "filming",
+      "means": "Window light is daylight from a window used as the main light on a face or object.",
+      "look_for": "Look at the eyes and cheeks. Is the face lit from the front or side, with soft shadow edges?",
+      "fix": "Switch the room lights off, face the window or turn a little to one side, and hang a thin white curtain if sun comes straight in.",
+      "videos": [
+        {
+          "id": "AT_eHJ663kQ",
+          "title": "How to Film Yourself Using Window Light (Natural Lighting Tips)",
+          "channel": "Wonderful Ida",
+          "language": "en",
+          "minutes": 3.6,
+          "start": 0,
+          "why": "Shows facing, side and behind-window positions clearly.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "NA2qDnjdCXA",
+          "title": "How To Shoot Videos of Yourself with iPhone Using Natural Light",
+          "channel": "The Modern Videographer",
+          "language": "en",
+          "minutes": 3.2,
+          "start": 0,
+          "why": "iPhone example of soft window light for talking.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "backlight": {
+      "name": "Backlight",
+      "stage": "filming",
+      "means": "Backlight is light coming from behind the subject; if it is much stronger than the front light, the face goes dark.",
+      "look_for": "Compare the face with the window or sky behind it. Is the background bright while the face is hard to read?",
+      "fix": "Turn around so the window faces you. If you cannot, close the curtain, or bounce light back with white card, a bedsheet or a thali lined with paper.",
+      "videos": [
+        {
+          "id": "rGcAM1CNEU0",
+          "title": "Look Better on Video Calls With These Easy Lighting Tips",
+          "channel": "NYT Wirecutter",
+          "language": "en",
+          "minutes": 4.1,
+          "start": 20,
+          "why": "Plain home demonstration of a window behind you.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "6mhO6_v7p-0",
+          "title": "5 Mobile Videography Tips for Beginners (Hindi)",
+          "channel": "Kunal Malhotra",
+          "language": "hi",
+          "minutes": 7.5,
+          "start": 0,
+          "why": "Hindi phone comparison of backlight and front light.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "mixed-light": {
+      "name": "Mixed light and white balance",
+      "stage": "filming",
+      "means": "Mixed light means lamps of different colour, such as blue daylight and yellow bulbs, hit the same scene, so one colour setting cannot fix both.",
+      "look_for": "Look at skin and a white object. Is one side blue and the other orange, or does the colour shift during the clip?",
+      "fix": "Use one kind of light. Switch off the bulbs when using the window, or close the curtain and use only matching bulbs. Lock white balance if your phone offers it.",
+      "videos": [
+        {
+          "id": "rGcAM1CNEU0",
+          "title": "Look Better on Video Calls With These Easy Lighting Tips",
+          "channel": "NYT Wirecutter",
+          "language": "en",
+          "minutes": 4.1,
+          "start": 60,
+          "why": "Explains why window and lamp light clash.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "Ve2j2GW_Cqo",
+          "title": "White Balance For Video EXPLAINED: How Cameras See Color & Light",
+          "channel": "Matt WhoisMatt Johnson",
+          "language": "en",
+          "minutes": 6.2,
+          "start": 0,
+          "why": "Explains colour temperature and why auto white balance struggles.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "exposure-lock": {
+      "name": "Exposure lock",
+      "stage": "filming",
+      "means": "Exposure lock stops the phone changing brightness by itself during a shot.",
+      "look_for": "Watch a plain wall in the clip. Does the picture get brighter or darker when you move or a hand enters?",
+      "fix": "Touch and hold on the face until the lock sign appears, then slide to adjust brightness. Reset it when the light changes.",
+      "videos": [
+        {
+          "id": "g-y9m_DsB2Q",
+          "title": "Filming Videos with iPhone: Fix Lighting & Exposure Changes with Auto Exposure Lock",
+          "channel": "Justin Brown - Primal Video",
+          "language": "en",
+          "minutes": 4.7,
+          "start": 64,
+          "why": "Shows the brightness jump and the lock on a phone.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "7hB1JhmTg6o",
+          "title": "Beginner iPhone Photography - Level Up: The AE/AF LOCK function",
+          "channel": "The Leisure Geek",
+          "language": "en",
+          "minutes": 5.3,
+          "start": 60,
+          "why": "Slow iPhone walkthrough, shown on photos.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "focus-lock": {
+      "name": "Focus lock",
+      "stage": "filming",
+      "means": "Focus lock holds sharpness at one distance so the phone does not hunt for something else.",
+      "look_for": "Look at the eyes or the product label. Do they stay sharp when a hand passes in front?",
+      "fix": "Wipe the lens, touch and hold on the subject until it locks, then keep the same distance. Lock again if you move nearer or farther.",
+      "videos": [
+        {
+          "id": "hf9SROucs0Y",
+          "title": "How To Lock Focus and Exposure On iPhone - Enable AE/AF Lock On iPhone",
+          "channel": "WebPro Education",
+          "language": "en",
+          "minutes": 2.2,
+          "start": 0,
+          "why": "Two-minute iPhone demonstration of the lock.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "9TeeOwVfbSA",
+          "title": "How to lock focus while shooting videos on samsung",
+          "channel": "Make Knowledge Free",
+          "language": "en",
+          "minutes": 2.3,
+          "start": 0,
+          "why": "Samsung demonstration with a hand crossing the product.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "lens-choice": {
+      "name": "Lens choice and zoom",
+      "stage": "filming",
+      "means": "Phone lenses show a wide, normal or narrower view; digital zoom only crops and enlarges the picture.",
+      "look_for": "Are faces near the edge stretched, or does fine detail look smeared? The first suggests ultra-wide, the second suggests heavy zoom.",
+      "fix": "Start with the 1x main camera and walk closer instead of pinching. Use a marked preset such as 2x or 3x for portraits. Keep 0.5x for places, not close faces.",
+      "videos": [
+        {
+          "id": "jLOLuZtn4Rk",
+          "title": "Wide vs Ultrawide vs Telephoto cameras on smartphones!",
+          "channel": "SiTechs",
+          "language": "en",
+          "minutes": 5.6,
+          "start": 65,
+          "why": "Phone lenses, preset zooms and why to step closer.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "I8dFuJ4AgIs",
+          "title": "Secrets For Choosing The Correct iPhone Camera Lens",
+          "channel": "iPhone Photography School",
+          "language": "en",
+          "minutes": 20.6,
+          "start": 65,
+          "why": "Compares each iPhone lens on location; long, 20 minutes.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "P5Ro45k0UJE",
+          "title": "Optical Zoom vs Digital Zoom: Which is Better? (Hindi)",
+          "channel": "Kunal Malhotra",
+          "language": "hi",
+          "minutes": 9.0,
+          "start": 0,
+          "why": "Hindi; optical against digital zoom only, uses DSLR terms.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "stabilise": {
+      "name": "Stabilising the shot",
+      "stage": "filming",
+      "means": "Stabilising means keeping the phone steady, or moving it smoothly and on purpose.",
+      "look_for": "Watch the edges of the frame and any straight line. Do they jitter or bounce with each step?",
+      "fix": "Rest the phone on books, a shelf or a water bottle. Handheld, use both hands, tuck elbows in, and move from bent knees.",
+      "videos": [
+        {
+          "id": "-fU69dMu8dU",
+          "title": "iPhone Smooth Handheld Moves - No Gimbal!",
+          "channel": "Brandon Li",
+          "language": "en",
+          "minutes": 10.1,
+          "start": 0,
+          "why": "Practical body movement for smooth phone shots, without equipment.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "_BythcDAcfQ",
+          "title": "5 Tricks to Shoot Cinematic Videos WITHOUT a Gimbal !",
+          "channel": "NSB Pictures",
+          "language": "hi",
+          "minutes": 4.7,
+          "start": 0,
+          "why": "Hindi; five handheld movement tips for any camera.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "frame-rate": {
+      "name": "Frame rate",
+      "stage": "filming",
+      "means": "Frame rate is how many pictures the phone records each second, written as fps.",
+      "look_for": "Check the file details. Then look at a moving hand, and look for pulsing bands under indoor lights.",
+      "fix": "Use 30 fps for everyday reels and 60 only for slow motion or fast action. If indoor lights flicker, film by the window, or try 25 or 50 fps.",
+      "videos": [
+        {
+          "id": "jeMLBKuxfJM",
+          "title": "Frame Rate Explained: 24fps, 30fps, 60fps – Choose the Right Look for Your Videos",
+          "channel": "Victor Melchor",
+          "language": "en",
+          "minutes": 3.8,
+          "start": 0,
+          "why": "Compares 24, 30 and 60 with their usual uses.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "_8UuxbrMZD4",
+          "title": "FRAMES PER SECOND Explained | 24fps vs 30fps vs 60fps | Learn Photography in Hindi",
+          "channel": "Kunal Malhotra",
+          "language": "hi",
+          "minutes": 6.0,
+          "start": 0,
+          "why": "Hindi; flicker and India's 50 Hz power at 4:24.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "b-roll-sequence": {
+      "name": "B-roll sequence",
+      "stage": "filming",
+      "means": "A B-roll sequence is a set of shots of one action from different distances and angles, which can be joined to show it happening.",
+      "look_for": "Count the different views of one action. Do you have at least a wide, a medium and a close detail?",
+      "fix": "Make chai five times over: the whole kitchen, waist up, hands, the cup, and over your shoulder. Hold each shot still for about ten seconds.",
+      "videos": [
+        {
+          "id": "4PaehE_7zsk",
+          "title": "How to Film Yourself With Your Phone (Like a Pro)",
+          "channel": "Think Media",
+          "language": "en",
+          "minutes": 10.4,
+          "start": 405,
+          "why": "Shows wide, medium, close and over-shoulder shots on a phone.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "2N4hEbcX2N8",
+          "title": "Use This Formula To NEVER MISS A SHOT!",
+          "channel": "Jeven Dovey",
+          "language": "en",
+          "minutes": 5.0,
+          "start": 0,
+          "why": "Nine-shot checklist for when you get stuck.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "continuity-180": {
+      "name": "180-degree rule",
+      "stage": "filming",
+      "means": "The 180-degree rule is a convention that keeps the camera on one side of an imaginary line through the action, so left and right stay the same between shots.",
+      "look_for": "Play two joined shots. Does the person suddenly face or move the other way?",
+      "fix": "Put a strip of tape or a dupatta on the floor along the line of action and keep the phone on one side. To cross, film the move or use a neutral shot between.",
+      "videos": [
+        {
+          "id": "iW0bKUfvH2c",
+          "title": "The 180 Degree Rule in Film (and How to Break The Line) #180degreerule",
+          "channel": "StudioBinder",
+          "language": "en",
+          "minutes": 5.8,
+          "start": 0,
+          "why": "Clear diagrams, film examples and ways to break it.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "LhsP35ZrfSk",
+          "title": "180 Degree Rule in Filmmaking | All about 180 degree rule in bollywood | Virendra Rathore |Joinfilms",
+          "channel": "JoinFilms",
+          "language": "hi",
+          "minutes": 9.3,
+          "start": 60,
+          "why": "Hindi explanation using familiar Bollywood scenes.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "clean-audio": {
+      "name": "Clean audio",
+      "stage": "filming",
+      "means": "Clean audio means the voice is clear and much louder than everything else in the recording.",
+      "look_for": "Close your eyes and listen on earphones. Can you follow every word, or do you notice the fan, traffic or fridge?",
+      "fix": "Switch off the fan and move away from the fridge. Put a second phone or wired earphone mic just out of frame, near your mouth. Record a short test.",
+      "videos": [
+        {
+          "id": "0yxcAphy_cU",
+          "title": "4 Tips to Improve Your Audio When Recording with a Smartphone",
+          "channel": "B&H Photo Video Pro Audio",
+          "language": "en",
+          "minutes": 10.4,
+          "start": 0,
+          "why": "Four phone audio tips, from a shop that sells microphones.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "wd_f7iYbFrA",
+          "title": "How To Use A Lavalier Mic | How-To Guide",
+          "channel": "RØDE",
+          "language": "en",
+          "minutes": 5.5,
+          "start": 0,
+          "why": "Clip-on mic placement and rustle; maker mentions its products.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "room-echo": {
+      "name": "Room echo",
+      "stage": "filming",
+      "means": "Room echo is your voice bouncing off hard walls and floors and reaching the microphone late.",
+      "look_for": "Clap once in the room, then listen to the end of your words. Is there a ring or a hollow tail?",
+      "fix": "Move the mic nearer, leave the bare kitchen or bathroom, and add soft things: curtains, a mattress, a razai or quilts just out of frame.",
+      "videos": [
+        {
+          "id": "uzyEaVYCk3s",
+          "title": "Reduce Echo and Reverb with Sound Blankets",
+          "channel": "Curtis Judd",
+          "language": "en",
+          "minutes": 5.6,
+          "start": 0,
+          "why": "Kitchen recording before and after hanging blankets.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "NX5o9uPWP_I",
+          "title": "Echoey Room? Here’s How to Fix it",
+          "channel": "SoundSettle",
+          "language": "en",
+          "minutes": 5.5,
+          "start": 47,
+          "why": "Explains soft furnishings and why bare rooms ring.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "wind-noise": {
+      "name": "Wind noise",
+      "stage": "filming",
+      "means": "Wind noise is the low rumble made when moving air hits the microphone.",
+      "look_for": "Listen on earphones for rumble or thumps that come and go with the breeze, even when nobody speaks.",
+      "fix": "Turn your back to the wind so your body shields the phone, or stand behind a wall. Use a foam or fur cover on a mic, or record the voice again indoors.",
+      "videos": [
+        {
+          "id": "SBG3KXLyGcQ",
+          "title": "How To Reduce Wind Noise When Recording Outside | Audio for Film 101 – Episode 1",
+          "channel": "RØDE",
+          "language": "en",
+          "minutes": 2.7,
+          "start": 0,
+          "why": "Short demonstration of shielding and windshields, from a mic maker.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "s_0PF1pogy8",
+          "title": "Avoiding wind noise when recording video on a mobile phone",
+          "channel": "Photic Design",
+          "language": "en",
+          "minutes": 8.9,
+          "start": 0,
+          "why": "Phone-specific tests of cheap wind covers.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "look-at-lens": {
+      "name": "Looking at the lens",
+      "stage": "filming",
+      "means": "Looking at the lens means pointing your eyes at the small camera hole, not at your own face on screen.",
+      "look_for": "Pause on a few frames. Are the eyes aimed at you, or slightly down or sideways?",
+      "fix": "Stick a small arrow or sticker beside the lens, and cover the screen with paper once the frame is set.",
+      "videos": [
+        {
+          "id": "ZnzBidq-5mw",
+          "title": "Where to Look When Recording with Your Phone | Video Making Tips",
+          "channel": "Presentation Pro | How to Speak",
+          "language": "en",
+          "minutes": 3.9,
+          "start": 53,
+          "why": "Phone-specific demonstration of where the eyes should go.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "AYcqLymo6M4",
+          "title": "📸 How to Talk to a Camera (Even if You've Never Done it Before!)",
+          "channel": "Think Media",
+          "language": "en",
+          "minutes": 4.8,
+          "start": 0,
+          "why": "Practical ways to feel comfortable speaking to a lens.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "phone-settings": {
+      "name": "Phone camera settings",
+      "stage": "filming",
+      "means": "Phone camera settings are the choices made before recording, such as resolution, frame rate, HDR and grid.",
+      "look_for": "Open the camera settings before filming. Are resolution and frame rate what you intended, and is the lens clean?",
+      "fix": "Wipe the lens, set 1080p at 30 fps, turn on the grid, and use flight mode. Try HDR off if colours look odd after editing. Record a 30 second test.",
+      "videos": [
+        {
+          "id": "DHgkvIcKCBY",
+          "title": "Best Camera Settings for HIGH QUALITY Videos (using any Smartphone)",
+          "channel": "Make Better Videos with Kunal",
+          "language": "hi",
+          "minutes": 11.6,
+          "start": 22,
+          "why": "Hindi settings guide meant for any smartphone.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "A_n-ElSi1ro",
+          "title": "The best iPhone Camera settings for professional video",
+          "channel": "Wistia Studios",
+          "language": "en",
+          "minutes": 2.5,
+          "start": 0,
+          "why": "Short iPhone settings tour from a video company.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "product-photo": {
+      "name": "Product photo",
+      "stage": "filming",
+      "means": "A product photo shows an item clearly and truthfully, so a buyer can see its shape, colour and size.",
+      "look_for": "Is the label sharp, is the white really white, and can you spot dust, glare or clutter?",
+      "fix": "Put a table beside a window, curve a sheet of chart paper up behind the item, and stand white card on the dark side. Wipe the item and prop the phone.",
+      "videos": [
+        {
+          "id": "ZFqvFP4GsvI",
+          "title": "How To Take Product Photography At Home With A Smartphone",
+          "channel": "Learn With Shopify",
+          "language": "en",
+          "minutes": 10.5,
+          "start": 143,
+          "why": "Complete window, paper and phone set-up at home.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "5WM5WVH90yA",
+          "title": "3 cheap & easy natural light product photography setups with home accessories",
+          "channel": "Natascha Lindemann",
+          "language": "en",
+          "minutes": 7.1,
+          "start": 0,
+          "why": "Creative window-light set-ups using household items.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "portrait-photo": {
+      "name": "Portrait photo",
+      "stage": "filming",
+      "means": "A portrait photo is a picture where the person's face and expression matter most.",
+      "look_for": "Are the eyes sharp and lit? Is the nose oddly large, or is something growing out of the head?",
+      "fix": "Stand the person side-on to a window, step back about 1.5 metres, use 2x if your phone has it, and focus on the nearer eye.",
+      "videos": [
+        {
+          "id": "b5rhmmFmXAk",
+          "title": "Take better indoor portraits with natural light (without buying any new gear)",
+          "channel": "DPReview TV",
+          "language": "en",
+          "minutes": 5.6,
+          "start": 0,
+          "why": "Window-light portraits at home using household objects.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "QNkyChZ7PvQ",
+          "title": "Capture Pro-Level iPhone Portraits: Must-Know Tips & Hacks!",
+          "channel": "iPhone Photography School",
+          "language": "en",
+          "minutes": 11.4,
+          "start": 0,
+          "why": "iPhone lens, distance and light for portraits.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "hook": {
+      "name": "Hook",
+      "stage": "writing",
+      "means": "A hook is the opening line, picture or sound that tells a viewer why this clip is worth their time.",
+      "look_for": "Play only the first few seconds to someone. Can they say what the clip is about and why they would stay?",
+      "fix": "Cut the greeting. Open on the result, the problem or a question, and show it as well as saying it. The clip must then deliver it.",
+      "videos": [
+        {
+          "id": "g99k86QzyDk",
+          "title": "How to HOOK Your Viewer in 5 Seconds - Video Hook Strategy",
+          "channel": "Kapwing",
+          "language": "en",
+          "minutes": 6.2,
+          "start": 0,
+          "why": "Shows hooks using words, pictures and sound.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "g935galOQ8Q",
+          "title": "The Hook Writing Formula Every Creator Needs!",
+          "channel": "Swati Dwivedi",
+          "language": "hi",
+          "minutes": 11.2,
+          "start": 0,
+          "why": "Hindi breakdown of spoken, text and visual hooks.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "one-idea-script": {
+      "name": "One-idea script",
+      "stage": "writing",
+      "means": "A one-idea script makes a single point and leaves out whatever does not help that point.",
+      "look_for": "Finish this sentence in under fifteen words: after this clip, the viewer will know that... Do you need the word \"and\"?",
+      "fix": "Write that sentence on a chit and stick it near the phone. Cut any line that does not serve it. Save the cut lines for another clip.",
+      "videos": [
+        {
+          "id": "r-jb7_Xz_jU",
+          "title": "The One Thing Method: How to Find Your Core Message",
+          "channel": "Reckon Better",
+          "language": "en",
+          "minutes": 5.7,
+          "start": 0,
+          "why": "Finding your one main point; examples are research, not reels.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "239GdtL6Whk",
+          "title": "Scripting tips for beginners | Swati Dwivedi",
+          "channel": "Swati Dwivedi",
+          "language": "hi",
+          "minutes": 12.7,
+          "start": 0,
+          "why": "Hindi; settle audience and title before writing.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "write-for-speech": {
+      "name": "Writing for speech",
+      "stage": "writing",
+      "means": "Writing for speech means using the words and sentence lengths you would really say aloud.",
+      "look_for": "Read the script aloud once. Mark every place you run out of breath, stumble or sound like a letter.",
+      "fix": "Say each line to a friend first, then write down what you said. Split long sentences and swap formal words for everyday ones.",
+      "videos": [
+        {
+          "id": "II4f9N4qP_o",
+          "title": "This Podcast Script Hack Will Make You Sound More Natural (WRITING TIPS!)",
+          "channel": "Podcasting for Fun and Profit",
+          "language": "en",
+          "minutes": 8.9,
+          "start": 196,
+          "why": "Write by saying it aloud as you type.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "bDftGT3hWlg",
+          "title": "Write For The Ear",
+          "channel": "Superb Speaking Skills",
+          "language": "en",
+          "minutes": 3.0,
+          "start": 0,
+          "why": "Three-minute case for short spoken sentences.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "rough-cut": {
+      "name": "Rough cut",
+      "stage": "editing",
+      "means": "A rough cut is the first full version, with the pieces in order and the obvious mistakes removed.",
+      "look_for": "Watch from start to end without stopping. Does the story make sense before music, text or effects?",
+      "fix": "Put clips in order, remove bad takes and long gaps, then watch it all. Leave colour, captions and music until the order works.",
+      "videos": [
+        {
+          "id": "PH5I8Y7RXi8",
+          "title": "The Rough Cut - Video Editing Essentials",
+          "channel": "Film Editing Pro",
+          "language": "en",
+          "minutes": 3.5,
+          "start": 0,
+          "why": "Why to assemble the whole story before polishing.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "dPYl_W-dnA0",
+          "title": "How To Make Rough Cuts SUPER FAST - Video Editing Tutorial",
+          "channel": "The Basic Filmmaker",
+          "language": "en",
+          "minutes": 8.0,
+          "start": 0,
+          "why": "Fast rough-cut demonstration on a talking clip.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "j-l-cuts": {
+      "name": "J-cut and L-cut",
+      "stage": "editing",
+      "means": "In a J-cut the next sound starts before its picture; in an L-cut the old sound carries on under the new picture.",
+      "look_for": "Close your eyes at a cut, then watch it. Do sound and picture change at the same moment, and does it feel abrupt?",
+      "fix": "Detach the audio in your editor and slide the picture cut slightly earlier or later than the sound cut. Adjust by ear.",
+      "videos": [
+        {
+          "id": "Nqoev3JPXig",
+          "title": "How To Do L Cuts and J Cuts",
+          "channel": "Daniel Batal",
+          "language": "en",
+          "minutes": 5.3,
+          "start": 0,
+          "why": "Defines both cuts and shows the timeline.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "eyH-a964kAs",
+          "title": "SFX Secrets: The J Cut & The L Cut",
+          "channel": "Fandor",
+          "language": "en",
+          "minutes": 4.8,
+          "start": 0,
+          "why": "Film examples showing what each cut feels like.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "jump-cuts": {
+      "name": "Jump cut",
+      "stage": "editing",
+      "means": "A jump cut joins two similar shots of the same subject, so the person seems to skip in time.",
+      "look_for": "Watch the head at each cut. Does it hop by a small amount while the background stays the same?",
+      "fix": "Keep it if the pace feels right. To hide it, place B-roll over the cut, change the framing clearly, or film a second angle.",
+      "videos": [
+        {
+          "id": "8J-N8U2DCoI",
+          "title": "How To Hide Jump Cuts With Seamless Edits",
+          "channel": "Jeven Dovey",
+          "language": "en",
+          "minutes": 10.0,
+          "start": 0,
+          "why": "Several ways to hide jump cuts, with examples.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "Xvp1ZNnh-kA",
+          "title": "How to Hide Jump Cuts // In Camera & When Editing",
+          "channel": "Gerald Undone",
+          "language": "en",
+          "minutes": 5.9,
+          "start": 0,
+          "why": "Filming and editing fixes; contains a sponsor segment.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "b-roll-cover": {
+      "name": "B-roll cover",
+      "stage": "editing",
+      "means": "B-roll cover is extra footage placed over the main speech to show what is being said or hide a cut.",
+      "look_for": "Mute the clip. Do the extra shots still relate to the point, or are they just filler?",
+      "fix": "List the nouns and actions in your script, film those things, and lay each shot over the matching words while the voice continues.",
+      "videos": [
+        {
+          "id": "9jRZIqPQHm8",
+          "title": "How Pro Editors Use B-Roll",
+          "channel": "Inside The Edit",
+          "language": "en",
+          "minutes": 9.9,
+          "start": 0,
+          "why": "Working editor explains choosing B-roll that adds meaning.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "N60-3ciAdNI",
+          "title": "What Is B-roll ? Editing tips I Manish Jaiswal Hindi",
+          "channel": "Manish Jaiswal",
+          "language": "hi",
+          "minutes": 3.5,
+          "start": 0,
+          "why": "Short Hindi explanation of A-roll and B-roll.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "captions": {
+      "name": "Captions",
+      "stage": "editing",
+      "means": "Captions are on-screen words matching the speech, with important sounds where needed.",
+      "look_for": "Watch on mute at arm's length. Are the words right, easy to read, and clear of the app's buttons?",
+      "fix": "Use auto captions, then correct every name, number and Hindi or English word. Keep one to three short lines with strong contrast.",
+      "videos": [
+        {
+          "id": "ZBT8ZM1sbWY",
+          "title": "How to Add Hindi/English Auto Captions in Video - Edits App Tutorial",
+          "channel": "Make Better Videos with Kunal",
+          "language": "hi",
+          "minutes": 8.5,
+          "start": 0,
+          "why": "Hindi and English captions in a free phone app.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "FNzdHmwZkL8",
+          "title": "Closed Captions | Elearning Accessibility Tips and Tricks",
+          "channel": "Lindsay O'Neill, MLIS, EdD",
+          "language": "en",
+          "minutes": 7.9,
+          "start": 0,
+          "why": "Explains closed, open and subtitle differences.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "audio-levels": {
+      "name": "Audio levels",
+      "stage": "editing",
+      "means": "Audio levels are how loud the voice, music and effects are, alone and against each other.",
+      "look_for": "Listen on the phone speaker at low volume. Can you catch every word over the music, without sudden loud parts?",
+      "fix": "Set the voice first, then bring music up from silence until you notice it, and lower it again. Check on both the phone speaker and earphones.",
+      "videos": [
+        {
+          "id": "nOzZKEWJ5wk",
+          "title": "Volume vs Loudness - LUFS & LKFS for Measuring Loudness for Video",
+          "channel": "Curtis Judd",
+          "language": "en",
+          "minutes": 10.1,
+          "start": 0,
+          "why": "Explains loudness against volume, and LUFS.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "sbCd91VG22w",
+          "title": "Proper Audio Levels for Video Editors (Dialogue, Music & SFX Explained) [Works in Any Video Editor]",
+          "channel": "Jason Yadlovski",
+          "language": "en",
+          "minutes": 33.5,
+          "start": 284,
+          "why": "Long; voice then music levels, about 4:44 to 12:00.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "colour-basics": {
+      "name": "Colour basics",
+      "stage": "editing",
+      "means": "Basic colour correction fixes brightness, contrast and colour tint before adding any look or filter.",
+      "look_for": "Find something white and some skin. Does white look white, does skin look natural, and do joined clips match?",
+      "fix": "Fix brightness first, then warmth, then contrast. Compare with the real object. Use a filter lightly and last, if at all.",
+      "videos": [
+        {
+          "id": "QMhHP1_tl3c",
+          "title": "4 Easy Tips for Color Correction in Premiere Pro",
+          "channel": "Envato",
+          "language": "en",
+          "minutes": 8.7,
+          "start": 128,
+          "why": "Exposure and white balance first; made in Premiere Pro.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "eXq0jY-cQmY",
+          "title": "Color Grade Videos in Mobile Like a PRO - VN Editor Tutorial",
+          "channel": "Kunal Malhotra",
+          "language": "hi",
+          "minutes": 7.6,
+          "start": 0,
+          "why": "Hindi phone-app demonstration; leans on filters.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "export-settings": {
+      "name": "Export settings",
+      "stage": "editing",
+      "means": "Export settings decide the shape, size, frame rate and data rate of the finished file.",
+      "look_for": "Open the exported file, not the preview. Is it upright, sharp, the right shape, and free of a watermark?",
+      "fix": "For reels export 1080 by 1920, at the same frame rate you filmed, as MP4 (H.264). Watch the whole file once before posting.",
+      "videos": [
+        {
+          "id": "_XzGhc9mPVk",
+          "title": "Video Frame Rate, Bitrate, & Resolution MADE SIMPLE",
+          "channel": "Adventures in Video",
+          "language": "en",
+          "minutes": 11.1,
+          "start": 0,
+          "why": "Explains frame rate, bitrate and resolution in plain words.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "xuDwT7s-rxw",
+          "title": "Best VN Export Settings for HD Instagram Reels",
+          "channel": "Geek Instructor",
+          "language": "hi",
+          "minutes": 4.7,
+          "start": 0,
+          "why": "Hindi VN walkthrough; its bitrate advice is too high.",
+          "checked_by": "transcript"
+        }
+      ]
+    },
+    "phone-editor-start": {
+      "name": "Starting with a phone editor",
+      "stage": "editing",
+      "means": "A phone editor is an app for cutting, joining and finishing clips on the phone itself.",
+      "look_for": "Can you import, trim, split, add a caption and export without a watermark? Test with a 15 second clip first.",
+      "fix": "Pick one free app and stay with it for ten clips. Edits or VN work on iPhone and Android in India; YouTube Create is another Android choice.",
+      "videos": [
+        {
+          "id": "x54MP9O_q5k",
+          "title": "Finally a Free Mobile Editor That Actually Works",
+          "channel": "Swati Dwivedi",
+          "language": "hi",
+          "minutes": 11.1,
+          "start": 0,
+          "why": "Hindi; first edit in Instagram's free Edits app.",
+          "checked_by": "transcript"
+        },
+        {
+          "id": "dhLQS_XCG0g",
+          "title": "NEW: YouTube Create App",
+          "channel": "YouTube Creators",
+          "language": "en",
+          "minutes": 4.9,
+          "start": 0,
+          "why": "Official YouTube Create tour; app may have changed.",
+          "checked_by": "transcript"
+        }
+      ]
+    }
+  }
+}

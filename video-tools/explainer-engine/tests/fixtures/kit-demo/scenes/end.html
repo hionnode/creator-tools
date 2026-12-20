@@ -1,0 +1,7 @@
+<!-- screens: none -->
+<script>
+  // D.endCard with closing lines (the overview's style) and "Next".
+  D.endCard(tl, DUR, { lines: ["One garden.", "Every bed planned."], lineTimes: [0.3, 0.9], next: "the watering plan" });
+  D.expect(0.85, ".dk-endlines > :first-child", { opacity: 1, y: 0, text: "One garden." }, "the first closing line is in at its time");
+  D.expect(4.9, ".dk-word", { opacity: 1, scale: 1 }, "the mark has settled before the end");
+</script>

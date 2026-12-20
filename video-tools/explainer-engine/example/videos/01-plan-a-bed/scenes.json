@@ -1,0 +1,7 @@
+[
+  {"id": "card-title", "fixed": 1.8},
+  {"id": "s01-board", "fixed": 4.5},
+  {"id": "s02-notes", "fixed": 5.0},
+  {"id": "s03-checklist", "fixed": 4.0},
+  {"id": "end-card", "fixed": 3.0}
+]

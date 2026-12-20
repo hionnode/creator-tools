@@ -1,0 +1,137 @@
+{
+ "topic": "Speaking practice example",
+ "themeSlug": "_default",
+ "format": "portrait",
+ "slides": [
+  {
+   "slideNumber": 1,
+   "vizType": "cover",
+   "elements": [
+    {
+     "id": "a1",
+     "type": "textBlock",
+     "x": 64,
+     "y": 96,
+     "width": 952,
+     "role": "eyebrow",
+     "content": "SPEAKING PRACTICE"
+    },
+    {
+     "id": "a2",
+     "type": "textBlock",
+     "x": 64,
+     "y": 180,
+     "width": 952,
+     "role": "headline",
+     "content": "Say it three times, then change the topic"
+    }
+   ]
+  },
+  {
+   "slideNumber": 2,
+   "vizType": "chart-feature",
+   "elements": [
+    {
+     "id": "b1",
+     "type": "textBlock",
+     "x": 64,
+     "y": 96,
+     "width": 952,
+     "role": "eyebrow",
+     "content": "EXAMPLE CHART"
+    },
+    {
+     "id": "b2",
+     "type": "textBlock",
+     "x": 64,
+     "y": 144,
+     "width": 952,
+     "role": "headline",
+     "content": "Where ten minutes go"
+    },
+    {
+     "id": "b3",
+     "type": "chart",
+     "x": 64,
+     "y": 360,
+     "width": 952,
+     "height": 720,
+     "chartType": "donut",
+     "series": [
+      1,
+      2,
+      2,
+      3,
+      2
+     ],
+     "categories": [
+      "Cold take",
+      "Write",
+      "Two more takes",
+      "Listen",
+      "Fix one line"
+     ],
+     "source": "illustrative — not real data"
+    }
+   ]
+  },
+  {
+   "slideNumber": 3,
+   "vizType": "chart-feature",
+   "elements": [
+    {
+     "id": "c1",
+     "type": "textBlock",
+     "x": 64,
+     "y": 96,
+     "width": 952,
+     "role": "eyebrow",
+     "content": "EXAMPLE CHART"
+    },
+    {
+     "id": "c2",
+     "type": "textBlock",
+     "x": 64,
+     "y": 144,
+     "width": 952,
+     "role": "headline",
+     "content": "Restarts per take"
+    },
+    {
+     "id": "c3",
+     "type": "chart",
+     "x": 64,
+     "y": 360,
+     "width": 952,
+     "height": 720,
+     "chartType": "column",
+     "series": [
+      {
+       "name": "Restarts",
+       "data": [
+        6,
+        4,
+        3
+       ]
+      }
+     ],
+     "categories": [
+      "First",
+      "Second",
+      "Third"
+     ],
+     "source": "illustrative — not real data"
+    }
+   ]
+  }
+ ],
+ "caption": "Example caption.",
+ "hashtags": [
+  "speaking"
+ ],
+ "metadata": {
+  "slideCount": 3,
+  "generatedAt": "2026-12-20T00:00:00Z",
+  "model": "claude-code", "referenceCount": 0
+ }
+}

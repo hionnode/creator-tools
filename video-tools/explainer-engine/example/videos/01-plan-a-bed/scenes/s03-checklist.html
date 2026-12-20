@@ -1,0 +1,9 @@
+<!-- screens: Checklist -->
+<script>
+  // Three dots turn green, one after the other.
+  D.ambient(tl, DUR);
+  D.cam(tl, 0.1, { x: 1227, y: 250, k: 1.5, d: 0.7 });
+  ["Seeds sorted", "Soil tested", "Labels written"].forEach((text, i) =>
+    D.tick(tl, 1.2 + i * 0.45, D.find(text, "Checklist").previousElementSibling, { from: "#D3DBE4" }));
+  D.cam(tl, 3.0, { x: 720, y: 450, k: 1.0, d: 0.6 });
+</script>

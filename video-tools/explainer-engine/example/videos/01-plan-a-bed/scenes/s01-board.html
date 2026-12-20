@@ -1,0 +1,12 @@
+<!-- screens: Board -->
+<script>
+  // The cursor takes the tomato card from Ideas to This month.
+  D.ambient(tl, DUR);
+  D.onlyFirstScreen(tl);
+  const card = D.block("Tomatoes, south bed", "Board");
+  D.cursorAt(tl, 0.3, 620, 560);
+  D.move(tl, 0.5, 352, 204, 0.7);
+  D.drag(tl, 1.4, card, "Tomatoes, south bed", { x: 816, y: 204 }, { d: 1.0 });
+  D.glow(tl, 2.9, { x: 706, y: 112, w: 220, h: 144 }, { color: "green", d: 0.8 });
+  D.expect(3.2, card, { scale: 1, visible: true }, "the card has been set down");
+</script>

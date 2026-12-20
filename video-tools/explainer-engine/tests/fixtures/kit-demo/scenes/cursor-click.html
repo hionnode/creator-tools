@@ -1,0 +1,22 @@
+<!-- screens: Board -->
+<script>
+  // cursor-click: D.cursorAt (hidden), D.cursorShow, D.move (eased arc), D.click on a button that presses with
+  // it, D.toast as the result, D.cursorHide. Checks: the cursor lands on the button, the press springs back to 1,
+  // the toast is up after the click and gone at its end, the cursor is hidden at the end.
+  D.ambient(tl, DUR);
+  const btn = D.exact("+ New bed", "Board");
+  const b = D.box("+ New bed", "Board"), c = D.center(b);
+  D.cursorAt(tl, 0, 900, 520, false);
+  D.cursorShow(tl, 0.3);
+  D.move(tl, 0.6, c.x, c.y, 0.8);
+  D.click(tl, 1.5, btn);
+  const toast = D.toast(tl, 1.8, "Bed added to Ideas", { x: 1020, y: 780, hold: 1.2 });
+  D.cursorHide(tl, 3.8);
+  D.expect(1.45, D.cursor, { x: c.x, y: c.y, opacity: 1 }, "the cursor has landed on the button before the press");
+  D.expect(1.56, D.cursor.firstElementChild, { scale: 0.92 }, "fully pressed: the cursor tip is pushed in");
+  D.expect(2.0, D.cursor.firstElementChild, { scale: 1 }, "the press springs back to 1");
+  D.expect(2.0, btn, { scale: 1 }, "the button presses with the click and comes back");
+  D.expect(2.3, toast, { visible: true, y: 0 }, "the toast is up after the click");
+  D.expect(4.2, toast, { visible: false }, "the toast has gone after its hold");
+  D.expect(4.2, D.cursor, { opacity: 0 }, "the cursor is hidden at the end");
+</script>

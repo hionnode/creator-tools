@@ -1,0 +1,40 @@
+<!-- screens: none -->
+<script>
+  // Ambient and direct manipulation: shape-swirl (D.swirl: seeded particles, the same every render) and
+  // drag-release (a slider knob follows the cursor while held; on release it springs to the nearest 25 % step, and
+  // the value text follows the knob's position, computed from the same function).
+  const area = { x: 80, y: 110, w: 620, h: 560 };
+  D.add(`<div style="width:620px;height:560px;border-radius:10px;border:2px dashed var(--line)"></div>`, { visible: true, css: { left: "80px", top: "110px" } });
+  const motes = D.swirl(tl, 0, DUR, area, { count: 30, seed: 12, size: 8, color: "var(--amber)", amp: 26, freq: 0.35, rise: 45 });
+  const X0 = 860, W = 460, SNAP = 0.25;
+  D.add(`<div style="width:${W}px;height:8px;border-radius:4px;background:var(--line)"></div>`, { visible: true, css: { left: X0 + "px", top: "396px" } });
+  const knob = D.add(`<div style="width:36px;height:36px;margin:-14px 0 0 -18px;border-radius:50%;background:var(--blue);box-shadow:0 2px 6px rgba(0,0,0,.25)"></div>`,
+    { visible: true, css: { left: X0 + "px", top: "396px" } });
+  const val = D.add(`<div style="font:700 56px/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums">20%</div>`,
+    { visible: true, css: { left: X0 + "px", top: "300px" } }).firstElementChild;
+  const p0 = 0.2, p1 = 0.68, tPress = 1.0, tRelease = 2.4, held = gsap.parseEase("power1.inOut");
+  const snapTo = Math.round(p1 / SNAP) * SNAP, spring = Desk.springEase(0.7, 2.4);
+  const settle = Desk.springSettle(0.7, 2.4);
+  const knobP = (t) => t <= tPress ? p0 : t <= tRelease ? p0 + (p1 - p0) * held((t - tPress) / (tRelease - tPress))
+    : p1 + (snapTo - p1) * spring(Math.min(1, (t - tRelease) / settle));
+  D.cursorAt(tl, 0, X0 + W * p0 + 40, 470, false);
+  D.cursorShow(tl, 0.3);
+  D.move(tl, 0.4, X0 + W * p0 + 4, 404, 0.5);
+  D.click(tl, 0.95);
+  tl.fromTo(D.cursor, { x: X0 + W * p0 + 4 }, { x: X0 + W * p1 + 4, duration: tRelease - tPress, ease: "power1.inOut", immediateRender: false }, tPress);
+  const kp = { p: 0 };
+  tl.fromTo(kp, { p: 0 }, { p: 1, duration: DUR, ease: "none", immediateRender: false, onUpdate: () => {
+    const v = knobP(kp.p * DUR); gsap.set(knob, { x: v * W }); val.textContent = Math.round(v * 100) + "%"; } }, 0);
+  D.cursorHide(tl, tRelease + 0.3);
+  D.ambient(tl, DUR);
+  const o = { seed: 12, w: area.w, h: area.h, amp: 26, freq: 0.35, rise: 45 };
+  D.expect(2.0, motes[0], Desk.swirlAt(0, 2.0, o), "particle 0 is where the seed puts it");
+  // the breath peaks mid-scene and is back at 1 at both ends, so a carried cut never jumps (it used to end at 1.012)
+  D.expect(0, ".dk-drift", { scale: 1 }, "the breath starts at scale 1");
+  D.expect(DUR / 2, ".dk-drift", { scale: 1.012 }, "and peaks mid-scene");
+  D.expect(DUR, ".dk-drift", { scale: 1 }, "and is back at 1 at the cut");
+  D.expect(2.0, motes[29], Desk.swirlAt(29, 2.0, o), "and so is particle 29");
+  D.expect(1.7, val, { text: Math.round(knobP(1.7) * 100) + "%" }, "while held, the value follows the knob");
+  D.expect(tRelease + settle + 0.1, knob, { x: snapTo * W }, "on release the knob springs to the nearest step");
+  D.expect(tRelease + settle + 0.1, val, { text: Math.round(snapTo * 100) + "%" }, "and the value reads the step");
+</script>

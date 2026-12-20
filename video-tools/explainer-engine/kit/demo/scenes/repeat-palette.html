@@ -1,0 +1,34 @@
+<!-- screens: none -->
+<script>
+  // D.repeat with Desk.paletteSpread, Desk.textOn and Desk.place: a 12-tick dial whose copies are built by index
+  // (colour spread along the house ramp, clamped so the last tick ends on blue), a grid of chips whose text ink is
+  // picked by WCAG luminance, and captions stacked under the dial. Checks: copies sit on their slots and point
+  // outward, the ink pick on the light and the dark chip, the stacked caption's place.
+  const ramp = Desk.paletteSpread(12, ["#B5305C", "#7A4B12", "#1A6B5A", "#1E5AA8"]);
+  const dial = D.repeat(tl, 0.3, "radial", 12, (i) => `<div style="width:8px;height:44px;border-radius:4px;background:${ramp[i]}"></div>`,
+    { cx: 360, cy: 400, r: 190, each: 0.05 });
+  const chips = Desk.paletteSpread(6, ["#FFCF70", "#1E5AA8"]);
+  const ink = (bg) => Desk.textOn(bg, null, { dark: "#16212E", light: "#F2F5F8" });
+  const grid = D.repeat(tl, 0.9, "grid", 6, (i) => `<div style="width:150px;height:110px;border-radius:12px;background:${chips[i]};` +
+    `color:${ink(chips[i])};font:600 26px/110px var(--body);text-align:center">${ink(chips[i]) === "#16212E" ? "ink" : "paper"}</div>`,
+    { cols: 3, x: 860, y: 300, dx: 180, dy: 140, order: "center", each: 0.08 });
+  // captions placed relative to the dial and to each other: moving the anchor moves the stack
+  const at = Desk.place({ dial: { x: 170, y: 640, w: 380, h: 0 }, title: { below: "dial", gap: 16, w: 380, h: 32, align: "center" },
+    note: { below: "title", gap: 6, w: 380, h: 26, align: "center" } });
+  const cap = (html, b, css) => { const e = D.add(`<div style="width:${b.w}px;text-align:center;${css}">${html}</div>`,
+    { visible: true, css: { left: "0px", top: "0px" } }); D.init(tl, e, { x: b.x, y: b.y }); return e; };
+  const title = cap("12 copies, one per index", at.title, "font:600 26px/32px var(--body);color:#16212E");
+  const note = cap("paletteSpread · clamped, never wrapped", at.note, "font:500 18px/26px var(--mono);color:#4A5868");
+  D.reveal(tl, 1.4, title.firstElementChild, { x: 0, y: 10 });
+  D.reveal(tl, 1.6, note.firstElementChild, { x: 0, y: 10 });
+  D.ambient(tl, DUR);
+  D.expect(4.0, dial.items[0], { x: 360, y: 210, rotation: 0 }, "the first tick sits at the top, pointing up");
+  D.expect(4.0, dial.items[3], { x: 550, y: 400, rotation: 90 }, "the fourth tick sits at 3 o'clock, turned outward");
+  D.expect(4.0, dial.items[6], { x: 360, y: 590, rotation: 180 }, "the seventh tick sits at the bottom");
+  D.expect(4.0, dial.inner[11], { opacity: 1, scale: 1 }, "the last copy has popped in");
+  D.expect(0.2, dial.inner[0], { opacity: 0 }, "copies wait for their turn");
+  D.expect(4.0, grid.items[4], { x: 1040, y: 440 }, "grid copy 5 sits in row 2, column 2");
+  D.expect(4.0, grid.inner[0], { text: "ink", visible: true }, "dark ink on the light yellow chip");
+  D.expect(4.0, grid.inner[5], { text: "paper", visible: true }, "paper ink on the dark blue chip");
+  D.expect(4.0, note, { x: 170, y: 694 }, "the note is stacked under the title, under the dial");
+</script>

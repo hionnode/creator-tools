@@ -1,0 +1,32 @@
+<!-- screens: none -->
+<script>
+  // Lens moves on a generated still (no photo): ken-burns-move (D.kenBurns from the full still to the sun),
+  // parallax-layers (D.parallax, three depths), focus-pull (D.focusPull between two cards), feather-spotlight
+  // (D.spotlight moving from one window to the other, then away).
+  const still = `<svg width="1600" height="1000" viewBox="0 0 1600 1000"><rect width="1600" height="1000" fill="#BFD9E6"/>
+    <circle cx="1180" cy="260" r="90" fill="#F6C344"/><path d="M0 700 Q 400 520 800 690 T 1600 640 V1000 H0Z" fill="#7FA36B"/>
+    <path d="M0 820 Q 500 700 1000 810 T 1600 790 V1000 H0Z" fill="#4F7A4A"/></svg>`;
+  const win = (x, y) => D.add(`<div style="width:640px;height:400px;overflow:hidden;border-radius:10px;position:relative"></div>`,
+    { visible: true, css: { left: x + "px", top: y + "px" } }).firstElementChild;
+  const w1 = win(80, 110), w2 = win(760, 110);
+  w1.innerHTML = `<div style="position:absolute;left:0;top:0">${still}</div>`;
+  const pic = w1.firstElementChild;
+  D.kenBurns(tl, 0.3, 2.4, pic, { x: 0, y: 0, w: 1600, h: 1000 }, { x: 1020, y: 160, w: 320, h: 200 }, { vw: 640, vh: 400 });
+  const layer = (h, c, y) => { const e = document.createElement("div"); e.style.cssText = `position:absolute;left:-40px;top:${y}px;width:1100px;height:${h}px;background:${c};border-radius:50% 50% 0 0`; w2.appendChild(e); return e; };
+  w2.style.background = "#BFD9E6";
+  const back = layer(260, "#9FBF8B", 220), mid = layer(200, "#7FA36B", 280), front = layer(140, "#4F7A4A", 340);
+  D.parallax(tl, 0.3, 2.4, [[back, 0.2], [mid, 0.5], [front, 1]], { dx: -160 });
+  const card = (t, x, y, w) => D.add(`<div style="width:${w}px;height:90px;border-radius:12px;background:var(--paper);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font:600 26px/1 var(--body);color:var(--ink)">${t}</div>`,
+    { visible: true, css: { left: x + "px", top: y + "px" } });
+  const near = card("near", 180, 560, 300), far = card("far", 520, 560, 300);
+  D.focusPull(tl, 2.6, near, far, { blur: 10, dim: 0.75 });
+  const spot = D.spotlight(tl, [[3.4, { x: 80, y: 110, w: 640, h: 400 }], [4.1, { x: 760, y: 110, w: 640, h: 400 }], [4.9, null]]);
+  D.ambient(tl, DUR);
+  D.expect(2.45, pic, { scale: 2, x: -2040, y: -320 }, "ken burns ends with the sun box filling the window");
+  D.expect(2.45, front, { x: -160 }, "the front layer moves the full distance");
+  D.expect(2.45, back, { x: -32 }, "the back layer moves a fifth of it");
+  D.expect(3.3, near, { opacity: 0.75 }, "focus has left the near card");
+  D.expect(3.3, far, { opacity: 1 }, "and landed on the far one");
+  D.expect(3.9, spot, { opacity: 1 }, "the spotlight is up");
+  D.expect(5.35, spot, { visible: false }, "and gone at the end");
+</script>

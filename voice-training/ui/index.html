@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="rail" aria-label="Studio">
+    <a class="brand" href="#/">Studio</a>
+    <a class="nav top" href="#/" data-match="^/$">Today</a>
+    <a class="nav top" href="#/overview" data-match="^/overview$">Overview</a>
+    <div class="nav-label">Tools</div>
+    <a class="nav top" href="#/speaking" data-match="^/speaking">Voice coach</a>
+    <a class="nav sub" href="#/speaking" data-match="^/speaking(/test)?$">Assessment</a>
+    <a class="nav sub" href="#/speaking/practice" data-match="^/speaking/(practice|take)">Practice</a>
+    <a class="nav top" href="#/writing" data-match="^/writing">Writing helper</a>
+    <a class="nav sub" href="#/writing" data-match="^/writing(/test)?$">Assessment</a>
+    <a class="nav sub" href="#/writing/practice" data-match="^/writing/practice">Practice</a>
+    <div class="status" id="status" aria-live="polite"></div>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

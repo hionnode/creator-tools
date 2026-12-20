@@ -1,0 +1,26 @@
+<!-- screens: none -->
+<script>
+  // Desk.scatter with D.repeat "points": seeded Poisson-disk dots fill a map-like region, never closer than 46 px,
+  // never outside it, popping in in a seeded order. Checks: the first dot sits on its seeded point, all dots are in,
+  // and the scene's own measure of the placed dots finds no pair closer than 46 px and none outside.
+  const poly = [[300, 200], [900, 160], [1180, 420], [1000, 760], [420, 720], [220, 480]];
+  const MIN = 46, pts = Desk.scatter(poly, MIN, 7);
+  D.add(`<svg width="1440" height="900" style="position:absolute;left:0;top:0;overflow:visible"><polygon points="${poly.map((p) => p.join(",")).join(" ")}"` +
+    ` fill="rgba(31,74,115,.06)" stroke="#1E5AA8" stroke-width="2" stroke-dasharray="8 6"/></svg>`, { visible: true });
+  const dots = D.repeat(tl, 0.3, "points", null, () => `<div style="width:14px;height:14px;border-radius:50%;background:var(--red)"></div>`,
+    { points: pts, order: "random", seed: 3, each: 1.6 / pts.length, d: 0.3 });
+  // an independent measure of what was placed: the wrappers' own positions, not the scatter list
+  const xy = dots.items.map((w) => [gsap.getProperty(w, "x"), gsap.getProperty(w, "y")]);
+  let closest = Infinity;
+  xy.forEach((a, i) => xy.slice(i + 1).forEach((b) => { closest = Math.min(closest, Math.hypot(a[0] - b[0], a[1] - b[1])); }));
+  const inPoly = ([x, y]) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; };
+  const outside = xy.filter((p) => !inPoly(p)).length;
+  const verdict = D.add(`<div style="font:500 22px/1.2 var(--mono);color:#16212E">closest pair ${closest >= MIN ? "≥" : "<"} ${MIN} px · ` +
+    `${outside ? outside + " outside" : "none outside"}</div>`, { visible: true, css: { left: "300px", top: "800px" } });
+  D.reveal(tl, 2.2, verdict.firstElementChild, { x: 0, y: 10 });
+  D.ambient(tl, DUR);
+  D.expect(3.6, dots.items[0], { x: pts[0][0], y: pts[0][1] }, "the first dot sits on its seeded point");
+  D.expect(3.6, dots.inner[pts.length - 1], { opacity: 1, scale: 1 }, "every dot has popped in");
+  D.expect(3.6, verdict.firstElementChild, { text: "closest pair ≥ 46 px · none outside", opacity: 1 }, "no two dots closer than 46 px, none outside the shape");
+</script>

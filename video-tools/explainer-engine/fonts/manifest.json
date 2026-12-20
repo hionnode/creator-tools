@@ -1,0 +1,127 @@
+{
+ "schema_version": 1,
+ "source": "google/fonts",
+ "commit": "9710da1eacb3be272583c3224dcb70f9da6eadbb",
+ "fonttools": "4.62.1",
+ "files": [
+  {
+   "family": "Inter",
+   "weight": 400,
+   "file": "Inter-400.woff2",
+   "sha256": "bcbeebd42959db2525e77e128008ecd36ea2bdf7f53b3324a7d9fac4dac31fe9",
+   "source": "ofl/inter/Inter[opsz,wght].ttf",
+   "licence": "OFL-1.1",
+   "licence_file": "LICENCES/inter.txt"
+  },
+  {
+   "family": "Inter",
+   "weight": 600,
+   "file": "Inter-600.woff2",
+   "sha256": "17ddb7a9eb2a4eb165173d648281a0b7406f6ec8281fdbba2a5adfdfb8ec485a",
+   "source": "ofl/inter/Inter[opsz,wght].ttf",
+   "licence": "OFL-1.1",
+   "licence_file": "LICENCES/inter.txt"
+  },
+  {
+   "family": "Inter",
+   "weight": 700,
+   "file": "Inter-700.woff2",
+   "sha256": "11ab1fcdee313bd131433f41d737fafd02a7498663eef63c13e1c4392b3b74db",
+   "source": "ofl/inter/Inter[opsz,wght].ttf",
+   "licence": "OFL-1.1",
+   "licence_file": "LICENCES/inter.txt"
+  },
+  {
+   "family": "Special Elite",
+   "weight": 400,
+   "file": "SpecialElite-400.woff2",
+   "sha256": "38d8869d009ed67c9c3278d8bd5649209d77871acf251f650fc8ea776eb38df4",
+   "source": "apache/specialelite/SpecialElite-Regular.ttf",
+   "licence": "Apache-2.0",
+   "licence_file": "LICENCES/specialelite.txt"
+  }
+ ],
+ "pin_reason": {},
+ "kit": [
+  {
+   "family": "IBM Plex Mono",
+   "weight": 400,
+   "file": "../kit/fonts/IBMPlexMono-400.woff2",
+   "sha256": "49ce58b41a0e1cb921c0f58d9a5b8b96a2cc21437c7066f3ba4f24873076d131",
+   "origin": "npm @ibm/plex-mono@1.1.0",
+   "source": "fonts/complete/woff2/IBMPlexMono-Regular.woff2",
+   "licence": "OFL-1.1",
+   "licence_file": "../kit/fonts/LICENCES/ibmplex.txt"
+  },
+  {
+   "family": "IBM Plex Mono",
+   "weight": 500,
+   "file": "../kit/fonts/IBMPlexMono-500.woff2",
+   "sha256": "8c2c290cbd998fa1f647e4572aca6ebbd72589551b0f3f9f8bb8628fbb8219d5",
+   "origin": "npm @ibm/plex-mono@1.1.0",
+   "source": "fonts/complete/woff2/IBMPlexMono-Medium.woff2",
+   "licence": "OFL-1.1",
+   "licence_file": "../kit/fonts/LICENCES/ibmplex.txt"
+  },
+  {
+   "family": "IBM Plex Sans",
+   "weight": 400,
+   "file": "../kit/fonts/IBMPlexSans-400.woff2",
+   "sha256": "ba711a3085ff9f27440b6b9c4550cfc47c97bf36591d5da958b975bb3add8c1a",
+   "origin": "npm @ibm/plex-sans@1.1.0",
+   "source": "fonts/complete/woff2/IBMPlexSans-Regular.woff2",
+   "licence": "OFL-1.1",
+   "licence_file": "../kit/fonts/LICENCES/ibmplex.txt"
+  },
+  {
+   "family": "IBM Plex Sans",
+   "weight": 500,
+   "file": "../kit/fonts/IBMPlexSans-500.woff2",
+   "sha256": "5660f8a658f8bb50dbc005232f885eadffd2bc1c235c4f6fbb63469d1f9cde6d",
+   "origin": "npm @ibm/plex-sans@1.1.0",
+   "source": "fonts/complete/woff2/IBMPlexSans-Medium.woff2",
+   "licence": "OFL-1.1",
+   "licence_file": "../kit/fonts/LICENCES/ibmplex.txt"
+  },
+  {
+   "family": "IBM Plex Sans",
+   "weight": 600,
+   "file": "../kit/fonts/IBMPlexSans-600.woff2",
+   "sha256": "f78048030eab62e860efa39a0df79e2e5581bf122eb95b9bc42c0b8a4988d205",
+   "origin": "npm @ibm/plex-sans@1.1.0",
+   "source": "fonts/complete/woff2/IBMPlexSans-SemiBold.woff2",
+   "licence": "OFL-1.1",
+   "licence_file": "../kit/fonts/LICENCES/ibmplex.txt"
+  },
+  {
+   "family": "IBM Plex Sans",
+   "weight": 600,
+   "file": "../kit/fonts/ttf/IBMPlexSans-SemiBold.ttf",
+   "sha256": "a20caf8286023a6a7a85e40b1d2a4ae9fc3e3b1f9eda8f4c542dd4986af67bb1",
+   "origin": "npm @ibm/plex-sans@1.1.0",
+   "source": "packages/plex-sans/fonts/complete/ttf/IBMPlexSans-SemiBold.ttf (github.com/IBM/plex)",
+   "licence": "OFL-1.1",
+   "licence_file": "../kit/fonts/LICENCES/ibmplex.txt"
+  },
+  {
+   "family": "Newsreader",
+   "weight": 500,
+   "file": "../kit/fonts/Newsreader-500.woff2",
+   "sha256": "01817351be3edfc1714fe6d60ddea6a22a169a5ebd033b50c7f9495e5d9c386a",
+   "origin": "Google Fonts",
+   "source": "Newsreader 1.003, Latin subset, variable",
+   "licence": "OFL-1.1",
+   "licence_file": "../kit/fonts/LICENCES/newsreader.txt"
+  },
+  {
+   "family": "Newsreader",
+   "weight": 600,
+   "file": "../kit/fonts/Newsreader-600.woff2",
+   "sha256": "01817351be3edfc1714fe6d60ddea6a22a169a5ebd033b50c7f9495e5d9c386a",
+   "origin": "Google Fonts",
+   "source": "Newsreader 1.003, Latin subset, variable",
+   "licence": "OFL-1.1",
+   "licence_file": "../kit/fonts/LICENCES/newsreader.txt"
+  }
+ ]
+}

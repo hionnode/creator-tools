@@ -1,0 +1,15 @@
+<!-- screens: Notes -->
+<script>
+  // D.type (viewer typing), D.wipe (a reveal that is not typing), D.hl with sub, D.outline amber.
+  D.ambient(tl, DUR);
+  D.cam(tl, 0.2, { x: 1204, y: 290, k: 1.5, d: 0.8 });
+  const q = D.find("What did we grow", "Notes");
+  D.type(tl, 1.0, q, "What did we grow in the north bed last year?", { cps: 30 });
+  const ans = D.find("You grew peas there", "Notes");
+  D.wipe(tl, 3.0, ans, { from: "top", d: 1.0, steps: 5 });
+  D.hl(tl, 4.2, "You grew peas there", { sub: "rows 2 to 4", d: 0.4 });
+  D.outline(tl, 4.6, "Garden diary", { color: "amber", screen: "Notes" });
+  D.expect(1.0, q, { text: "" }, "the box is empty when typing starts");
+  D.expect(3.0, q, { text: "What did we grow in the north bed last year?" }, "D.type ends on the full text");
+  D.expect(4.1, ans, { visible: true }, "the answer has been wiped in");
+</script>

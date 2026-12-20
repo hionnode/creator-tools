@@ -1,0 +1,180 @@
+{
+ "total": 155.2,
+ "scenes": [
+  {
+   "id": "card",
+   "start": 0.0,
+   "duration": 4.0
+  },
+  {
+   "id": "board-drag",
+   "start": 4.0,
+   "duration": 7.0
+  },
+  {
+   "id": "type-wipe",
+   "start": 11.0,
+   "duration": 6.0
+  },
+  {
+   "id": "tick-whip",
+   "start": 17.0,
+   "duration": 6.0
+  },
+  {
+   "id": "keys-fold",
+   "start": 23.0,
+   "duration": 4.5
+  },
+  {
+   "id": "text-in",
+   "start": 27.5,
+   "duration": 6.0
+  },
+  {
+   "id": "shapes",
+   "start": 33.5,
+   "duration": 5.0
+  },
+  {
+   "id": "paths",
+   "start": 38.5,
+   "duration": 4.5
+  },
+  {
+   "id": "colours",
+   "start": 43.0,
+   "duration": 4.5
+  },
+  {
+   "id": "loops",
+   "start": 47.5,
+   "duration": 4.5
+  },
+  {
+   "id": "cursor-click",
+   "start": 52.0,
+   "duration": 4.5
+  },
+  {
+   "id": "stamp-hit",
+   "start": 56.5,
+   "duration": 3.6
+  },
+  {
+   "id": "count-up",
+   "start": 60.1,
+   "duration": 3.0
+  },
+  {
+   "id": "emphasis",
+   "start": 63.1,
+   "duration": 3.6
+  },
+  {
+   "id": "fly",
+   "start": 66.7,
+   "duration": 3.0
+  },
+  {
+   "id": "swap",
+   "start": 69.7,
+   "duration": 3.2
+  },
+  {
+   "id": "sidebar-zoom",
+   "start": 72.9,
+   "duration": 4.0
+  },
+  {
+   "id": "camera",
+   "start": 76.9,
+   "duration": 4.6
+  },
+  {
+   "id": "rough-marks",
+   "start": 81.5,
+   "duration": 3.8
+  },
+  {
+   "id": "d3-chart",
+   "start": 85.3,
+   "duration": 3.4
+  },
+  {
+   "id": "text-marks",
+   "start": 88.7,
+   "duration": 4.4
+  },
+  {
+   "id": "callouts",
+   "start": 93.1,
+   "duration": 3.8
+  },
+  {
+   "id": "callout-ring",
+   "start": 96.9,
+   "duration": 4.0
+  },
+  {
+   "id": "springs",
+   "start": 100.9,
+   "duration": 5.0
+  },
+  {
+   "id": "lens",
+   "start": 105.9,
+   "duration": 5.4
+  },
+  {
+   "id": "zooms",
+   "start": 111.3,
+   "duration": 4.0
+  },
+  {
+   "id": "ambient",
+   "start": 115.3,
+   "duration": 4.4
+  },
+  {
+   "id": "on-twos",
+   "start": 119.7,
+   "duration": 4.0
+  },
+  {
+   "id": "repeat-palette",
+   "start": 123.7,
+   "duration": 4.5
+  },
+  {
+   "id": "scatter",
+   "start": 128.2,
+   "duration": 4.0
+  },
+  {
+   "id": "grid-zoom",
+   "start": 132.2,
+   "duration": 5.0
+  },
+  {
+   "id": "marks-gapless",
+   "start": 137.2,
+   "duration": 4.0
+  },
+  {
+   "id": "curves",
+   "start": 141.2,
+   "duration": 4.5
+  },
+  {
+   "id": "morph",
+   "start": 145.7,
+   "duration": 4.5
+  },
+  {
+   "id": "end",
+   "start": 150.2,
+   "duration": 5.0
+  }
+ ]
+}

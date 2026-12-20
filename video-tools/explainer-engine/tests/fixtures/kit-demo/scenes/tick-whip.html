@@ -1,0 +1,14 @@
+<!-- screens: Checklist, Calendar -->
+<script>
+  // D.tick on status dots, D.swap with clear, D.whip.
+  D.ambient(tl, DUR);
+  D.onlyFirstScreen(tl);
+  D.cam(tl, 0.1, { x: 1227, y: 250, k: 1.6, d: 0.6 });
+  const dots = ["Seeds sorted", "Soil tested", "Labels written"].map((t) => D.find(t, "Checklist").previousElementSibling || D.find(t, "Checklist"));
+  dots.forEach((d, i) => D.tick(tl, 1.0 + i * 0.3, d, { from: "#D3DBE4" }));
+  D.hl(tl, 2.2, "Seeds sorted", { screen: "Checklist" });
+  D.cam(tl, 2.8, { x: 720, y: 450, k: 1.0, d: 0.5 });
+  D.whip(tl, 3.4, "Checklist", "Calendar");
+  D.expect(5.9, D.screen("Checklist"), { visible: false }, "the whip took the old screen away");
+  D.expect(5.9, D.screen("Calendar"), { opacity: 1, x: 0 }, "the new screen has landed");
+</script>

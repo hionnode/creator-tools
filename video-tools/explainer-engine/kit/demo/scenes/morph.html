@@ -1,0 +1,51 @@
+<!-- screens: none -->
+<script>
+  // D.morph: a small circle grows into a rounded square, then turns into a pentagon. Left: distribute "distance"
+  // (each leg lasts as long as its anchors travel, so the change runs at an even speed); right: "time" (equal legs).
+  // Both are filled with Desk.oklabStops, an OKLab ramp baked into SVG stops; the bands below compare it with the
+  // plain two-stop gradient the renderer blends in sRGB. Checks: the readouts (leg, segment count, on target at the
+  // end) and the scene's own measure of the baked stops against Desk.mixOklab.
+  const A = "M180 150A30 30 0 1 1 180 210A30 30 0 1 1 180 150";
+  const shapes = [A, Desk.shapePath("rect", 360, 360, { radius: 24 }), Desk.shapePath("polygon", 360, 360, { points: 5 })];
+  const RED = "#B5305C", BLUE = "#1E5AA8", stops = Desk.oklabStops([RED, BLUE]);
+  const grad = (id, list) => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0">` +
+    list.map((s) => `<stop offset="${s.offset}" stop-color="${s.color}"/>`).join("") + "</linearGradient>";
+  const two = [{ offset: 0, color: RED }, { offset: 1, color: BLUE }];
+  const svg = D.add(`<svg width="1440" height="900" style="position:absolute;left:0;top:0;overflow:visible"><defs>` +
+    grad("dk-okgrad-morph", stops) + grad("dk-srgbgrad-morph", two) + `</defs>` +
+    `<path transform="translate(180 120)" fill="url(#dk-okgrad-morph)"/><path transform="translate(820 120)" fill="url(#dk-okgrad-morph)"/>` +
+    `<rect x="180" y="610" width="1000" height="56" fill="url(#dk-srgbgrad-morph)"/><rect x="180" y="690" width="1000" height="56" fill="url(#dk-okgrad-morph)"/>` +
+    `</svg>`, { visible: true }).firstElementChild;
+  const [left, right] = svg.querySelectorAll("path");
+  const tag = (html, x, y) => D.add(`<div style="font:500 20px/1.3 var(--mono);color:#16212E;white-space:nowrap">${html}</div>`,
+    { visible: true, css: { left: x + "px", top: y + "px" } }).firstElementChild;
+  tag("distance", 180, 80); tag("time", 820, 80);
+  tag("2 stops, blended in sRGB", 1200, 624); tag(`${stops.length} OKLab stops`, 1200, 704);
+  const readout = (name, x) => {
+    const out = tag("", x, 500), chain = Desk.morphChain(shapes, { distribute: name });
+    return { out, write: (d, p) => {
+      const leg = chain.legs.findIndex(([, p1]) => p < p1) + 1 || chain.legs.length;
+      const state = d === shapes[shapes.length - 1] ? "on target" : d === shapes[0] ? "start" : `moving · ${(d.match(/C/g) || []).length} curves`;
+      out.textContent = `leg ${leg} · ${state}`;
+    } };
+  };
+  const rl = readout("distance", 180), rr = readout("time", 820);
+  D.morph(tl, 0.5, left, shapes, { d: 3, ease: "none", distribute: "distance", onUpdate: rl.write });
+  D.morph(tl, 0.5, right, shapes, { d: 3, ease: "none", distribute: "time", onUpdate: rr.write });
+  // an independent measure of the baked stops: the sRGB blend between neighbours vs the OKLab mix, 201 samples
+  const lv = (c) => { const q = Desk.parseColor(c); return [q[0], q[1], q[2], q[3] * 255]; };
+  let worst = 0;
+  for (let k = 0; k <= 200; k++) {
+    const u = k / 200, j = Math.max(0, stops.findIndex((s) => s.offset >= u) - 1), a = stops[j], b = stops[j + 1];
+    const q = (u - a.offset) / (b.offset - a.offset), A0 = lv(a.color), B0 = lv(b.color), T = lv(Desk.mixOklab(RED, BLUE, u));
+    worst = Math.max(worst, ...T.map((v, i) => Math.abs(v - (A0[i] + (B0[i] - A0[i]) * q))));
+  }
+  const dev = tag(`baked: off by at most ${Math.round(worst)} levels`, 180, 770);
+  D.ambient(tl, DUR);
+  D.expect(0.3, rl.out, { text: "leg 1 · start" }, "the morph waits on the first shape");
+  D.expect(2.3, rl.out, { text: "leg 1 · moving · 8 curves" }, "distance: the long first leg is still running");
+  D.expect(2.3, rr.out, { text: "leg 2 · moving · 8 curves" }, "time: equal legs, already on the second");
+  D.expect(4.0, rl.out, { text: "leg 2 · on target" }, "distance ends exactly on the last shape's own path");
+  D.expect(4.0, rr.out, { text: "leg 2 · on target" }, "time ends exactly on the last shape's own path");
+  D.expect(4.0, dev, { text: "baked: off by at most 2 levels" }, "the baked stops stay within 2 levels of the OKLab ramp");
+</script>

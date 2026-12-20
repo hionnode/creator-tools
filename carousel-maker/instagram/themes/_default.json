@@ -1,0 +1,33 @@
+{
+  "palette": {
+    "bg": "#0e0e10",
+    "surface": "#1b1b20",
+    "textPrimary": "#f5f1e8",
+    "textSecondary": "#a39e94",
+    "accent": ["#e8ff3a", "#ff6a3d", "#3ad1ff", "#d58bff", "#67f0a3"],
+    "chartSeries": ["#e8ff3a", "#3ad1ff", "#ff6a3d", "#d58bff", "#67f0a3"]
+  },
+  "typography": {
+    "display": "Bricolage Grotesque",
+    "displayWeight": 800,
+    "body": "Inter",
+    "bodyWeight": 500,
+    "scale": "balanced",
+    "letterSpacing": "tight",
+    "textTransform": "none"
+  },
+  "mood": {
+    "density": "balanced",
+    "contrast": "high",
+    "cornerRadius": 16,
+    "shadows": "none",
+    "grain": true,
+    "era": "editorial"
+  },
+  "composition": {
+    "gridFeel": "magazine",
+    "accentGraphics": ["grid", "noise"],
+    "chartPersonality": "bold-filled"
+  },
+  "sourceNotes": "House default theme: editorial-tech, high contrast on warm near-black bg. Acid yellow as hero accent with analogous cool cyan/magenta support. Use when the user hasn't provided reference images."
+}

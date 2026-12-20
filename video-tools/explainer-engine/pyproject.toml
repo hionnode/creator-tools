@@ -1,0 +1,15 @@
+[project]
+name = "explainer-engine"
+version = "0.1.0"
+description = "Voice-over explainer videos from HTML screens, rendered locally with HyperFrames (xv)."
+requires-python = ">=3.11"
+dependencies = [
+  "playwright>=1.49",
+]
+
+[project.optional-dependencies]
+voice = ["sarvamai>=0.1.34"]             # xv voice with Sarvam (a paid service)
+fonts = ["fonttools>=4.50", "brotli>=1"] # fonts.py fetch, and one font test
+
+[tool.uv]
+package = false

@@ -1,0 +1,16 @@
+<!-- screens: Board -->
+<script>
+  // motion-path (D.fly): a copy of a board card lifts, arcs into the "Board" sidebar item, shrinks and
+  // fades. Checks: the ghost ends exactly over the target's centre at the end scale, then fades out.
+  D.ambient(tl, DUR);
+  D.onlyFirstScreen(tl);
+  const from = { x: 484, y: 164, w: 200, h: 80 }, to = D.box("Board", "Board");
+  const src = D.find("Rhubarb crowns", "Board").parentElement;
+  const g = D.fly(tl, 0.8, src, from, to, { d: 1.0, endScale: 0.3 });
+  D.glow(tl, 2.0, to, { color: "green", d: 0.8 });
+  const c1 = D.center(from), c2 = D.center(to);
+  D.expect(0.7, g, { visible: false }, "the ghost is not shown before the lift");
+  D.expect(0.95, g, { scale: 1.05, x: 0, y: 0 }, "lifted in place");
+  D.expect(1.95, g, { x: c2.x - c1.x, y: c2.y - c1.y, scale: 0.3 }, "arrived over the target's centre at the end scale");
+  D.expect(2.4, g, { visible: false }, "faded after landing");
+</script>

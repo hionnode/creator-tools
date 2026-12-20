@@ -1,0 +1,12 @@
+<!-- screens: Notes -->
+<script>
+  // Push in on the question box; the question is typed; the answer is uncovered; its source is outlined.
+  D.ambient(tl, DUR);
+  D.cam(tl, 0.2, { x: 1204, y: 290, k: 1.5, d: 0.8 });
+  const q = D.find("What did we grow", "Notes"), answer = D.find("You grew peas there", "Notes");
+  D.type(tl, 0.9, q, "What did we grow in the north bed?", { cps: 28 });
+  D.wipe(tl, 2.4, answer, { from: "top", d: 0.8, steps: 4 });
+  D.outline(tl, 3.5, "Garden diary", { color: "amber", screen: "Notes" });
+  D.expect(2.3, q, { text: "What did we grow in the north bed?" }, "the question is complete");
+  D.expect(3.3, answer, { visible: true }, "the answer is uncovered");
+</script>

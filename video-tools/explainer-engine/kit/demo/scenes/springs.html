@@ -1,0 +1,38 @@
+<!-- screens: none -->
+<script>
+  // Springs: spring-in (D.springIn, damped and bouncy), spring-track (Desk.springTrack: one value retargeted
+  // three times, continuous), elastic-indicator (a pill whose leading edge springs faster than its trailing edge),
+  // hold-drift (D.drift on a held card).
+  const card = (t, x, y) => D.add(`<div style="width:200px;height:90px;border-radius:12px;background:var(--paper);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font:600 24px/1 var(--body);color:var(--ink)">${t}</div>`,
+    { css: { left: x + "px", top: y + "px" } });
+  const calm = card("ζ 0.85", 100, 120), bouncy = card("ζ 0.45", 330, 120);
+  const tCalm = D.springIn(tl, 0.3, calm, { zeta: 0.85, omega: 2.2 });
+  const tBouncy = D.springIn(tl, 0.45, bouncy, { zeta: 0.45, omega: 2.2 });
+  const dot = D.add(`<div style="width:34px;height:34px;border-radius:50%;background:var(--red)"></div>`, { visible: true, css: { left: "100px", top: "330px" } });
+  const track = Desk.springTrack([[0.5, 300], [1.1, 120], [1.7, 420]], 0.75, 2.0);
+  const pr = { p: 0 };
+  D.init(tl, dot, { x: 0 });
+  tl.fromTo(pr, { p: 0 }, { p: 1, duration: DUR, ease: "none", immediateRender: false, onUpdate: () => gsap.set(dot, { x: track(pr.p * DUR) }) }, 0);
+  const tabs = [700, 880, 1060];
+  tabs.forEach((x, i) => D.add(`<div style="width:160px;height:52px;display:flex;align-items:center;justify-content:center;font:600 22px/1 var(--body);color:var(--ink)">tab ${i + 1}</div>`,
+    { visible: true, css: { left: x + "px", top: "320px" } }));
+  const pill = D.add(`<div style="width:160px;height:52px;border-radius:26px;background:var(--hl);transform-origin:0 50%"></div>`, { visible: true, css: { left: "0px", top: "320px" } }).firstElementChild;
+  // moving right the right edge leads (stiffer spring); moving back, the left edge leads
+  const L = Desk.springTrack([[1.0, 1060, 1.8], [2.4, 700, 3.2]], 0.8, 2, 700), R = Desk.springTrack([[1.0, 1220, 3.2], [2.4, 860, 1.8]], 0.8, 2, 860);
+  const pp = { p: 0 };
+  D.init(tl, pill, { x: 700, scaleX: 1 });
+  tl.fromTo(pp, { p: 0 }, { p: 1, duration: DUR, ease: "none", immediateRender: false,
+    onUpdate: () => { const t = pp.p * DUR; gsap.set(pill, { x: L(t), scaleX: (R(t) - L(t)) / 160 }); } }, 0);
+  const held = card("held", 100, 520);
+  D.reveal(tl, 0.2, held, { x: 0, y: 0 });
+  D.drift(tl, 0.5, DUR, held, { px: 3, scale: 1.012 });
+  D.ambient(tl, DUR);
+  D.expect(0.3 + (tCalm - 0.3) / 2, calm, { y: 40 * (1 - Desk.springEase(0.85, 2.2)(0.5)) }, "spring-in is mid-spring where zeta and omega put it");
+  D.expect(tCalm, calm, { y: 0, opacity: 1 }, "and settles exactly at its settle time");
+  D.expect(tBouncy, bouncy, { y: 0 }, "the bouncy one settles too");
+  D.expect(1.4, dot, { x: track(1.4) }, "spring-track follows its retargets");
+  D.expect(4.6, dot, { x: 420 }, "and settles on the last target");
+  D.expect(1.15, pill, { scale: (R(1.15) - L(1.15)) / 160 }, "the pill stretches while it moves (edges on different springs)");
+  D.expect(4.6, pill, { x: 700, scale: 1 }, "and settles on the first tab at its own width");
+  D.expect(4.6, held, { x: 3 * (4.6 - 0.5) / (DUR - 0.5) }, "the held card drifts, never freezes");
+</script>

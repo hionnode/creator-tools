@@ -1,0 +1,11 @@
+{
+ "goal": "Two new clients by spring",
+ "audience": "Owners of small shops who still track orders by hand",
+ "platforms": ["instagram", "linkedin"],
+ "minutes_per_week": 330,
+ "post_days": ["tue", "fri"],
+ "on_camera": false,
+ "own_voice": true,
+ "topics": ["orders", "stock"],
+ "off_limits": ["client names"]
+}

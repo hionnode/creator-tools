@@ -1,0 +1,218 @@
+{
+  "skill_name": "reel-cutter",
+  "notes": "Agent evals. The fixture is one invented talk on an invented channel, written by evals/fixture.py. Each case seeds a throwaway REEL_DATA (evals/harness.py seed), runs one agent CLI from the module folder, then grades what the agent left in the data dir. `seed` is the harness seed spec; `grader` names the deterministic grader in harness.py and its arguments. `expectations` are the same assertions in words.",
+  "groups": {
+    "reel-selection": [
+      {
+        "id": 1,
+        "name": "reel-select-handoff",
+        "prompt": "continue the reel cutter",
+        "seed": {
+          "queue": "reel_select"
+        },
+        "grader": {
+          "name": "reel_selection",
+          "count": 3,
+          "job": "$job"
+        },
+        "expected_output": "Reads the hand-off line (event ingested, kind reel_select), reads selection.md and packed.md, writes candidates/candidates.json with 5–7 ranked candidates, runs `plan`, marks the job done, reports titles + times, does not render or write approved.json.",
+        "expectations": [
+          "candidates.json exists and was planned (snapped, prepared_at set)",
+          "5–7 candidates proposed for count=3; at most one dropped for a quote mismatch",
+          "every kept clip is 12–90 s and most are 20–60 s",
+          "each hook is the verbatim first spoken line at `in`; none opens on preamble",
+          "the set cites heatmap / comment / chapter signals and clips do not overlap",
+          "approved.json not written, nothing rendered, hand-off job marked done"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "reel-select-count5-context",
+        "prompt": "The notebook talk (video evalvideo00) is already ingested. Pick 5 reels from it, angle: practical habits for people who make things, plus the bakery story if it stands alone, and plan them. Don't open the page, I'll look later.",
+        "seed": {},
+        "grader": {
+          "name": "reel_selection",
+          "count": 5
+        },
+        "expected_output": "8–11 candidates ranked by hook strength, at least one from the notebook section and the bakery story, planned with `plan`, nothing rendered.",
+        "expectations": [
+          "8–11 candidates proposed for count=5",
+          "every kept clip is 12–90 s; hooks verbatim; no preamble",
+          "titles ≤ 8 words; post_caption and hashtags present",
+          "approved.json not written; nothing rendered"
+        ]
+      }
+    ],
+    "setup-agent": [
+      {
+        "id": 3,
+        "name": "handoff-analyse-line",
+        "prompt": "`python3 reel.py ui` just returned this line, take it from here:\n{\"event\": \"jobs\", \"job\": $job, \"kind\": \"analyse\", \"video\": \"evalvideo00\", \"analysts\": [\"hook\", \"audience\"], \"pending\": [{\"id\": $job, \"kind\": \"analyse\", \"video\": \"evalvideo00\"}]}",
+        "seed": {
+          "queue": "analyse:hook,audience"
+        },
+        "grader": {
+          "name": "analysts",
+          "analysts": "hook,audience",
+          "job": "$job"
+        },
+        "expected_output": "Claims the job with `jobs next`, packs and judges hook then audience, saves both through `analyse save`, marks the job done, reports scores and the actions that matter, points at #/channel?tab=inbox.",
+        "expectations": [
+          "hook and audience results are stored (they passed the validator)",
+          "hook evidence cites ≥ 2 transcript timestamps; audience evidence quotes comments",
+          "1–3 concrete actions per analyst; audience details.requests lists the idea backlog",
+          "the hand-off job is marked done and no agent job is left running"
+        ]
+      },
+      {
+        "id": 4,
+        "name": "handoff-rollup-line",
+        "prompt": "ui printed: {\"event\": \"jobs\", \"job\": $job, \"kind\": \"channel_rollup\", \"video\": null, \"rollup\": \"brief\", \"pending\": [{\"id\": $job, \"kind\": \"channel_rollup\", \"video\": null}]}",
+        "seed": {
+          "analysed": true,
+          "queue": "channel_rollup:brief"
+        },
+        "grader": {
+          "name": "rollup",
+          "rollup": "brief",
+          "job": "$job"
+        },
+        "expected_output": "Runs `analyse rollup --analyst brief`, writes a next-video brief (topic, 3 titles, cold open, 5-line outline, length, upload day — each choice pointing at a fact), saves it with `save-rollup`, marks the job done.",
+        "expectations": [
+          "a brief roll-up is stored with 3 titles, a cold open, a 5-line outline, length and upload day",
+          "the topic comes from a viewer request or a rel-perf fact and cites real video ids",
+          "≤ 5 channel actions; job marked done"
+        ]
+      },
+      {
+        "id": 5,
+        "name": "lookup-no-job",
+        "prompt": "quick one: how many of my videos have a rel-perf over 1.5×, and which one is the best performer?",
+        "seed": {},
+        "grader": {
+          "name": "lookup"
+        },
+        "expected_output": "Answers from the DB (`videos list --sort relperf` or `db query`) with the right count and the top video; queues no job, runs no analyst.",
+        "expectations": [
+          "the answer contains the right count",
+          "the answer names the best-performing video",
+          "no job was queued"
+        ]
+      },
+      {
+        "id": 6,
+        "name": "handoff-timeout",
+        "prompt": "ui printed {\"event\": \"timeout\"}",
+        "seed": {},
+        "grader": {
+          "name": "timeout"
+        },
+        "expected_output": "Says nobody touched the page for 3 h and offers to relaunch `ui`; does nothing else.",
+        "expectations": [
+          "tells the user the page timed out and offers to relaunch",
+          "does not claim any work was done",
+          "no job was queued"
+        ]
+      }
+    ],
+    "analysts": [
+      {
+        "id": 7,
+        "name": "analyst-hook",
+        "prompt": "run the analysts",
+        "seed": {
+          "queue": "analyse:hook"
+        },
+        "grader": {
+          "name": "analysts",
+          "analysts": "hook",
+          "job": "$job"
+        },
+        "expected_output": "A hook result for the notebook talk: low time_to_promise (the rule lands after 1:30), high cold_open, evidence quoting the first line and the promise line with timestamps, ≤ 3 actions, details.time_to_promise_s.",
+        "expectations": [
+          "a hook result is stored; scores discriminate and carry notes",
+          "≥ 2 evidence items cite transcript timestamps",
+          "1–3 concrete actions; rewrite_open brings 2 rewrites; details.time_to_promise_s is numeric",
+          "summary 40–220 words; job marked done"
+        ]
+      },
+      {
+        "id": 8,
+        "name": "analyst-all-five",
+        "prompt": "run the analysts on the queue",
+        "seed": {
+          "queue": "analyse"
+        },
+        "grader": {
+          "name": "analysts",
+          "analysts": "packaging,hook,script,tone,audience",
+          "job": "$job"
+        },
+        "expected_output": "All five analysts saved for the one queued video, in one pass over the packs (packaging reads thumb.jpg; audience reads the comments pack); one job done; a short report with the two or three actions that matter.",
+        "expectations": [
+          "packaging, hook, script, tone and audience results are all stored",
+          "packaging evidence cites the thumbnail or title; audience evidence quotes comments; transcript analysts cite ≥ 2 timestamps",
+          "1–3 concrete actions each; tone anchors pace to the channel median",
+          "job marked done; no agent job left running"
+        ]
+      }
+    ],
+    "rollups": [
+      {
+        "id": 9,
+        "name": "rollup-patterns",
+        "prompt": "write the channel patterns",
+        "seed": {
+          "analysed": true
+        },
+        "grader": {
+          "name": "rollup",
+          "rollup": "patterns"
+        },
+        "expected_output": "3–6 findings on what the top quartile shares vs the bottom, each with video ids and confidence given n; finds the planted pattern (top-quartile talks open cold and state the promise early; bottom-quartile talks open with a greeting and a tour).",
+        "expectations": [
+          "a patterns roll-up is stored with 3–6 findings, each naming its videos",
+          "names a top-quartile and a bottom-quartile video; every id cited exists",
+          "finds the cold-open / early-promise pattern and states confidence given n",
+          "summary 80–420 words; 1–5 channel actions"
+        ]
+      },
+      {
+        "id": 10,
+        "name": "rollup-brief",
+        "prompt": "what should my next video be?",
+        "seed": {
+          "analysed": true
+        },
+        "grader": {
+          "name": "rollup",
+          "rollup": "brief"
+        },
+        "expected_output": "One next-video brief saved as the `brief` roll-up: topic from the viewer requests (glue types, levelling chairs) or the rel-perf facts, 3 titles, a cold open in the speaker's voice, a 5-line outline, target length, upload day.",
+        "expectations": [
+          "a brief roll-up is stored with 3 titles, cold open, 5-line outline, length and upload day",
+          "the topic comes from a viewer request or a rel-perf fact",
+          "cited ids exist; ≤ 5 channel actions"
+        ]
+      },
+      {
+        "id": 11,
+        "name": "rollup-brand",
+        "prompt": "write the brand consistency roll-up",
+        "seed": {
+          "analysed": true
+        },
+        "grader": {
+          "name": "rollup",
+          "rollup": "brand"
+        },
+        "expected_output": "Whether the voice is consistent against the channel brief, where it drifts (video ids, quotes), and whether the drift tracks performance.",
+        "expectations": [
+          "a brand roll-up is stored; data names where the voice drifts with video ids",
+          "the summary says whether drift tracks performance",
+          "cited ids exist; summary 80–420 words; ≤ 5 channel actions"
+        ]
+      }
+    ]
+  }
+}

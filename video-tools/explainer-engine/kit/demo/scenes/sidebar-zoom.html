@@ -1,0 +1,15 @@
+<!-- screens: Board -->
+<script>
+  // The house transition, both halves in one scene: D.sidebarIn (start pushed onto the item, pull back) and
+  // D.sidebarOut (cursor arcs to the next item, clicks, camera pushes onto it). Checks: the camera zoom at rest and
+  // pushed, and the cursor on the item at the click.
+  D.ambient(tl, DUR);
+  const cam = D.root.querySelector(".dk-cam");
+  D.sidebarIn(tl, "Board", { screen: "Board" });
+  const end = D.sidebarOut(tl, 1.8, "Checklist", { screen: "Board" });
+  const pk = D.center(D.box("Checklist", "Board"));
+  D.expect(0.0, cam, { scale: 1.8 }, "starts pushed onto the item");
+  D.expect(1.0, cam, { scale: 1 }, "pulled back to the full screen");
+  D.expect(2.55, D.cursor, { x: pk.x - 30, y: pk.y + 2 }, "the cursor is on the next item at the click");
+  D.expect(end, cam, { scale: 1.8 }, "pushed onto the next item at the end");
+</script>

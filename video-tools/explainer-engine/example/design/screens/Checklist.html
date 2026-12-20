@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Planting checklist</title></head>
+<body style="margin: 0">
+<!-- Potting Shed: a made-up garden planner, drawn for this example. 1440 x 900. -->
+<style>
+  .ps { position: relative; width: 1440px; height: 900px; overflow: hidden; background: #F4F6F1; color: #1D241C; font: 400 15px/1.4 'IBM Plex Sans', system-ui, sans-serif; }
+  .ps * { box-sizing: border-box; }
+  .ps-side { position: absolute; left: 0; top: 0; width: 216px; height: 900px; padding: 24px 14px; background: #E7ECE1; border-right: 1px solid #CBD3C3; }
+  .ps-brand { margin: 0 0 28px 12px; font: 600 21px/1.2 'Newsreader', Georgia, serif; }
+  .ps-nav { height: 34px; margin-bottom: 4px; padding: 0 12px; border-radius: 7px; font-size: 15px; line-height: 34px; color: #4C5549; }
+  .ps-nav.on { background: #FFFFFF; color: #1D241C; font-weight: 600; }
+  .ps-title { position: absolute; left: 242px; top: 26px; font: 600 30px/1.2 'Newsreader', Georgia, serif; }
+  .ps-note { position: absolute; left: 242px; top: 68px; color: #4C5549; }
+  .ps-btn { position: absolute; height: 40px; padding: 0 18px; border-radius: 8px; background: #2C5E3B; color: #FFFFFF; font-weight: 600; line-height: 40px; }
+  .ps-box { position: absolute; border-radius: 10px; }
+  .ps-label { font: 500 12px/1.3 'IBM Plex Mono', monospace; color: #4C5549; }
+  .ps-name { font-weight: 600; line-height: 1.3; }
+</style>
+<div class="ps">
+  <div class="ps-side">
+    <div class="ps-brand">Potting Shed</div>
+    <div class="ps-nav">Today</div>
+    <div class="ps-nav">Board</div>
+    <div class="ps-nav">Notes</div>
+    <div class="ps-nav">Calendar</div>
+    <div class="ps-nav on">Checklist</div>
+    <div class="ps-nav">Seeds</div>
+  </div>
+  <div class="ps-title">Planting checklist</div>
+  <div class="ps-note">Finish these before the cards move to Planted.</div>
+  <div class="ps-box" style="left: 242px; top: 112px; width: 720px; height: 98px; padding: 20px 22px; background: #FFFFFF; border: 1px solid #CBD3C3"><div class="ps-name" style="font-size: 18px">South bed</div><div class="ps-label" style="margin-top: 8px; font-size: 13px">Tomatoes · 6 plants · 60 cm apart</div></div>
+  <div class="ps-box" style="left: 242px; top: 224px; width: 720px; height: 98px; padding: 20px 22px; background: #FFFFFF; border: 1px solid #CBD3C3"><div class="ps-name" style="font-size: 18px">North bed</div><div class="ps-label" style="margin-top: 8px; font-size: 13px">Broad beans · 2 rows · 20 cm apart</div></div>
+  <div class="ps-box" style="left: 242px; top: 336px; width: 720px; height: 98px; padding: 20px 22px; background: #FFFFFF; border: 1px solid #CBD3C3"><div class="ps-name" style="font-size: 18px">Herb bed</div><div class="ps-label" style="margin-top: 8px; font-size: 13px">Thyme, sage and chives</div></div>
+  <div class="ps-box" style="left: 1040px; top: 112px; width: 374px; height: 290px; background: #FFFFFF; border: 1px solid #CBD3C3"></div>
+  <div class="ps-name" style="position: absolute; left: 1064px; top: 132px; font-size: 18px">Before you plant</div>
+  <div style="position: absolute; left: 1064px; top: 176px; height: 24px; display: flex; align-items: center; gap: 12px"><span style="width: 14px; height: 14px; border-radius: 50%; background: #D3DBE4"></span><span>Seeds sorted</span></div>
+  <div style="position: absolute; left: 1064px; top: 214px; height: 24px; display: flex; align-items: center; gap: 12px"><span style="width: 14px; height: 14px; border-radius: 50%; background: #D3DBE4"></span><span>Soil tested</span></div>
+  <div style="position: absolute; left: 1064px; top: 252px; height: 24px; display: flex; align-items: center; gap: 12px"><span style="width: 14px; height: 14px; border-radius: 50%; background: #D3DBE4"></span><span>Labels written</span></div>
+  <div style="position: absolute; left: 1064px; top: 290px; height: 24px; display: flex; align-items: center; gap: 12px"><span style="width: 14px; height: 14px; border-radius: 50%; background: #D3DBE4"></span><span>Canes in place</span></div>
+  <div class="ps-btn" style="left: 1064px; top: 342px">Mark as ready</div>
+</div>
+</body>
+</html>

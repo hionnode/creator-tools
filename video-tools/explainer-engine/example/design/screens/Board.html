@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Planning board</title></head>
+<body style="margin: 0">
+<!-- Potting Shed: a made-up garden planner, drawn for this example. 1440 x 900. -->
+<style>
+  .ps { position: relative; width: 1440px; height: 900px; overflow: hidden; background: #F4F6F1; color: #1D241C; font: 400 15px/1.4 'IBM Plex Sans', system-ui, sans-serif; }
+  .ps * { box-sizing: border-box; }
+  .ps-side { position: absolute; left: 0; top: 0; width: 216px; height: 900px; padding: 24px 14px; background: #E7ECE1; border-right: 1px solid #CBD3C3; }
+  .ps-brand { margin: 0 0 28px 12px; font: 600 21px/1.2 'Newsreader', Georgia, serif; }
+  .ps-nav { height: 34px; margin-bottom: 4px; padding: 0 12px; border-radius: 7px; font-size: 15px; line-height: 34px; color: #4C5549; }
+  .ps-nav.on { background: #FFFFFF; color: #1D241C; font-weight: 600; }
+  .ps-title { position: absolute; left: 242px; top: 26px; font: 600 30px/1.2 'Newsreader', Georgia, serif; }
+  .ps-note { position: absolute; left: 242px; top: 68px; color: #4C5549; }
+  .ps-btn { position: absolute; height: 40px; padding: 0 18px; border-radius: 8px; background: #2C5E3B; color: #FFFFFF; font-weight: 600; line-height: 40px; }
+  .ps-box { position: absolute; border-radius: 10px; }
+  .ps-label { font: 500 12px/1.3 'IBM Plex Mono', monospace; color: #4C5549; }
+  .ps-name { font-weight: 600; line-height: 1.3; }
+</style>
+<div class="ps">
+  <div class="ps-side">
+    <div class="ps-brand">Potting Shed</div>
+    <div class="ps-nav">Today</div>
+    <div class="ps-nav on">Board</div>
+    <div class="ps-nav">Notes</div>
+    <div class="ps-nav">Calendar</div>
+    <div class="ps-nav">Checklist</div>
+    <div class="ps-nav">Seeds</div>
+  </div>
+  <div class="ps-title">Planning board</div>
+  <div class="ps-note">Drag a card to the month you will plant it.</div>
+  <div class="ps-btn" style="left: 1262px; top: 28px">+ New bed</div>
+  <div class="ps-box" style="left: 242px; top: 112px; width: 220px; height: 764px; background: #E7ECE1"></div>
+  <div class="ps-name" style="position: absolute; left: 256px; top: 126px">Ideas</div>
+  <div class="ps-label" style="position: absolute; left: 432px; top: 129px">5</div>
+  <div class="ps-box" style="left: 252px; top: 164px; width: 200px; height: 80px; padding: 14px; background: #FFFFFF; border: 1px solid #CBD3C3"><div class="ps-name">Tomatoes, south bed</div><div class="ps-label" style="margin-top: 6px">Annual</div></div>
+  <div class="ps-box" style="left: 252px; top: 256px; width: 200px; height: 80px; padding: 14px; background: #FFFFFF; border: 1px solid #CBD3C3"><div class="ps-name">Runner beans on canes</div><div class="ps-label" style="margin-top: 6px">Climber</div></div>
+  <div class="ps-box" style="left: 252px; top: 348px; width: 200px; height: 80px; padding: 14px; background: #FFFFFF; border: 1px solid #CBD3C3"><div class="ps-name">Herbs by the door</div><div class="ps-label" style="margin-top: 6px">Perennial</div></div>
+  <div class="ps-box" style="left: 252px; top: 440px; width: 200px; height: 80px; padding: 14px; background: #FFFFFF; border: 1px solid #CBD3C3"><div class="ps-name">Plum tree, west wall</div><div class="ps-label" style="margin-top: 6px">Perennial</div></div>
+  <div class="ps-box" style="left: 252px; top: 532px; width: 200px; height: 80px; padding: 14px; background: #FFFFFF; border: 1px solid #CBD3C3"><div class="ps-name">Sunflowers by the gate</div><div class="ps-label" style="margin-top: 6px">Annual</div></div>
+  <div class="ps-box" style="left: 474px; top: 112px; width: 220px; height: 764px; background: #E7ECE1"></div>
+  <div class="ps-name" style="position: absolute; left: 488px; top: 126px">Shortlist</div>
+  <div class="ps-label" style="position: absolute; left: 664px; top: 129px">2</div>
+  <div class="ps-box" style="left: 484px; top: 164px; width: 200px; height: 80px; padding: 14px; background: #FFFFFF; border: 1px solid #CBD3C3"><div class="ps-name">Rhubarb crowns</div><div class="ps-label" style="margin-top: 6px">Perennial</div></div>
+  <div class="ps-box" style="left: 484px; top: 256px; width: 200px; height: 80px; padding: 14px; background: #FFFFFF; border: 1px solid #CBD3C3"><div class="ps-name">Broad beans</div><div class="ps-label" style="margin-top: 6px">Annual</div></div>
+  <div class="ps-box" style="left: 706px; top: 112px; width: 220px; height: 764px; background: #E7ECE1"></div>
+  <div class="ps-name" style="position: absolute; left: 720px; top: 126px">This month</div>
+  <div class="ps-box" style="left: 938px; top: 112px; width: 220px; height: 764px; background: #E7ECE1"></div>
+  <div class="ps-name" style="position: absolute; left: 952px; top: 126px">Planted</div>
+  <div class="ps-label" style="position: absolute; left: 1128px; top: 129px">2</div>
+  <div class="ps-box" style="left: 948px; top: 164px; width: 200px; height: 80px; padding: 14px; background: #FFFFFF; border: 1px solid #CBD3C3"><div class="ps-name">Garlic, two rows</div><div class="ps-label" style="margin-top: 6px">Annual</div></div>
+  <div class="ps-box" style="left: 948px; top: 256px; width: 200px; height: 80px; padding: 14px; background: #FFFFFF; border: 1px solid #CBD3C3"><div class="ps-name">Winter lettuce</div><div class="ps-label" style="margin-top: 6px">Annual</div></div>
+  <div class="ps-box" style="left: 1170px; top: 112px; width: 220px; height: 764px; background: #E7ECE1"></div>
+  <div class="ps-name" style="position: absolute; left: 1184px; top: 126px">Harvested</div>
+  <div class="ps-label" style="position: absolute; left: 1360px; top: 129px">1</div>
+  <div class="ps-box" style="left: 1180px; top: 164px; width: 200px; height: 80px; padding: 14px; background: #FFFFFF; border: 1px solid #CBD3C3"><div class="ps-name">Autumn squash</div><div class="ps-label" style="margin-top: 6px">Annual</div></div>
+</div>
+</body>
+</html>

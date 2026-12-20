@@ -1,0 +1,7 @@
+[
+ {"name": "Wide", "topic": "shot-sizes", "how": "Step back until we see you and the place.", "why": "It tells people where you are."},
+ {"name": "Medium, at eye level", "topic": "eye-level", "how": "Lens at the height of your eyes, framed from the waist up.", "why": "It is the everyday talking shot."},
+ {"name": "Close", "topic": "headroom", "how": "Move the phone closer, don't zoom. Leave a little space above your head.", "why": "Faces carry feeling."},
+ {"name": "Hands or detail", "topic": "b-roll-sequence", "how": "Fill the frame with the thing your hands are doing.", "why": "You can cut to it and hide a mistake."},
+ {"name": "Side, or over the shoulder", "topic": "camera-angles", "how": "Same action from about a quarter turn around, or from behind your shoulder.", "why": "A clear change of angle makes the cut look meant."}
+]

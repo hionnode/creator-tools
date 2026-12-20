@@ -1,0 +1,30 @@
+<!-- screens: none -->
+<script>
+  // D.onTwos: the same slide played in held steps (24 fps on threes: a new pose every 0.125 s, like paper cut-out
+  // stop-motion) above the smooth original. Checks: the stepped card holds inside a step, jumps at the boundary,
+  // and ends exactly; the smooth card moves between the same two times.
+  const label = (html, y) => D.add(`<div style="font:600 22px/1.2 var(--body);color:#16212E">${html}</div>`,
+    { visible: true, css: { left: "300px", top: y + "px" } });
+  const rail = (y) => D.add(`<div style="width:864px;height:4px;background:#D3DBE4"></div>`, { visible: true, css: { left: "300px", top: y + "px" } });
+  const card = (y, colour) => D.add(`<div style="width:64px;height:64px;border-radius:12px;background:var(--${colour});` +
+    `box-shadow:0 6px 14px rgba(40,32,20,.18)"></div>`, { visible: true, css: { left: "300px", top: y + "px" } });
+  label("on threes · D.onTwos", 200);
+  rail(302);
+  const stepped = card(272, "red");
+  label("smooth", 420);
+  rail(522);
+  const smooth = card(492, "blue");
+  // the stepped card's motion lives on a nested timeline; D.onTwos plays it in steps from 0.5 s to 3.5 s
+  D.onTwos(tl, 0.5, 3.5, (sub) => {
+    sub.fromTo(stepped.firstElementChild, { x: 0 }, { x: 800, duration: 3, ease: "none", immediateRender: false }, 0);
+  }, { fps: 24, every: 3 });
+  tl.fromTo(smooth.firstElementChild, { x: 0 }, { x: 800, duration: 3, ease: "none", immediateRender: false }, 0.5);
+  D.ambient(tl, DUR);
+  // local 0.30 s and 0.37 s both sit in the step that starts at 0.25 s: x = 800 × 0.25 / 3
+  D.expect(0.3, stepped.firstElementChild, { x: 0 }, "the stepped card waits at the start");
+  D.expect(0.8, stepped.firstElementChild, { x: 66.67 }, "inside a step the stepped card holds its pose");
+  D.expect(0.87, stepped.firstElementChild, { x: 66.67 }, "it still holds just before the step ends");
+  D.expect(0.88, stepped.firstElementChild, { x: 100 }, "at the step boundary it jumps to the next pose");
+  D.expect(0.87, smooth.firstElementChild, { x: 98.67 }, "the smooth card has moved on in the same time");
+  D.expect(3.7, stepped.firstElementChild, { x: 800 }, "the stepped card ends exactly on the last pose");
+</script>

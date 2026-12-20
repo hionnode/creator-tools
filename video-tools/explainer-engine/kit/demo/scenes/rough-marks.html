@@ -1,0 +1,33 @@
+<!-- screens: none -->
+<script>
+  // D.rough (rough.js): hand-drawn rect, ellipse, underline, cross and check, each from a fixed seed and drawn
+  // on by tl like D.shape. Checks: undrawn before the cue, drawing on mid-way (not jumping), fully drawn at the end;
+  // and the same seed gives the same strokes (the scene throws otherwise, which fails the build).
+  const label = (t, x, y) => D.add(`<div style="font:600 30px/1 var(--body);color:var(--ink)">${t}</div>`,
+    { visible: true, css: { left: x + "px", top: y + "px" } });
+  label("rect", 150, 250); label("ellipse", 520, 250); label("underline", 900, 250);
+  label("cross", 300, 560); label("check", 760, 560);
+  D.rough(tl, 0.4, "rect", { x: 130, y: 225, w: 140, h: 80 }, { seed: 7, color: "blue" });
+  D.rough(tl, 0.9, "ellipse", { x: 490, y: 210, w: 200, h: 110 }, { seed: 11, color: "red" });
+  D.rough(tl, 1.4, "underline", { x: 900, y: 250, w: 190, h: 40 }, { seed: 3, color: "amber", pad: 2 });
+  D.rough(tl, 1.9, "cross", { x: 290, y: 540, w: 120, h: 80 }, { seed: 5, color: "red" });
+  D.rough(tl, 2.4, "check", { x: 760, y: 610, w: 110, h: 70 }, { seed: 9, color: "green", sw: 4 });
+  const a = rough.generator().toPaths(rough.generator().rectangle(0, 0, 140, 80, { seed: 7 })).map((p) => p.d).join();
+  const b = rough.generator().toPaths(rough.generator().rectangle(0, 0, 140, 80, { seed: 7 })).map((p) => p.d).join();
+  if (a !== b) throw new Error("rough: the same seed gave different strokes");
+  D.ambient(tl, DUR);
+  const marks = [...D.over.querySelectorAll("svg path")];
+  D.expect(0.35, marks[0], { dashoffset: 1.01 }, "the rect is undrawn before its cue");
+  const rectN = marks.filter((q) => q.parentNode === marks[0].parentNode).length;  // rough.js splits a shape into strokes
+  D.expect(0.4 + 0.7 / rectN / 2, marks[0], { dashoffset: 0.505 }, "half-way through its first stroke: drawing on");
+  D.expect(3.4, marks[0], { dashoffset: 0, visible: true }, "the rect is fully drawn");
+  D.expect(3.4, marks[marks.length - 1], { dashoffset: 0 }, "the check, drawn last, is fully drawn");
+  // `drawn: true` carries a finished mark across a cut. A 0.01 s redraw at t = 0 left one undrawn frame.
+  label("carried", 1100, 560);
+  const before = new Set(D.over.querySelectorAll("svg path"));
+  D.rough(tl, 0, "underline", { x: 1095, y: 560, w: 150, h: 40 }, { seed: 3, color: "red", pad: 2, drawn: true });
+  const carried = [...D.over.querySelectorAll("svg path")].find((q) => !before.has(q));
+  const hl = D.hl(tl, 0, [{ x: 1100, y: 640, w: 150, h: 34 }], { drawn: true })[0];
+  D.expect(0, carried, { dashoffset: 0, visible: true }, "a drawn: true mark is finished on frame 0");
+  D.expect(0, hl, { opacity: 1, visible: true }, "a drawn: true highlight is on from frame 0");
+</script>

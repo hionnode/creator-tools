@@ -1,0 +1,29 @@
+<!-- screens: none -->
+<script>
+  // D.keysEase: the same unfold, twice. Left: a stock ease. Right: keys measured off a real fold: fast early,
+  // a dwell near edge-on, a soft landing. Both 1.6 s (the ease scales the measured timing to any duration); only the curve differs.
+  const FOLD = [[0, 0], [.08, 20], [.15, 58], [.23, 82], [.31, 98], [.39, 116], [.49, 140], [.59, 159], [.69, 172], [.80, 180]];
+  const host = root.querySelector(".dk-root");
+  const make = (x, label) => {
+    const wrap = document.createElement("div");
+    wrap.style.cssText = `position:absolute;left:${x}px;top:300px;width:520px;height:420px;perspective:1600px`;
+    wrap.innerHTML = `<div style="position:absolute;inset:0;background:#EDE6D6;border:2px solid #16212E"></div>` +
+      `<div class="leaf" style="position:absolute;left:0;top:0;width:260px;height:420px;background:#FFFFFF;border:2px solid #16212E;` +
+      `transform-origin:100% 50%;box-shadow:0 10px 30px rgba(22,33,46,.18)"></div>` +
+      `<div style="position:absolute;left:0;right:0;top:450px;text-align:center;font:600 30px/1.2 var(--dk-sans,system-ui);color:#16212E">${label}</div>`;
+    host.appendChild(wrap);
+    return wrap.querySelector(".leaf");
+  };
+  const stock = make(330, "stock ease"), measured = make(1070, "measured keys");
+  D.init(tl, [stock, measured], { rotateY: 0 });
+  [[0.5, 0, 180], [2.6, 180, 0]].forEach(([t0, a, b]) => {
+    tl.fromTo(stock, { rotateY: a }, { rotateY: b, duration: 1.6, ease: "power2.inOut", immediateRender: false }, t0);
+    tl.fromTo(measured, { rotateY: a }, { rotateY: b, duration: 1.6, ease: D.keysEase(FOLD), immediateRender: false }, t0);
+    D.sfx("tick", t0 + 1.6, 0.35);
+  });
+  D.ambient(tl, DUR);
+  D.expect(0.4, measured, { rotationY: 0 }, "flat before the fold");
+  D.expect(2.15, stock, { rotationY: 180 }, "stock ease: open at 0.5 + 1.6 s");
+  D.expect(2.15, measured, { rotationY: 180 }, "measured keys: the same end, only the curve differs");
+  D.expect(4.25, measured, { rotationY: 0 }, "folded back");
+</script>

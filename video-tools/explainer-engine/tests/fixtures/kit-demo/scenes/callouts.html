@@ -1,0 +1,23 @@
+<!-- screens: none -->
+<script>
+  // Callouts: circle-callout (a hand-drawn ellipse with D.rough, a clean one with D.shape) and path-draw (a
+  // straight arrow with D.shape, a curved one with D.alongPath and an arrowhead that turns with the curve).
+  D.add(`<div style="width:380px;height:140px;display:flex;align-items:center;justify-content:center;font:700 112px/1 var(--display);color:var(--ink)">1,240</div>`,
+    { visible: true, css: { left: "140px", top: "180px" } });
+  D.rough(tl, 0.4, "ellipse", { x: 140, y: 180, w: 380, h: 140 }, { seed: 21, color: "red", d: 0.8 });
+  D.add(`<div style="width:300px;height:70px;display:flex;align-items:center;justify-content:center;font:600 34px/1 var(--body);color:var(--ink)">a name</div>`,
+    { visible: true, css: { left: "760px", top: "215px" } });
+  D.shape(tl, 0.8, "circle", { x: 760, y: 215, w: 300, h: 70 }, { color: "blue", d: 0.6 });
+  D.shape(tl, 1.6, "arrow", { x: 160, y: 470, w: 340, h: 60 }, { color: "var(--ink)", d: 0.5, pad: 0 });
+  const head = `<svg width="40" height="24" viewBox="0 0 40 24"><path d="M0 12H36M26 2L38 12L26 22" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const end = [1280, 600];
+  D.alongPath(tl, 2.0, head, `M640 620 C 820 440, 1060 760, ${end[0]} ${end[1]}`, { d: 1.2, color: "red", sw: 4 });
+  D.ambient(tl, DUR);
+  const marks = [...D.over.querySelectorAll("svg path")];
+  D.expect(0.35, marks[0], { dashoffset: 1.01 }, "the callout is undrawn before its cue");
+  D.expect(1.5, marks[0], { dashoffset: 0 }, "the hand-drawn callout is complete");
+  const arrow = marks.find((q) => q.getAttribute("stroke") === "var(--ink)");
+  D.expect(2.2, arrow, { dashoffset: 0, visible: true }, "the straight arrow has drawn on");
+  D.expect(1.9, D.over.querySelectorAll(".dk-along")[0], { x: 640, y: 620 }, "the curved arrow waits at its path's start");
+  D.expect(3.4, D.over.querySelectorAll(".dk-along")[0], { x: end[0], y: end[1] }, "and ends at its path's end");
+</script>

@@ -1,0 +1,207 @@
+{
+ "topic": "A ten-minute speaking practice",
+ "slides": [
+  {
+   "slideNumber": 1,
+   "title": "Practise a talk in ten minutes",
+   "vizType": "title",
+   "accentColor": "teal",
+   "elements": [
+    {
+     "id": "s1-t",
+     "type": "text",
+     "x": 90,
+     "y": 220,
+     "content": "Practise a talk in ten minutes",
+     "fontSize": "heroTitle",
+     "maxWidth": 840,
+     "bold": true
+    },
+    {
+     "id": "s1-s",
+     "type": "text",
+     "x": 90,
+     "y": 720,
+     "content": "Speak, write, then speak again",
+     "fontSize": "subtitle",
+     "maxWidth": 840
+    },
+    {
+     "id": "s1-i",
+     "type": "icon",
+     "x": 90,
+     "y": 900,
+     "name": "user",
+     "size": "large",
+     "accentColor": "teal"
+    }
+   ]
+  },
+  {
+   "slideNumber": 2,
+   "title": "One topic, four steps",
+   "vizType": "flow",
+   "accentColor": "orange",
+   "elements": [
+    {
+     "id": "s2-1",
+     "type": "box",
+     "x": 140,
+     "y": 220,
+     "width": 800,
+     "height": 150,
+     "label": "Say it cold",
+     "sublabel": "one minute, no notes",
+     "accentColor": "teal",
+     "fillStyle": "solid"
+    },
+    {
+     "id": "s2-a",
+     "type": "arrow",
+     "x": 540,
+     "y": 415,
+     "toX": 540,
+     "toY": 472,
+     "accentColor": "yellow"
+    },
+    {
+     "id": "s2-2",
+     "type": "box",
+     "x": 140,
+     "y": 480,
+     "width": 800,
+     "height": 150,
+     "label": "Write six lines",
+     "sublabel": "claim, proof, what breaks",
+     "accentColor": "orange",
+     "fillStyle": "solid"
+    },
+    {
+     "id": "s2-b",
+     "type": "arrow",
+     "x": 540,
+     "y": 675,
+     "toX": 540,
+     "toY": 732,
+     "accentColor": "yellow"
+    },
+    {
+     "id": "s2-3",
+     "type": "box",
+     "x": 140,
+     "y": 740,
+     "width": 800,
+     "height": 150,
+     "label": "Say it twice more",
+     "sublabel": "from one keyword per line",
+     "accentColor": "purple",
+     "fillStyle": "solid"
+    },
+    {
+     "id": "s2-c",
+     "type": "arrow",
+     "x": 540,
+     "y": 935,
+     "toX": 540,
+     "toY": 992,
+     "accentColor": "yellow"
+    },
+    {
+     "id": "s2-4",
+     "type": "box",
+     "x": 140,
+     "y": 1000,
+     "width": 800,
+     "height": 150,
+     "label": "Listen back",
+     "sublabel": "for one thing only",
+     "accentColor": "green",
+     "fillStyle": "solid"
+    }
+   ]
+  },
+  {
+   "slideNumber": 3,
+   "title": "The six lines",
+   "vizType": "list",
+   "accentColor": "purple",
+   "elements": [
+    {
+     "id": "s3-l",
+     "type": "bulletList",
+     "x": 100,
+     "y": 260,
+     "spacing": 140,
+     "items": [
+      {
+       "text": "Claim: what to believe or do",
+       "icon": "check",
+       "accentColor": "teal"
+      },
+      {
+       "text": "Proof: what you saw or measured",
+       "icon": "check",
+       "accentColor": "orange"
+      },
+      {
+       "text": "How it works, in one line",
+       "icon": "check",
+       "accentColor": "purple"
+      },
+      {
+       "text": "What breaks, or the objection",
+       "icon": "check",
+       "accentColor": "pink"
+      },
+      {
+       "text": "The answer",
+       "icon": "check",
+       "accentColor": "green"
+      },
+      {
+       "text": "The next step",
+       "icon": "check",
+       "accentColor": "yellow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slideNumber": 4,
+   "title": "Start today",
+   "vizType": "cta",
+   "accentColor": "green",
+   "elements": [
+    {
+     "id": "s4-t",
+     "type": "text",
+     "x": 90,
+     "y": 420,
+     "content": "Pick one real thing from today",
+     "fontSize": "slideTitle",
+     "maxWidth": 880,
+     "bold": true
+    },
+    {
+     "id": "s4-b",
+     "type": "text",
+     "x": 90,
+     "y": 680,
+     "content": "Record it before you write a word.",
+     "fontSize": "subtitle",
+     "maxWidth": 880
+    }
+   ]
+  }
+ ],
+ "linkedinPost": "Example post text goes here.",
+ "hashtags": [
+  "speaking"
+ ],
+ "metadata": {
+  "slideCount": 4,
+  "generatedAt": "2026-12-20T00:00:00Z",
+  "model": "claude-code"
+ }
+}

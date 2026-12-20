@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "fps": 30,
+  "total": 18.3,
+  "frames": 549,
+  "scenes": [
+    {
+      "id": "card-title",
+      "start": 0.0,
+      "duration": 1.8,
+      "start_frame": 0,
+      "frames": 54
+    },
+    {
+      "id": "s01-board",
+      "start": 1.8,
+      "duration": 4.5,
+      "start_frame": 54,
+      "frames": 135
+    },
+    {
+      "id": "s02-notes",
+      "start": 6.3,
+      "duration": 5.0,
+      "start_frame": 189,
+      "frames": 150
+    },
+    {
+      "id": "s03-checklist",
+      "start": 11.3,
+      "duration": 4.0,
+      "start_frame": 339,
+      "frames": 120
+    },
+    {
+      "id": "end-card",
+      "start": 15.3,
+      "duration": 3.0,
+      "start_frame": 459,
+      "frames": 90
+    }
+  ]
+}

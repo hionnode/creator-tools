@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+# built by xv kit-demo
+demo-render/
+# built by xv in a project
+.map/
+.hyperframes/
+.harness-*.html
+.render.lock
+.check.json
+.render.json
+renders.log
+index.html
+index.partial.html
+compositions/
+renders/
+snapshots/
+review/
+captions.ass
+cues.json
+timeline.js
+*.mp4
+example/videos/*/kit/
+example/videos/*/assets/

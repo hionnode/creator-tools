@@ -1,0 +1,14 @@
+<!-- screens: Board, Checklist -->
+<script>
+  // D.swap with clear: the next screen fades in, the old one fades out half a beat later, and the overlays drawn on
+  // the old screen go with it (they sit above every screen and would otherwise stay). Checks: both opacities, mark.
+  D.ambient(tl, DUR);
+  D.onlyFirstScreen(tl);
+  const mark = D.hl(tl, 0.4, "Planning board", { screen: "Board" });
+  D.swap(tl, 1.6, "Board", "Checklist", 0.5, { clear: true });
+  D.outline(tl, 2.6, "Mark as ready", { color: "green", screen: "Checklist" });
+  D.expect(1.4, D.screen("Checklist"), { opacity: 0 }, "the next screen is hidden before the swap");
+  D.expect(2.2, D.screen("Checklist"), { opacity: 1 }, "the next screen is fully in");
+  D.expect(2.4, D.screen("Board"), { opacity: 0 }, "the old screen is fully out");
+  D.expect(2.4, mark, { visible: false }, "clear: the old screen's highlight left with it");
+</script>

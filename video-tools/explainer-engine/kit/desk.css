@@ -1,0 +1,66 @@
+/* Explainer kit: the paper ground, the camera rig, the screen stage and the overlays every scene shares.
+   Loaded once by the master index.html. */
+:root {
+  --paper: #F2F5F8; --ink: #16212E; --muted: #4A5868; --line: #D3DBE4;
+  --red: #B5305C; --blue: #1E5AA8; --green: #1A6B5A; --amber: #7A4B12; --hl: rgba(255, 207, 112, .85); --hl-solid: #FFCF70;
+  --display: 'IBM Plex Sans', 'Helvetica Neue', sans-serif; --body: 'IBM Plex Sans', 'Helvetica Neue', sans-serif;
+  --mono: 'IBM Plex Mono', Menlo, monospace;
+}
+.dk-root { position: absolute; inset: 0; overflow: hidden; background: var(--paper); font-family: var(--body); color: var(--ink); }
+/* paper grain (two offset dot grids) + a soft vignette so the ground is never a flat slide.
+   Not an SVG feTurbulence data URI: that paints solid black in the HyperFrames preview. */
+.dk-paper { position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 60%),
+    radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 62%, rgba(30,48,70,.10) 100%),
+    radial-gradient(rgba(30,48,70,.06) 0.8px, rgba(0,0,0,0) 1.3px) 0 0 / 5px 5px,
+    radial-gradient(rgba(30,48,70,.04) 0.8px, rgba(0,0,0,0) 1.3px) 2px 3px / 7px 7px,
+    var(--paper); }
+/* camera: .dk-cam is tweened (x, y, scale, origin 0 0); .dk-drift carries a slow ambient scale */
+.dk-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.dk-drift { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 960px 540px; }
+/* the screen: 1440×900 at 118 % = 1700×1062, placed at (110, 9) */
+.dk-stagepos { position: absolute; left: 110px; top: 9px; width: 1700px; height: 1062px; border-radius: 10px;
+  box-shadow: 0 30px 70px rgba(40,32,20,.18), 0 4px 14px rgba(40,32,20,.10); }
+.dk-stage { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(1.18); transform-origin: 0 0;
+  overflow: hidden; border-radius: 8px; background: var(--paper); }
+.dk-screen { position: absolute; inset: 0; width: 1440px; height: 900px; overflow: hidden; background: var(--paper); }
+.dk-screen button { cursor: default; }
+/* overlays in screen pixels, above the screens */
+.dk-over { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; pointer-events: none; }
+.dk-hl { position: absolute; background: var(--hl); mix-blend-mode: multiply; border-radius: 3px; transform-origin: 0 50%; }
+.dk-outline { position: absolute; border: 3px solid var(--red); border-radius: 10px; box-sizing: border-box; }
+.dk-outline.blue { border-color: var(--blue); } .dk-outline.green { border-color: var(--green); }
+.dk-glow { position: absolute; border-radius: 10px; box-shadow: 0 0 0 4px rgba(31,74,115,.35), 0 0 26px rgba(31,74,115,.45); }
+.dk-ring { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 3px solid var(--ink); border-radius: 50%; }
+.dk-cursor { position: absolute; left: 0; top: 0; width: 26px; height: 34px; transform-origin: 3px 3px; z-index: 50;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.28)); }
+.dk-cursor svg { display: block; width: 26px; height: 34px; transform-origin: 3px 3px; }  /* the click press scales the svg; the camera scales .dk-cursor */
+.dk-toast { position: absolute; padding: 12px 18px; background: var(--ink); color: var(--paper); border-radius: 8px;
+  font: 500 15px/1.3 var(--body); white-space: nowrap; box-shadow: 0 8px 22px rgba(0,0,0,.2); }
+.dk-toast b { color: var(--hl-solid); font-weight: 600; }
+.dk-ghost { position: absolute; border-radius: 8px; overflow: hidden; box-shadow: 0 14px 30px rgba(0,0,0,.22); background: #fff; }
+/* full-frame cards (chapter / end) in root pixels */
+.dk-band { position: absolute; left: 0; right: 0; top: 360px; height: 360px; background: var(--red); transform-origin: 0 50%; }
+.dk-kicker { font: 500 24px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; }
+.dk-title { font: 600 104px/1.05 var(--display); letter-spacing: -.01em; }
+/* overlay scenes (chapter / end cards): transparent ground; .dk-paper fades in over the neighbouring scene */
+.dk-root.dk-clear { background: transparent; }
+.dk-outline.amber { border-color: var(--amber); } .dk-outline.red { border-color: var(--red); }
+/* cards made by D.chapterCard / D.endCard */
+.dk-cardtext { position: absolute; left: 0; top: 360px; width: 1920px; height: 360px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 22px; color: var(--paper); }
+.dk-cardtext .dk-kicker { color: rgba(242, 245, 248, .8); }
+.dk-endlines { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 18px; }
+.dk-endline { font: 600 92px/1.08 var(--display); color: var(--ink); letter-spacing: -.01em; }
+.dk-endline.accent { color: var(--red); }
+.dk-endmark { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; }
+.dk-word { font: 600 132px/1 var(--display); color: var(--ink); letter-spacing: -.015em; }
+.dk-rule { width: 520px; height: 3px; background: var(--red); margin: 34px 0 26px; }
+.dk-sub { font-size: 30px; color: var(--muted); letter-spacing: .32em; }
+.dk-next { margin-top: 96px; font: 500 26px/1 var(--mono); color: var(--ink); letter-spacing: .06em; }
+/* stage "bleed" (stage.json): the screen fills the frame at 4/3; no card, no shadow, no ground showing */
+[data-dk-stage="bleed"] .dk-stagepos { left: -24px; top: -75px; width: 1968px; height: 1230px; border-radius: 0; box-shadow: none; }
+[data-dk-stage="bleed"] .dk-stage { transform: scale(1.366667); border-radius: 0; }

@@ -1,0 +1,175 @@
+{
+ "about": "How a reel is made. What it says (opinion, list, answer, story) is a separate choice. Minutes are a judgement for a beginner, split by step: no study we found measured them.",
+ "types": [
+  {
+   "id": "talking-head",
+   "name": "Talking head",
+   "minutes": {
+    "prep": 30,
+    "film": 30,
+    "edit": 45
+   },
+   "on_camera": true,
+   "voice": true,
+   "seconds": "30-90",
+   "setup": "facing the camera",
+   "good_for": "an opinion, a lesson, trust",
+   "bad_for": "showing how something works",
+   "prepare": "a short outline with the first line written out, a quiet spot facing a window, the phone at eye level",
+   "fails_when": "you read it out, or take a while to get to the point"
+  },
+  {
+   "id": "voiceover-broll",
+   "name": "Voice-over on footage",
+   "minutes": {
+    "prep": 35,
+    "film": 45,
+    "edit": 70
+   },
+   "on_camera": false,
+   "voice": true,
+   "seconds": "30-90",
+   "setup": "footage and voice",
+   "good_for": "explaining with pictures, and staying off camera",
+   "bad_for": "a point that needs your face to be believed",
+   "prepare": "a script that sounds like you, a list of shots, a quiet room for the voice",
+   "fails_when": "the pictures have nothing to do with the words"
+  },
+  {
+   "id": "screen-demo",
+   "name": "Screen recording",
+   "minutes": {
+    "prep": 35,
+    "film": 30,
+    "edit": 60
+   },
+   "on_camera": false,
+   "voice": true,
+   "seconds": "30-120",
+   "setup": "desk",
+   "good_for": "software, a website, a spreadsheet",
+   "bad_for": "stories and opinions",
+   "prepare": "a clean screen, big text, private tabs closed, the steps in order",
+   "fails_when": "the text is too small to read on a phone"
+  },
+  {
+   "id": "hands-on",
+   "name": "Hands-on how-to",
+   "minutes": {
+    "prep": 35,
+    "film": 60,
+    "edit": 70
+   },
+   "on_camera": false,
+   "voice": true,
+   "seconds": "45-120",
+   "setup": "tabletop",
+   "good_for": "teaching something physical, step by step",
+   "bad_for": "ideas you can't show",
+   "prepare": "materials ready, light on your hands, the finished result made beforehand",
+   "fails_when": "a step is missing, or a hand covers it"
+  },
+  {
+   "id": "process-day",
+   "name": "Process or day",
+   "minutes": {
+    "prep": 15,
+    "film": 35,
+    "edit": 55
+   },
+   "on_camera": false,
+   "voice": false,
+   "seconds": "30-90",
+   "setup": "footage and voice",
+   "good_for": "showing how the work really happens",
+   "bad_for": "a precise lesson",
+   "prepare": "five to eight moments to film while you work, and permission from anyone in them",
+   "fails_when": "it's a pile of clips with no question to answer"
+  },
+  {
+   "id": "text-footage",
+   "name": "Text on footage",
+   "minutes": {
+    "prep": 15,
+    "film": 15,
+    "edit": 25
+   },
+   "on_camera": false,
+   "voice": false,
+   "seconds": "10-30",
+   "setup": "footage and voice",
+   "good_for": "one short idea on a busy week",
+   "bad_for": "anything that needs explaining",
+   "prepare": "one sentence and one or two real clips",
+   "fails_when": "there is too much text to read in time"
+  },
+  {
+   "id": "interview-duo",
+   "name": "Interview or duo",
+   "minutes": {
+    "prep": 45,
+    "film": 45,
+    "edit": 80
+   },
+   "on_camera": false,
+   "voice": true,
+   "seconds": "30-90",
+   "setup": "people",
+   "good_for": "someone else's experience, or a real conversation",
+   "bad_for": "weeks with little time, since it needs two people",
+   "prepare": "three questions, two microphones if you can, clear permission to post",
+   "fails_when": "the sound is bad, or the best answer comes late"
+  },
+  {
+   "id": "react-greenscreen",
+   "name": "Reaction or green screen",
+   "minutes": {
+    "prep": 30,
+    "film": 20,
+    "edit": 40
+   },
+   "on_camera": true,
+   "voice": true,
+   "seconds": "30-90",
+   "setup": "facing the camera",
+   "good_for": "adding what you know to something people are already seeing",
+   "bad_for": "anything you have nothing to add to",
+   "prepare": "the source and who made it, and the one thing you add",
+   "fails_when": "you repeat the clip and add nothing"
+  },
+  {
+   "id": "skit",
+   "name": "Skit",
+   "minutes": {
+    "prep": 50,
+    "film": 60,
+    "edit": 75
+   },
+   "on_camera": true,
+   "voice": true,
+   "seconds": "15-60",
+   "setup": "facing the camera",
+   "good_for": "a familiar situation, shown with humour",
+   "bad_for": "your first few reels, since it needs acting and many cuts",
+   "prepare": "a script with few lines, a change of clothes or side for each person",
+   "fails_when": "the setup is longer than the joke"
+  },
+  {
+   "id": "before-after",
+   "name": "Before and after",
+   "minutes": {
+    "prep": 20,
+    "film": 30,
+    "edit": 35
+   },
+   "on_camera": false,
+   "voice": false,
+   "seconds": "15-45",
+   "setup": "over time",
+   "good_for": "a change people can see",
+   "bad_for": "results you can't show honestly",
+   "prepare": "the same angle, light and distance both times",
+   "fails_when": "nobody filmed the before"
+  }
+ ]
+}
