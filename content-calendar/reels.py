@@ -5,7 +5,12 @@
   ./reels setup --file profile.json                 check and save your setup (the discover skill writes this file)
   ./reels profile                                   show your setup
   ./reels add "<idea>" --type ID [--who W] [--claim C] [--proof P] [--angle A] [--minutes N]
-  ./reels plan [--week YYYY-MM-DD]                  put waiting ideas on that week's posting days, within your hours
+  ./reels next                                      the one thing to do now, with everything saved about that reel
+  ./reels write ID --lines "..." "..."              save the lines the person wrote (or --file lines.txt)
+  ./reels script ID                                 print those lines, one per line
+  ./reels clips ID FILE...                          remember where the filmed clips are
+  ./reels todo ID "<one small step>"                what they said they'd do next; cleared when the reel moves on
+  ./reels plan [--week YYYY-MM-DD]                  put waiting ideas on posting days, within your hours
   ./reels work [--week YYYY-MM-DD]                  what to write, film and edit that week, grouped so you set up once
   ./reels list [--all]
   ./reels status ID written|filmed|edited           move a reel along
@@ -36,6 +41,8 @@ DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 PLATFORMS = ["instagram", "youtube", "linkedin", "x"]
 STAGES = ["idea", "written", "filmed", "edited", "posted"]
 ANGLES = ["opinion", "how-to", "list", "answer", "story", "mistake"]
+FIRST_GAP = 2         # days between planning and posting the very first reel, so nobody starts with a deadline today
+MOST_WEEKS = 4        # a reel too long for one week is spread over up to this many
 POSTING = 15          # minutes to write the caption, check it and post
 BEGINNER = 1.5        # everything takes longer at first...
 BEGINNER_REELS = 8    # ...until this many are posted
@@ -91,16 +98,20 @@ def profile() -> dict:
 
 def check_profile(p: dict) -> list[str]:
     e = []
+    unknown = set(p) - {"goal", "audience", "platforms", "minutes_per_week", "post_days", "on_camera", "own_voice", "topics", "off_limits"}
+    if unknown:
+        e.append(f"not a setting: {', '.join(sorted(unknown))}")
     for k in ("goal", "audience"):
-        if not isinstance(p.get(k), str) or not p[k].strip():
-            e.append(f"{k}: one plain sentence")
-    pl = p.get("platforms")
+        if k in p or k == "audience":
+            if not isinstance(p.get(k), str) or not p[k].strip():
+                e.append(f"{k}: one plain sentence")
+    pl = p.get("platforms", PLATFORMS)
     if not isinstance(pl, list) or not pl or not set(pl) <= set(PLATFORMS):
         e.append(f"platforms: one or more of {', '.join(PLATFORMS)}")
-    m = p.get("minutes_per_week")
+    m = p.get("minutes_per_week", 60)
     if not isinstance(m, int) or isinstance(m, bool) or not 30 <= m <= 2400:
         e.append("minutes_per_week: a whole number from 30 to 2400")
-    d = p.get("post_days")
+    d = p.get("post_days", ["mon"])
     if not isinstance(d, list) or not d or len(set(d)) != len(d) or not set(d) <= set(DAYS):
         e.append(f"post_days: one or more of {', '.join(DAYS)}, each once")
     for k in ("on_camera", "own_voice"):
@@ -159,20 +170,50 @@ def in_week(reels: list[dict], start: date) -> list[dict]:
     return sorted((r for r in reels if r.get("day") in days), key=lambda r: (r["day"], r["id"]))
 
 
+def weeks(r: dict) -> int:
+    return r.get("weeks") or 1
+
+
+def working_on(reels: list[dict], start: date) -> list[dict]:
+    """Reels to work on that week: posted in it, or later when the work is spread over several weeks."""
+    return sorted((r for r in reels if r.get("day") and 0 <= (monday(r["day"], start) - start).days // 7 < weeks(r)),
+                  key=lambda r: (r["day"], r["id"]))
+
+
+def week_to_plan(reels: list[dict], p: dict, today: date) -> date:
+    """This week, or the next one when every posting day in it has gone."""
+    start = monday(None, today)
+    return start if any(start + timedelta(days=DAYS.index(d)) >= soonest(reels, today) for d in p["post_days"]) else start + timedelta(days=7)
+
+
+def soonest(reels: list[dict], today: date) -> date:
+    return today if any(r["stage"] == "posted" for r in reels) else today + timedelta(days=FIRST_GAP)
+
+
 def plan(reels: list[dict], p: dict, T: dict, start: date, today: date) -> dict:
     """Place waiting ideas, oldest first, on free posting days. Stops at the weekly hours; reports what it left."""
     there, speed = in_week(reels, start), pace(reels, T)
-    used = sum(minutes(r, T, speed) for r in there)
+    busy = working_on(reels, start)
+    used, budget = sum(round(minutes(r, T, speed) / weeks(r)) for r in busy), p["minutes_per_week"]
     taken = {r["day"] for r in there}
     free = [d for i in range(7) if DAYS[i] in p["post_days"]
-            for d in [start + timedelta(days=i)] if d >= today and d.isoformat() not in taken]
+            for d in [start + timedelta(days=i)] if d >= soonest(reels, today) and d.isoformat() not in taken]
     placed, too_long, not_for_you = [], [], []
     for r in [r for r in reels if not r.get("day") and r["stage"] != "posted"]:
         if not allowed(T[r["type"]], p):
             not_for_you.append(r)
         elif not free:
             break
-        elif used + minutes(r, T, speed) > p["minutes_per_week"]:
+        elif used + minutes(r, T, speed) > budget:
+            n = -(-minutes(r, T, speed) // budget)
+            later = [start + timedelta(days=7 * i) for i in range(n)]
+            if n > 1 and not busy and not placed and n <= MOST_WEEKS and not any(working_on(reels, w) for w in later):
+                # one reel that needs more than a week's time: work on it for n weeks, and nothing else
+                r["day"] = min(later[-1] + timedelta(days=DAYS.index(d)) for d in p["post_days"]).isoformat()
+                r["weeks"] = n
+                used = round(minutes(r, T, speed) / n)
+                placed.append(r)
+                break
             too_long.append(r)
         else:
             r["day"] = free.pop(0).isoformat()
@@ -197,6 +238,36 @@ def work(reels: list[dict], T: dict, speed: dict[str, float]) -> list[tuple[str,
 
 
 # ------------------------------------------------------------ output
+
+def due(r: dict, today: date) -> str:
+    if not r.get("day"):
+        return "no day chosen"
+    n = (date.fromisoformat(r["day"]) - today).days
+    when = "today" if n == 0 else "tomorrow" if n == 1 else f"in {n} days" if n > 1 else "a day that has passed; move it, no harm done"
+    return f"{date.fromisoformat(r['day']):%A %d %B}, {when}"
+
+
+def up_next(reels: list[dict], T: dict, today: date) -> str:
+    """One reel, one step. The reel with the nearest day, else the one that has waited longest."""
+    todo = sorted((r for r in reels if r["stage"] != "posted"), key=lambda r: (r.get("day") or "9999", r["id"]))
+    if not todo:
+        return "Nothing started.\nNext: ask what they fixed, finished or got asked about this week."
+    r, n = todo[0], len(todo) - 1
+    step = {"idea": f"write it: {'finish the lines' if r.get('lines') else 'four lines, in their own words'}",
+            "written": "say it out loud three times, then film it", "filmed": "edit it", "edited": "check it and post it"}[r["stage"]]
+    out = [f"Reel {r['id']}: {r['idea']}", f"Post day: {due(r, today)}", f"Stage: {r['stage']} · {T[r['type']]['name']}"]
+    out += [f"{k.title()}: {r[k]}" for k in ("who", "claim", "proof") if r.get(k)]
+    if r.get("lines"):
+        out += ["Their lines:"] + [f"  {x}" for x in r["lines"]]
+    if r.get("clips"):
+        out += ["Clips:"] + [f"  {x}{'' if Path(x).exists() else '  (not there any more)'}" for x in r["clips"]]
+    if r.get("todo"):
+        out.append(f"They said they'd do this first: {r['todo']}")
+    out.append(f"Next: {step}")
+    if n:
+        out.append(f"({n} more after this one. Don't bring them up unless asked.)")
+    return "\n".join(out)
+
 
 def line(r: dict, T: dict) -> str:
     return f"{r['id']:>3}  {r.get('day') or 'waiting   '}  {r['stage']:<7}  {T[r['type']]['name']:<26}  {r['idea']}"
@@ -270,6 +341,12 @@ def run(argv: list[str], today: date | None = None) -> int:
         c.add_argument(f"--{k}", default="")
     for k in ("plan", "work"):
         s.add_parser(k).add_argument("--week")
+    s.add_parser("next")
+    c = s.add_parser("write"); c.add_argument("id", type=int); c = c.add_mutually_exclusive_group(required=True)
+    c.add_argument("--lines", nargs="+"); c.add_argument("--file")
+    s.add_parser("script").add_argument("id", type=int)
+    c = s.add_parser("clips"); c.add_argument("id", type=int); c.add_argument("files", nargs="+")
+    c = s.add_parser("todo"); c.add_argument("id", type=int); c.add_argument("step")
     s.add_parser("list").add_argument("--all", action="store_true")
     c = s.add_parser("status"); c.add_argument("id", type=int); c.add_argument("stage", choices=STAGES[:-1])
     c = s.add_parser("posted"); c.add_argument("id", type=int); c.add_argument("--url", required=True); c.add_argument("--took", type=int)
@@ -299,10 +376,11 @@ def run(argv: list[str], today: date | None = None) -> int:
         _write("profile.json", json.dumps(p, ensure_ascii=False, indent=1))
         fit = [t for t in T.values() if allowed(t, p)]
         speed = pace(reels, T)
+        need = len(p.get("post_days", []))
         quick = min(round((sum(t["minutes"].values()) + POSTING) * speed[t["id"]]) for t in fit) if fit else 0
         print(f"Saved. {len(fit)} of {len(T)} reel types fit your setup.")
-        if fit and quick * len(p["post_days"]) > p["minutes_per_week"]:
-            print(f"{len(p['post_days'])} posting days won't fit: even the quickest type takes about {quick} minutes, and you have {p['minutes_per_week']} a week.")
+        if fit and need > 1 and quick * need > p.get("minutes_per_week", 2400):
+            print(f"{need} posting days won't fit: even the quickest type takes about {quick} minutes, and you have {p['minutes_per_week']} a week.")
     elif a.cmd == "profile":
         print(json.dumps(profile(), ensure_ascii=False, indent=1))
     elif a.cmd == "add":
@@ -319,11 +397,19 @@ def run(argv: list[str], today: date | None = None) -> int:
         if not a.proof:
             print("     No proof yet. What did you see, build or measure?")
     elif a.cmd == "plan":
-        p, start = profile(), monday(a.week, today)
+        p = profile()
+        for k, ask in (("minutes_per_week", "how much time they have in a week"), ("post_days", "which days they can post")):
+            if k not in p:
+                raise Bad(f"to plan a week, ask {ask} and add {k} to the setup. For one reel, ./reels move ID YYYY-MM-DD is enough")
+        start = monday(a.week, today) if a.week else week_to_plan(reels, p, today)
+        if not a.week and start > today:
+            print("No posting day is left this week, so this is next week's plan.")
         got = plan(reels, p, T, start, today)
         save(reels)
         for r in got["placed"]:
             print(line(r, T))
+            if weeks(r) > 1:
+                print(f"     Longer than one week's time, so the work is spread over {weeks(r)} weeks.")
         print(f"Week of {start}: about {got['used']} of your {p['minutes_per_week']} minutes.")
         if got["empty"]:
             print(f"Empty days: {', '.join(got['empty'])}. Add an idea, or leave them empty.")
@@ -332,13 +418,20 @@ def run(argv: list[str], today: date | None = None) -> int:
         for r in got["not_for_you"]:
             print(f"Doesn't fit your setup: {r['id']} {r['idea']} ({T[r['type']]['name']})")
     elif a.cmd == "work":
-        rows = work(in_week(reels, monday(a.week, today)), T, pace(reels, T))
+        start = monday(a.week, today)
+        while not a.week and not any(LEFT[r["stage"]] for r in working_on(reels, start)) and any((r.get("day") or "") >= (start + timedelta(days=7)).isoformat() for r in reels):
+            start += timedelta(days=7)
+        if start > today:
+            print(f"Week of {start}:")
+        rows = work(working_on(reels, start), T, pace(reels, T))
         for step, setup, rs, m in rows:
             print(f"{step.title()}{', ' + setup if setup else ''}: about {m} min")
             for r in rs:
                 print(f"  {r['id']} {r['idea']} (post {r['day']})")
         if not rows:
             print("Nothing to make this week.")
+    elif a.cmd == "next":
+        print(up_next(reels, T, today))
     elif a.cmd == "list":
         rs = [r for r in reels if a.all or r["stage"] != "posted"]
         print("\n".join(line(r, T) for r in sorted(rs, key=lambda r: (r.get("day") or "9999", r["id"]))) or "No reels yet.")
@@ -352,16 +445,48 @@ def run(argv: list[str], today: date | None = None) -> int:
         print(f)
     else:
         r = find(reels, a.id)
-        if r["stage"] == "posted" and a.cmd not in ("drop", "card"):
+        if r["stage"] == "posted" and a.cmd not in ("drop", "card", "script"):
             raise Bad(f"reel {r['id']} is already posted")
         if a.cmd == "card":
             t = T[r["type"]]
             print(f"{line(r, T)}\nFor: {r['who'] or '?'}\nClaim: {r['claim'] or '?'}\nProof: {r['proof'] or '?'}")
+            for k in ("lines", "clips"):
+                if r.get(k):
+                    print(f"{k.title()}:\n  " + "\n  ".join(r[k]))
             print(f"Get ready: {t['prepare']}.\nGoes wrong when: {t['fails_when']}.\nUsual length: {t['seconds']} seconds.\nBefore you post:")
             print("\n".join(f"  [ ] {c}" for c in CHECKS))
             return 0
+        if a.cmd == "script":
+            if not r.get("lines"):
+                raise Bad(f"reel {r['id']} has no lines yet")
+            print("\n".join(r["lines"]))
+            return 0
+        if a.cmd in ("status", "posted"):
+            r.pop("todo", None)
         if a.cmd == "status":
             r["stage"] = a.stage
+        elif a.cmd == "write":
+            try:
+                text = Path(a.file).read_text(encoding="utf-8").splitlines() if a.file else a.lines
+            except OSError as x:
+                raise Bad(f"can't read {a.file}: {x}") from None
+            r["lines"] = [x.strip() for x in text if x.strip()]
+            if not r["lines"]:
+                raise Bad("there are no lines to save")
+            if r["stage"] == "idea":
+                r["stage"] = "written"
+                r.pop("todo", None)
+        elif a.cmd == "clips":
+            found = [Path(x).expanduser().resolve() for x in a.files]
+            gone = [str(x) for x in found if not x.is_file()]
+            if gone:
+                raise Bad("no file at " + ", ".join(gone))
+            r["clips"] = list(dict.fromkeys([*r.get("clips", []), *map(str, found)]))
+            if r["stage"] in ("idea", "written"):
+                r["stage"] = "filmed"
+                r.pop("todo", None)
+        elif a.cmd == "todo":
+            r["todo"] = a.step.strip()
         elif a.cmd == "posted":
             if not a.url.startswith(("https://", "http://")):
                 raise Bad("--url: paste the full link to the post")
@@ -370,8 +495,10 @@ def run(argv: list[str], today: date | None = None) -> int:
             r.update(stage="posted", url=a.url, took=a.took, day=r["day"] or today.isoformat())
         elif a.cmd == "move":
             r["day"] = parse_day(a.day).isoformat()
+            r.pop("weeks", None)
         elif a.cmd == "unplan":
             r["day"] = None
+            r.pop("weeks", None)
         if a.cmd == "drop":
             reels.remove(r)
         save(reels)

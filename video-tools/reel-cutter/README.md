@@ -24,7 +24,8 @@ It has four parts:
 - At least 3 GB of free disk. The tool refuses to download a video with less.
 - Optional: `tesseract`, to keep on-screen documents readable in a vertical frame. Node, for animated titles.
 
-On a Mac with Homebrew: `brew install ffmpeg yt-dlp uv`.
+On a Mac with Homebrew: `brew install ffmpeg-full yt-dlp uv`. The plain `ffmpeg` there can't do captions any more. The tool finds
+the full one by itself.
 
 ## Quick start
 

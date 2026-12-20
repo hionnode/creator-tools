@@ -25,7 +25,7 @@ class Reels(unittest.TestCase):
         self.d, reels.DATA = d, d / "data"
         os.environ["REELS_TYPES"] = str(d / "types.json")
         self.addCleanup(os.environ.pop, "REELS_TYPES")
-        for name, value in (("POSTING", 0), ("BEGINNER", 1)):        # the sums below stay easy to check by hand
+        for name, value in (("POSTING", 0), ("BEGINNER", 1), ("FIRST_GAP", 0)):        # the sums below stay easy to check by hand
             p = mock.patch.object(reels, name, value)
             p.start()
             self.addCleanup(p.stop)
@@ -53,6 +53,74 @@ class Reels(unittest.TestCase):
         self.assertIn("Empty days: 2027-01-08", out)
         self.go("plan")                                            # running it again changes nothing
         self.assertEqual(self.days(), ["2027-01-04", "2027-01-06", None])
+
+    def test_when_this_weeks_days_have_gone_it_plans_next_week(self):
+        self.ready()
+        self.go("add", "x", "--type", "talk")
+        out = self.go("plan", today=date(2027, 1, 9))              # a Saturday, after mon, wed and fri
+        self.assertIn("next week's plan", out)
+        self.assertEqual(self.days(), ["2027-01-11"])
+        self.assertIn("Week of 2027-01-11", self.go("work", today=date(2027, 1, 9)))
+        self.assertIn("Prep", self.go("work", today=date(2027, 1, 9)))
+
+    def test_the_first_reel_is_never_due_today(self):
+        self.ready()
+        self.go("add", "first", "--type", "talk")
+        with mock.patch.object(reels, "FIRST_GAP", 2):
+            self.go("plan")
+            self.assertEqual(self.days(), ["2027-01-06"])
+            self.go("posted", "1", "--url", "https://x.test/1")
+            self.go("add", "second", "--type", "talk")
+            self.go("plan")                                        # after one is posted, today is fine again
+            self.assertEqual(self.days()[1], "2027-01-04")
+
+    def test_a_reel_longer_than_a_week_is_spread(self):
+        self.ready(minutes_per_week=40, post_days=["wed"])
+        self.go("add", "long", "--type", "talk")                   # 60 minutes in weeks of 40
+        self.go("add", "other", "--type", "hands")
+        out = self.go("plan")
+        self.assertIn("spread over 2 weeks", out)
+        self.assertEqual(self.days(), ["2027-01-13", None])
+        self.assertIn("about 30 of your 40", out)
+        self.assertIn("long", self.go("work"))
+        self.go("plan")                                            # the other one still waits
+        self.go("plan", "--week", "2027-01-11")
+        self.assertEqual(self.days(), ["2027-01-13", None])
+        self.go("move", "1", "2027-01-06")
+        self.assertNotIn("weeks", reels.load()[0])
+
+    def test_a_first_setup_needs_three_answers(self):
+        (self.d / "p.json").write_text(json.dumps({"audience": "a", "on_camera": False, "own_voice": True}))
+        self.go("setup", "--file", str(self.d / "p.json"))
+        with self.assertRaises(reels.Bad) as c:
+            self.go("plan")
+        self.assertIn("how much time", str(c.exception))
+        with self.assertRaises(reels.Bad):
+            self.ready(colour="red")
+
+    def test_next_carries_the_reel_from_step_to_step(self):
+        self.assertIn("Nothing started", self.go("next"))
+        self.go("add", "later", "--type", "talk")
+        self.go("add", "soft batch", "--type", "talk", "--who", "home cooks")
+        self.go("move", "2", "2027-01-07")
+        self.go("todo", "2", "say it three times")
+        out = self.go("next")
+        for x in ("Reel 2: soft batch", "Thursday 07 January, in 3 days", "Who: home cooks", "say it three times", "four lines", "1 more"):
+            self.assertIn(x, out)
+        self.go("write", "2", "--lines", "It went soft.", " ", "I hadn't dried them.")
+        self.assertEqual(self.go("script", "2"), "It went soft.\nI hadn't dried them.\n")
+        out = self.go("next")
+        self.assertIn("Stage: written", out)
+        self.assertNotIn("say it three times\n", out.split("Next:")[0])
+        clip = self.d / "a.mov"
+        clip.write_text("")
+        with self.assertRaises(reels.Bad):
+            self.go("clips", "2", str(self.d / "nope.mov"))
+        self.go("clips", "2", str(clip))
+        out = self.go("next", today=date(2027, 1, 9))
+        self.assertIn(str(clip.resolve()), out)
+        self.assertIn("Next: edit it", out)
+        self.assertIn("has passed", out)
 
     def test_finished_work_frees_time(self):
         self.ready()

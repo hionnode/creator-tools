@@ -36,7 +36,7 @@ async function status() {
       waiting ? h('div', {}, `${waiting} job${waiting > 1 ? 's' : ''} waiting for Claude`) : null,
       !s.agent_connected && waiting ? h('div', {}, 'Run ', h('code', {}, './coach ui'), ' in Claude Code') : null,
       s.server_jobs ? h('div', {}, `${s.server_jobs} recording(s) in analysis`) : null,
-      s.sarvam_key ? null : h('div', { style: { color: 'var(--accent)' } }, 'SARVAM_API_KEY missing')].filter(Boolean));
+      s.sarvam_key ? null : h('div', {}, 'Transcripts off (optional)')].filter(Boolean));
   } catch (e) {
     el.textContent = 'Server not reachable';
   }

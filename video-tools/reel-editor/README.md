@@ -8,11 +8,12 @@ Use this one when you filmed several takes for a reel. To pull clips out of one 
 
 ## Start
 
-You need Python 3.11 or later, [ffmpeg](https://ffmpeg.org/download.html) with libass, and
-[uv](https://docs.astral.sh/uv/). On a Mac: `brew install ffmpeg uv`. Keep the `reel-cutter` folder next to this one, because
+You need Python 3.11 or later, [uv](https://docs.astral.sh/uv/), and an [ffmpeg](https://ffmpeg.org/download.html) built with
+libass and zimg. On a Mac with [Homebrew](https://brew.sh): `brew install ffmpeg-full uv`. The plain `ffmpeg` there can't do
+captions any more. Keep the `reel-cutter` folder next to this one, because
 they share parts.
 
-Open Claude Code at the top of this repo and say **"I filmed this, cut it into a reel"** with the paths to your clips. The
+Open Claude Code at the top of this repo and say **"I filmed this, cut it into a reel"** with the paths to your clips. Drag them from Finder into the window and the paths type themselves. The
 first run downloads a speech model of about half a gigabyte.
 
 ## How it works

@@ -9,13 +9,17 @@ Claude Code generates the JSON, the web app renders and exports it. The web UI h
 
 ## Workflow
 
-1. User asks Claude Code: "generate a carousel about [topic]"
+1. User brings their text or points: "make a LinkedIn carousel from these notes"
 2. Claude Code reads `CAROUSEL-PROMPT.md` for the schema/rules, generates JSON, saves to `carousels/{topic-slug}.json`
 3. Web app (`pnpm dev`) auto-loads the latest JSON and renders Excalidraw-style slides
 4. User requests changes via CLI: "change slide 3 to a comparison layout" → Claude Code edits the JSON → web auto-refreshes
 5. User exports PDF/PNGs from the web UI
 
 ## Generating a Carousel
+
+**Their content, your layout.** If they give a topic and no points, ask for the points before anything else. Keep their words and
+examples; shorten, order and lay out. Write the content yourself only if they ask for a draft, and tell them it's a draft.
+The same goes for the post text and hashtags. Ask before running `pnpm install`.
 
 When asked to generate a carousel:
 1. Read `CAROUSEL-PROMPT.md` for the full schema, element types, icons, viz types, and rules
@@ -36,7 +40,7 @@ When asked to generate a carousel:
 
 ## Generating an Instagram Carousel
 
-When asked to generate an Instagram carousel:
+When asked to generate an Instagram carousel (their points first, as above):
 
 1. Check `instagram/references/{topic-slug}/` for reference images. If empty, **ask the user to drop 1–5 aesthetic references there** before proceeding. Do not silently fall back to the default theme.
 2. Read `INSTAGRAM-PROMPT.md` for the full schema, element types, chart options, and rules.

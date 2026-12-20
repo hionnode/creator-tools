@@ -10,7 +10,13 @@ viewer notices the editing, the better.
 
 ## 1. Read the footage
 
-Ask for the clips, and what one viewer should take from the reel. If there's a script, save it as they wrote it.
+You need the clips. If they haven't given paths, ask for those and nothing else yet: "Drag the clips from Finder into this
+window." If they're still on the phone, see "Get the clips onto the computer" in `.claude/skills/make-a-reel/SKILL.md` at the
+top of the repo.
+
+Run `cd ../../content-calendar && ./reels next`. If this is that reel, its lines and audience are there, and
+`./reels script ID` prints the script. Otherwise ask one question: what should one viewer take from it? Leave permissions,
+music and the rest until you show them the cut.
 
     ./cut new NAME take1.mov take2.mov --cutaway hands.mov photo.jpg --script script.txt
 

@@ -1,6 +1,6 @@
 ---
 name: coach
-description: Run the personal speaking and writing coach — open the coach page, and do the judgement jobs it queues (write test forms, judge a writing or speaking assessment, review a practice take or a draft). Use when the user says "open the coach", "start the coach", "judge my assessment", "review my take/draft", "fill the test bank", or when `./coach ui` prints a jobs line.
+description: Run the personal speaking and writing coach — open the coach page, and do the judgement jobs it queues (write test forms, judge a writing or speaking assessment, review a practice take or a draft). Use when the user says "open the coach", "start the coach", "help me practise speaking", "judge my assessment", "review my take/draft", "fill the test bank", or when `./coach ui` prints a jobs line.
 ---
 
 # Coach: the speaking and writing coach
@@ -13,6 +13,11 @@ http://127.0.0.1:8777/ and does the mechanical work: Sarvam transcription and th
 ```
 ./coach ui  ─▶ {"event":"jobs","jobs":[…]} ─▶ ./coach pack <id> ─▶ (you judge) ─▶ ./coach save <id> --file f.json ─▶ ./coach ui again
 ```
+
+## Daily practice
+
+For "help me practise", "I ramble" or "I freeze", run `./coach today`. It opens the ten-minute session, which needs no judging
+and no key. Stay out of the way until they finish. Everything below is for the longer assessments and reviews.
 
 ## The loop
 

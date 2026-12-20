@@ -3,12 +3,14 @@ import contextlib
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 import wave
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import cut  # noqa: E402
@@ -237,6 +239,30 @@ class Cut(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("already exists", err)
         self.assertEqual(self.cli("pack", "../x")[0], 1)
+
+    def test_a_plain_homebrew_ffmpeg_is_replaced_or_explained(self):
+        from reel import workspace as W
+        plain, full, path = self.dir / "plain", self.dir / "full", os.environ["PATH"]
+        real = Path(shutil.which("ffmpeg")).resolve().parent
+        for d in (plain, full):
+            d.mkdir()
+        (plain / "ffmpeg").write_text("#!/bin/sh\necho ' .. scale V->V'\n")
+        (plain / "ffprobe").write_text("#!/bin/sh\n")
+        for n in ("ffmpeg", "ffprobe"):
+            (plain / n).chmod(0o755)
+            (full / n).symlink_to(real / n)
+        try:
+            os.environ["PATH"] = f"{plain}:{path}"
+            with mock.patch.object(W, "FULL_FFMPEG", ()):
+                code, _, err = self.cli("new", "never", str(self.dir / "take1.mp4"))
+                self.assertEqual(code, 1)
+                self.assertIn("brew install ffmpeg-full", err)
+                self.assertFalse(cut.folder("never").exists())
+            with mock.patch.object(W, "FULL_FFMPEG", (full,)):
+                self.assertEqual(W.use_full_ffmpeg(), [])
+                self.assertEqual(shutil.which("ffmpeg"), str(full / "ffmpeg"))
+        finally:
+            os.environ["PATH"] = path
 
     def test_no_speech(self):
         code, _, err = self.cli("new", "quiet", str(self.dir / "hands.mp4"))

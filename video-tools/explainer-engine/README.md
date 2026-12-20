@@ -18,7 +18,7 @@ also use it by hand.
 | [uv](https://docs.astral.sh/uv/) | the example's `xv` wrapper, the voice step and `xv words` |
 | Google Chrome, installed normally | loading the scenes (Playwright drives your Chrome) |
 | Node.js 22 or newer | HyperFrames 0.8.102, started through `npx` |
-| ffmpeg and ffprobe, with libass | captions, loudness, contact sheets, checks |
+| ffmpeg and ffprobe, with libass | captions, loudness, contact sheets, checks. On a Mac: `brew install ffmpeg-full`, then run `export PATH="$(brew --prefix ffmpeg-full)/bin:$PATH"` |
 | a Sarvam API key (optional) | generated voice-over, a paid service |
 
 It was developed on macOS and has only been tested there, with Python 3.12, 3.14 and 3.15.
