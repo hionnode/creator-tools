@@ -1,6 +1,8 @@
 # /// script
 # requires-python = ">=3.11,<3.13"
 # dependencies = ["numpy>=1.26", "mediapipe>=0.10.14,<0.11"]
+# [tool.uv]
+# no-build = true   # never compile OpenCV: take the newest version with a ready-made package
 # ///
 """Face-tracked crop paths for every candidate — writes plan/framing_plan.json.
 

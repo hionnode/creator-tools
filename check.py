@@ -9,13 +9,16 @@ TOOLS = [
     ("content-calendar", [], "plan your reels"),
     ("shoot-coach", ["ffmpeg"], "learn to film in your own places"),
     ("voice-training", ["uv", "ffmpeg"], "ten minutes of speaking practice"),
+    ("video-tools/reel-editor", ["python 3.11", "uv", "ffmpeg"], "cut your own takes into a reel"),
     ("carousel-maker", ["node", "pnpm"], "slides for LinkedIn and Instagram"),
 ]
-HOW = {"uv": "https://docs.astral.sh/uv/", "ffmpeg": "https://ffmpeg.org/download.html (Mac: brew install ffmpeg)",
+HOW = {"python 3.11": "https://www.python.org/downloads/ (this ran on " + sys.version.split()[0] + ")", "uv": "https://docs.astral.sh/uv/", "ffmpeg": "https://ffmpeg.org/download.html (Mac: brew install ffmpeg)",
        "node": "https://nodejs.org/ (version 22.23 or later)", "pnpm": "https://pnpm.io/installation (version 10 or later)"}
 
 
 def has(name):
+    if name == "python 3.11":
+        return sys.version_info >= (3, 11)
     if not shutil.which(name):
         return False
     if name not in MIN:

@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.10,<3.13"   # newer Pythons may have no ready-made packages, and uv then compiles them
 # dependencies = ["numpy>=1.26"]
 # ///
 """Who is talking, from one mic per person: per-mic energy in 100 ms windows → turns on the shoot timeline.

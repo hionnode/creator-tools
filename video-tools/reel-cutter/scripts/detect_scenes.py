@@ -1,6 +1,8 @@
 # /// script
-# requires-python = ">=3.11"
-# dependencies = ["scenedetect>=0.7,<0.8", "opencv-python-headless>=4.9", "numpy>=1.26"]
+# requires-python = ">=3.11,<3.13"   # newer Pythons may have no ready-made packages, and uv then compiles them
+# dependencies = ["scenedetect>=0.7,<0.8", "numpy>=1.26"]   # scenedetect brings opencv-python
+# [tool.uv]
+# no-build = true   # never compile OpenCV: take the newest version with a ready-made package
 # ///
 """Shot boundaries with PySceneDetect — writes analysis/shots.json in the same shape ingest.shots() produces.
 

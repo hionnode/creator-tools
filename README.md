@@ -26,15 +26,16 @@ Not sure which step comes next? Say **"help me make a reel"**.
 | Planning | [`content-calendar`](content-calendar/) | Fits your reels into the hours you have. Ten ways to make one, seven without your face |
 | Writing and speaking | [`voice-training`](voice-training/) | Ten minutes: speak, write six lines, speak again from keywords, fix one thing |
 | Filming | [`shoot-coach`](shoot-coach/) | Learns your places, gives you five angles, then says one thing to keep and one to change |
+| Editing | [`video-tools/reel-editor`](video-tools/reel-editor/) | Claude picks takes and cutaways from clips you filmed, you approve the cut, and it makes the reel |
 | Making slides | [`carousel-maker`](carousel-maker/) | Turns your text into carousels for LinkedIn and Instagram |
 | Cutting a long video | [`video-tools/reel-cutter`](video-tools/reel-cutter/) | Finds moments in a long video. You approve each one, and it cuts them upright with captions |
 | Explaining with motion | [`video-tools/explainer-engine`](video-tools/explainer-engine/) | Builds narrated motion-graphics videos from a script |
 
-Each folder works alone and has its own README. The last two are bigger and need more setup. You don't need them for your
+Each folder works alone and has its own README. The last two, and the reel editor, are bigger and need more setup. You don't need them for your
 first reel.
 
-You can just say what you want: "plan my reels", "teach me to film at my desk", "help me practise speaking", "make a
-carousel".
+You can just say what you want: "plan my reels", "teach me to film at my desk", "help me practise speaking", "cut my
+takes into a reel", "make a carousel".
 
 ## Using the skills
 

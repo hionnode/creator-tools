@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.11"
+# requires-python = ">=3.11,<3.13"   # newer Pythons may have no ready-made packages, and uv then compiles them
 # dependencies = ["playwright==1.58.0"]
 # ///
 """Walk every screen of the page in a headless browser and fail on any page error or 4xx.

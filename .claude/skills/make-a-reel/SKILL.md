@@ -17,7 +17,7 @@ Ask "What do you have so far?" Then start at the first row they haven't done.
 | 3. Say it | They've said it three times without reading | `voice-training`: `./coach today` |
 | 4. Shot list | Each line has a picture: face, hands, screen or place | below |
 | 5. Film | The whole thing once, the hard line twice, and three cutaways | `shoot-coach`: `./shoot check` |
-| 6. Edit | It starts on the first useful word and ends on the last | below, then `video-tools` |
+| 6. Edit | It starts on the first useful word and ends on the last | their phone, or `video-tools/reel-editor` |
 | 7. Post | It's up, and the link is logged | `content-calendar`: `./reels posted` |
 
 After each step run `./reels status ID written`, `filmed` or `edited`.
@@ -39,11 +39,12 @@ test, listen back, then go.
 5. Add captions and read every word of them.
 6. Watch once with no sound, once with eyes shut. Fix only what confused them.
 
-Use the editor already on their phone for the first one. If they ask about a term, run `./shoot learn` in `shoot-coach`; it
+Two ways to do it. Ask which they want: the editor on their phone, which teaches them more, or the reel editor here, where
+you propose the cut and they approve it. For the second, read `video-tools/reel-editor/.claude/skills/reel-editor/SKILL.md`. If they ask about a term, run `./shoot learn` in `shoot-coach`; it
 covers writing and editing words too.
 
-`video-tools` is for later: the reel cutter makes clips from a long video they already have, and the explainer engine
-makes narrated motion graphics. Neither is needed for a first reel.
+The rest of `video-tools` is for later: the reel cutter makes clips from a long video they already have, and the explainer
+engine makes narrated motion graphics. Neither is needed for a first reel.
 
 ## Rules
 
